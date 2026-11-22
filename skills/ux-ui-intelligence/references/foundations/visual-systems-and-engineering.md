@@ -1,4 +1,6 @@
-# Design systems
+# Visual systems and engineering
+
+**Type:** foundation. **Owner:** `UXI-FND-SYSTEMS`. **Applies:** reusable visual and interaction rules, tokens, components, implementation constraints, governance. **Does not apply:** forcing legitimate task or platform differences into uniform variants.
 
 Use this module when creating, auditing, or evolving shared components, visual tokens, interaction conventions, or documentation.
 
@@ -20,3 +22,7 @@ Keep the system discoverable, owned, and versioned. State contribution and depre
 - Can product teams compose the component without breaking accessibility or responsive behavior?
 - Are platform-specific differences intentional and documented?
 - Is the documentation sufficient to use the component correctly without reading its implementation?
+
+## Related
+
+See [visual UI](visual-ui.md), [collections and data grids](../components/collections-and-data-grids.md), and [audit a component](../workflows/audit-component.md).

@@ -1,6 +1,6 @@
 # UX/UI Intelligence
 
-An original cross-agent skill for human-computer interaction (IHC), UX, UI, accessibility, motion, and design systems. A concise router directs Codex or Claude Code to only the relevant reference module.
+An original cross-agent skill for human-computer interaction (IHC), UX, UI, accessibility, motion, and design systems. A concise router and reference index direct Codex or Claude Code to the smallest useful set of foundations, component patterns, decision matrices, and workflows.
 
 ## Português
 
@@ -38,8 +38,25 @@ python3 scripts/validate_skill.py
 python3 -m unittest discover -s tests -v
 ```
 
-See [`evals/activation-and-quality.md`](evals/activation-and-quality.md) for behavioral prompts, including large paginated search. See [`CONTRIBUTING.md`](CONTRIBUTING.md) before changing routing or references.
+See [`skills/ux-ui-intelligence/references/INDEX.md`](skills/ux-ui-intelligence/references/INDEX.md) for direct routes, [`skills/ux-ui-intelligence/references/taxonomy.json`](skills/ux-ui-intelligence/references/taxonomy.json) for stable concept IDs and ownership, and [`evals/activation-and-quality.md`](evals/activation-and-quality.md) for 25 behavioral prompts and negative routing cases. See [`evals/graph-retrieval.md`](evals/graph-retrieval.md) for graph-search evaluation and [`audit/knowledge-graph-report.md`](audit/knowledge-graph-report.md) for architecture, limitations, and QA notes. See [`CONTRIBUTING.md`](CONTRIBUTING.md) before changing routing or references.
 
 ## Sources and license
 
 Original synthesis, released under MIT. No upstream skill text was copied wholesale. See [`SOURCES.md`](SOURCES.md) for references and license notes.
+
+## Knowledge graph retrieval
+
+For a focused task, follow the reference routes in the index. For a journey spanning several components or a decision with competing trade-offs, the bundled standard-library Python tool can search the skill's curated graph and return bounded canonical references:
+
+```bash
+cd skills/ux-ui-intelligence
+python3 scripts/knowledge_graph.py search --query "bulk triage undo" --depth 2 --max-docs 4
+python3 scripts/knowledge_graph.py explain UXI-PAT-INBOX
+python3 scripts/knowledge_graph.py path UXI-PAT-SEARCH UXI-PROB-STALE-SEARCH
+python3 scripts/knowledge_graph.py section UXI-PAT-DATA-GRID
+python3 scripts/knowledge_graph.py diagnose
+```
+
+Search scores are deterministic ranking heuristics, not confidence values. Typed relationships include their context and source IDs; legacy ambiguous links are preserved but are not treated as verified graph edges. The taxonomy is the structured source of truth, Markdown remains the detailed guidance, and generated graph files are checked for freshness. If graph search is unavailable, use `references/INDEX.md` directly.
+
+The retrieval evaluation records curated test scenarios and observed results. These results measure routing against those expected sets only. They are not a user study or proof that Codex will always select or apply the right guidance.

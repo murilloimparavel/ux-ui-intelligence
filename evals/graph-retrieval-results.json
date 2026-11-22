@@ -1,0 +1,252 @@
+{
+  "method": "Deterministic local graph tool executed against a curated expected-relevance set. Direct INDEX routing is the documented baseline, not an independently executed search engine or Codex behavior. Metrics describe this authored sample only.",
+  "cases": [
+    {
+      "id": "GQ-01",
+      "query": "inbox triage bulk actions undo",
+      "expected_concepts": [
+        "UXI-COND-DESTRUCTIVE-ACTION",
+        "UXI-PAT-INBOX"
+      ],
+      "retrieved_concepts": [
+        "UXI-COND-DESTRUCTIVE-ACTION",
+        "UXI-INTENT-TRIAGE",
+        "UXI-PAT-INBOX",
+        "UXI-PAT-MENU",
+        "UXI-PAT-NOTIFICATION-INBOX"
+      ],
+      "expected_refs": [
+        "components/inbox-and-messaging.md"
+      ],
+      "retrieved_refs": [
+        "components/inbox-and-messaging.md",
+        "components/navigation-menus-and-command.md"
+      ],
+      "concept_precision": 0.4,
+      "concept_recall": 1.0,
+      "extra_reference_count": 1,
+      "result_count": 5,
+      "reading_cost_words": 1130
+    },
+    {
+      "id": "GQ-02",
+      "query": "stale search results race pagination",
+      "expected_concepts": [
+        "UXI-PAT-SEARCH",
+        "UXI-PROB-STALE-SEARCH"
+      ],
+      "retrieved_concepts": [
+        "UXI-COMP-SEARCH",
+        "UXI-INTENT-FIND",
+        "UXI-PAT-FILTER",
+        "UXI-PAT-SEARCH",
+        "UXI-PROB-STALE-SEARCH"
+      ],
+      "expected_refs": [
+        "components/search-and-filtering.md"
+      ],
+      "retrieved_refs": [
+        "components/search-and-filtering.md"
+      ],
+      "concept_precision": 0.4,
+      "concept_recall": 1.0,
+      "extra_reference_count": 0,
+      "result_count": 5,
+      "reading_cost_words": 856
+    },
+    {
+      "id": "GQ-03",
+      "query": "form validation error recovery",
+      "expected_concepts": [
+        "UXI-INTENT-COMPLETE-FORM",
+        "UXI-PAT-ERROR-SUMMARY"
+      ],
+      "retrieved_concepts": [
+        "UXI-INTENT-COMPLETE-FORM",
+        "UXI-PAT-ERROR-SUMMARY"
+      ],
+      "expected_refs": [
+        "components/inputs-and-forms.md"
+      ],
+      "retrieved_refs": [
+        "components/feedback-notifications-onboarding.md",
+        "components/inputs-and-forms.md"
+      ],
+      "concept_precision": 1.0,
+      "concept_recall": 1.0,
+      "extra_reference_count": 1,
+      "result_count": 2,
+      "reading_cost_words": 1539
+    },
+    {
+      "id": "GQ-04",
+      "query": "data table grid selection keyboard",
+      "expected_concepts": [
+        "UXI-COMP-DATA",
+        "UXI-PAT-DATA-GRID",
+        "UXI-PAT-DATA-TABLE"
+      ],
+      "retrieved_concepts": [
+        "UXI-COMP-DATA",
+        "UXI-PAT-DATA-GRID"
+      ],
+      "expected_refs": [
+        "components/collections-and-data-grids.md"
+      ],
+      "retrieved_refs": [
+        "components/collections-and-data-grids.md"
+      ],
+      "concept_precision": 1.0,
+      "concept_recall": 0.667,
+      "extra_reference_count": 0,
+      "result_count": 2,
+      "reading_cost_words": 610
+    },
+    {
+      "id": "GQ-05",
+      "query": "dashboard chart interpret data",
+      "expected_concepts": [
+        "UXI-INTENT-INTERPRET-DATA",
+        "UXI-PAT-CHART"
+      ],
+      "retrieved_concepts": [
+        "UXI-INTENT-INTERPRET-DATA",
+        "UXI-PAT-CHART",
+        "UXI-PAT-DASHBOARD"
+      ],
+      "expected_refs": [
+        "components/charts-and-dashboards.md"
+      ],
+      "retrieved_refs": [
+        "components/charts-and-dashboards.md"
+      ],
+      "concept_precision": 0.667,
+      "concept_recall": 1.0,
+      "extra_reference_count": 0,
+      "result_count": 3,
+      "reading_cost_words": 280
+    },
+    {
+      "id": "GQ-06",
+      "query": "menus navigation command palette",
+      "expected_concepts": [
+        "UXI-COMP-NAV-PATTERNS",
+        "UXI-PAT-COMMAND-PALETTE"
+      ],
+      "retrieved_concepts": [
+        "UXI-COMP-NAV-PATTERNS",
+        "UXI-PAT-COMMAND-PALETTE"
+      ],
+      "expected_refs": [
+        "components/navigation-menus-and-command.md"
+      ],
+      "retrieved_refs": [
+        "components/navigation-menus-and-command.md"
+      ],
+      "concept_precision": 1.0,
+      "concept_recall": 1.0,
+      "extra_reference_count": 0,
+      "result_count": 2,
+      "reading_cost_words": 615
+    },
+    {
+      "id": "GQ-07",
+      "query": "settings permissions access safety",
+      "expected_concepts": [
+        "UXI-INTENT-MANAGE-ACCESS",
+        "UXI-PAT-PERMISSIONS"
+      ],
+      "retrieved_concepts": [
+        "UXI-INTENT-MANAGE-ACCESS",
+        "UXI-PAT-PERMISSIONS"
+      ],
+      "expected_refs": [
+        "components/forms-settings-and-permissions.md"
+      ],
+      "retrieved_refs": [
+        "components/forms-settings-and-permissions.md"
+      ],
+      "concept_precision": 1.0,
+      "concept_recall": 1.0,
+      "extra_reference_count": 0,
+      "result_count": 2,
+      "reading_cost_words": 262
+    },
+    {
+      "id": "GQ-08",
+      "query": "motion reduced motion accessibility",
+      "expected_concepts": [
+        "UXI-INTENT-REDUCE-MOTION",
+        "UXI-PAT-MOTION"
+      ],
+      "retrieved_concepts": [
+        "UXI-INTENT-REDUCE-MOTION",
+        "UXI-PAT-MOTION"
+      ],
+      "expected_refs": [
+        "foundations/motion-design.md"
+      ],
+      "retrieved_refs": [
+        "foundations/motion-design.md"
+      ],
+      "concept_precision": 1.0,
+      "concept_recall": 1.0,
+      "extra_reference_count": 0,
+      "result_count": 2,
+      "reading_cost_words": 490
+    },
+    {
+      "id": "GQ-09",
+      "query": "invite team grant role permission journey",
+      "expected_concepts": [
+        "UXI-INTENT-MANAGE-ACCESS",
+        "UXI-PAT-PERMISSIONS"
+      ],
+      "retrieved_concepts": [
+        "UXI-INTENT-MANAGE-ACCESS",
+        "UXI-PAT-PERMISSIONS"
+      ],
+      "expected_refs": [
+        "components/collaboration-and-universal-states.md",
+        "components/forms-settings-and-permissions.md"
+      ],
+      "retrieved_refs": [
+        "components/forms-settings-and-permissions.md"
+      ],
+      "concept_precision": 1.0,
+      "concept_recall": 1.0,
+      "extra_reference_count": 0,
+      "result_count": 2,
+      "reading_cost_words": 262
+    },
+    {
+      "id": "GQ-10",
+      "query": "fewer clicks versus safe bulk deletion",
+      "expected_concepts": [
+        "UXI-COND-DESTRUCTIVE-ACTION",
+        "UXI-PAT-INBOX"
+      ],
+      "retrieved_concepts": [
+        "UXI-COND-DESTRUCTIVE-ACTION",
+        "UXI-INTENT-TRIAGE",
+        "UXI-PAT-INBOX"
+      ],
+      "expected_refs": [
+        "components/inbox-and-messaging.md"
+      ],
+      "retrieved_refs": [
+        "components/inbox-and-messaging.md"
+      ],
+      "concept_precision": 0.667,
+      "concept_recall": 1.0,
+      "extra_reference_count": 0,
+      "result_count": 3,
+      "reading_cost_words": 515
+    }
+  ],
+  "macro_concept_precision": 0.813,
+  "macro_concept_recall": 0.967,
+  "mean_extra_references": 0.2,
+  "total_graph_search_processes": 10,
+  "runtime_dependencies": "Python standard library only"
+}

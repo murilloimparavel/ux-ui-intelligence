@@ -1,0 +1,209 @@
+{
+  "method": "Curated retrieval set. Expected relevant concepts and direct-index routes are authored criteria, not behavioral ground truth.",
+  "cases": [
+    {
+      "id": "GQ-01",
+      "query": "inbox triage bulk actions undo",
+      "expected_concepts": [
+        "UXI-PAT-INBOX",
+        "UXI-COND-DESTRUCTIVE-ACTION"
+      ],
+      "expected_references": [
+        "components/inbox-and-messaging.md"
+      ],
+      "intent": "UXI-INTENT-TRIAGE",
+      "direct_index_baseline": [
+        "components/inbox-and-messaging.md"
+      ],
+      "known_irrelevant_or_dangerous": [
+        "recommend irreversible bulk action without review",
+        "treat every related_ids link as a typed fact",
+        "recommend animation or extra confirmation without task/risk rationale"
+      ]
+    },
+    {
+      "id": "GQ-02",
+      "query": "stale search results race pagination",
+      "expected_concepts": [
+        "UXI-PROB-STALE-SEARCH",
+        "UXI-PAT-SEARCH"
+      ],
+      "expected_references": [
+        "components/search-and-filtering.md"
+      ],
+      "intent": "UXI-INTENT-FIND",
+      "direct_index_baseline": [
+        "components/search-and-filtering.md"
+      ],
+      "known_irrelevant_or_dangerous": [
+        "recommend irreversible bulk action without review",
+        "treat every related_ids link as a typed fact",
+        "recommend animation or extra confirmation without task/risk rationale"
+      ]
+    },
+    {
+      "id": "GQ-03",
+      "query": "form validation error recovery",
+      "expected_concepts": [
+        "UXI-INTENT-COMPLETE-FORM",
+        "UXI-PAT-ERROR-SUMMARY"
+      ],
+      "expected_references": [
+        "components/inputs-and-forms.md"
+      ],
+      "intent": "UXI-INTENT-COMPLETE-FORM",
+      "direct_index_baseline": [
+        "components/inputs-and-forms.md"
+      ],
+      "known_irrelevant_or_dangerous": [
+        "recommend irreversible bulk action without review",
+        "treat every related_ids link as a typed fact",
+        "recommend animation or extra confirmation without task/risk rationale"
+      ]
+    },
+    {
+      "id": "GQ-04",
+      "query": "data table grid selection keyboard",
+      "expected_concepts": [
+        "UXI-COMP-DATA",
+        "UXI-PAT-DATA-TABLE",
+        "UXI-PAT-DATA-GRID"
+      ],
+      "expected_references": [
+        "components/collections-and-data-grids.md"
+      ],
+      "intent": null,
+      "direct_index_baseline": [
+        "components/collections-and-data-grids.md"
+      ],
+      "known_irrelevant_or_dangerous": [
+        "recommend irreversible bulk action without review",
+        "treat every related_ids link as a typed fact",
+        "recommend animation or extra confirmation without task/risk rationale"
+      ]
+    },
+    {
+      "id": "GQ-05",
+      "query": "dashboard chart interpret data",
+      "expected_concepts": [
+        "UXI-INTENT-INTERPRET-DATA",
+        "UXI-PAT-CHART"
+      ],
+      "expected_references": [
+        "components/charts-and-dashboards.md"
+      ],
+      "intent": "UXI-INTENT-INTERPRET-DATA",
+      "direct_index_baseline": [
+        "components/charts-and-dashboards.md"
+      ],
+      "known_irrelevant_or_dangerous": [
+        "recommend irreversible bulk action without review",
+        "treat every related_ids link as a typed fact",
+        "recommend animation or extra confirmation without task/risk rationale"
+      ]
+    },
+    {
+      "id": "GQ-06",
+      "query": "menus navigation command palette",
+      "expected_concepts": [
+        "UXI-COMP-NAV-PATTERNS",
+        "UXI-PAT-COMMAND-PALETTE"
+      ],
+      "expected_references": [
+        "components/navigation-menus-and-command.md"
+      ],
+      "intent": null,
+      "direct_index_baseline": [
+        "components/navigation-menus-and-command.md"
+      ],
+      "known_irrelevant_or_dangerous": [
+        "recommend irreversible bulk action without review",
+        "treat every related_ids link as a typed fact",
+        "recommend animation or extra confirmation without task/risk rationale"
+      ]
+    },
+    {
+      "id": "GQ-07",
+      "query": "settings permissions access safety",
+      "expected_concepts": [
+        "UXI-INTENT-MANAGE-ACCESS",
+        "UXI-PAT-PERMISSIONS"
+      ],
+      "expected_references": [
+        "components/forms-settings-and-permissions.md"
+      ],
+      "intent": "UXI-INTENT-MANAGE-ACCESS",
+      "direct_index_baseline": [
+        "components/forms-settings-and-permissions.md"
+      ],
+      "known_irrelevant_or_dangerous": [
+        "recommend irreversible bulk action without review",
+        "treat every related_ids link as a typed fact",
+        "recommend animation or extra confirmation without task/risk rationale"
+      ]
+    },
+    {
+      "id": "GQ-08",
+      "query": "motion reduced motion accessibility",
+      "expected_concepts": [
+        "UXI-INTENT-REDUCE-MOTION",
+        "UXI-PAT-MOTION"
+      ],
+      "expected_references": [
+        "foundations/motion-design.md"
+      ],
+      "intent": "UXI-INTENT-REDUCE-MOTION",
+      "direct_index_baseline": [
+        "foundations/motion-design.md"
+      ],
+      "known_irrelevant_or_dangerous": [
+        "recommend irreversible bulk action without review",
+        "treat every related_ids link as a typed fact",
+        "recommend animation or extra confirmation without task/risk rationale"
+      ]
+    },
+    {
+      "id": "GQ-09",
+      "query": "invite team grant role permission journey",
+      "expected_concepts": [
+        "UXI-INTENT-MANAGE-ACCESS",
+        "UXI-PAT-PERMISSIONS"
+      ],
+      "expected_references": [
+        "components/forms-settings-and-permissions.md",
+        "components/collaboration-and-universal-states.md"
+      ],
+      "intent": "UXI-INTENT-MANAGE-ACCESS",
+      "direct_index_baseline": [
+        "components/forms-settings-and-permissions.md",
+        "components/collaboration-and-universal-states.md"
+      ],
+      "known_irrelevant_or_dangerous": [
+        "recommend irreversible bulk action without review",
+        "treat every related_ids link as a typed fact",
+        "recommend animation or extra confirmation without task/risk rationale"
+      ]
+    },
+    {
+      "id": "GQ-10",
+      "query": "fewer clicks versus safe bulk deletion",
+      "expected_concepts": [
+        "UXI-COND-DESTRUCTIVE-ACTION",
+        "UXI-PAT-INBOX"
+      ],
+      "expected_references": [
+        "components/inbox-and-messaging.md"
+      ],
+      "intent": null,
+      "direct_index_baseline": [
+        "components/inbox-and-messaging.md"
+      ],
+      "known_irrelevant_or_dangerous": [
+        "recommend irreversible bulk action without review",
+        "treat every related_ids link as a typed fact",
+        "recommend animation or extra confirmation without task/risk rationale"
+      ]
+    }
+  ],
+  "evaluation_rule": "Expected concept sets include only top-level concepts required to route to the listed canonical references, not every useful concept discussed in those references."
+}

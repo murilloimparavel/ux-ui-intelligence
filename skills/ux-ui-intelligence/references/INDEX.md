@@ -1,0 +1,43 @@
+# Reference index
+
+Use this index to load only the material that fits the request. Start with one foundation or component page; add a decision matrix or workflow only when it resolves an actual choice or process need. Most focused tasks need one to four files.
+
+## Route by goal
+
+| Goal | Read |
+| --- | --- |
+| Understand goals, context, cognition, or mental models | [Human behavior and cognition](foundations/human-behavior-and-cognition.md) |
+| Plan or assess interviews, usability tests, analytics, or research quality | [Research and validation](foundations/research-and-validation.md) |
+| Map tasks, journeys, content structure, labels, or findability | [Journeys and information architecture](foundations/journeys-and-information-architecture.md), optionally [design a flow](workflows/design-a-flow.md) |
+| Specify controls, feedback, errors, status, or recovery | [Interaction and states](foundations/interaction-and-states.md) |
+| Improve visual hierarchy, responsive presentation, or design-system rules | [Visual UI](foundations/visual-ui.md), [visual systems and engineering](foundations/visual-systems-and-engineering.md) |
+| Decide whether/how to animate | [Motion design](foundations/motion-design.md), [motion or stillness](decisions/motion-or-stillness.md) |
+| Review an existing screen or journey | [Review an interface](workflows/review-interface.md), plus the matching family page |
+| Standardize a reusable component | [Audit a component](workflows/audit-component.md), plus the matching family page |
+| Validate a proposal or report results | [Evaluation and validation](foundations/evaluation-and-validation.md), [validate and report](workflows/validate-and-report.md) |
+| Prepare design/research/engineering handoff | [Collaboration and handoffs](foundations/collaboration-and-handoffs.md), optionally [collaboration and universal states](components/collaboration-and-universal-states.md) |
+
+## Route by component family
+
+| Family | Read |
+| --- | --- |
+| Search, live filtering, advanced filters, saved views, sorting, pagination | [Search and filtering](components/search-and-filtering.md), optionally [search versus browse](decisions/search-vs-browse.md), [pagination versus infinite scroll](decisions/pagination-vs-infinite-scroll.md) |
+| Inbox, triage queues, messaging threads, composers, delivery states | [Inbox and messaging](components/inbox-and-messaging.md) |
+| Navigation, dialogs, drawers, menus | [Navigation and overlays](components/navigation-and-overlays.md), optionally [modal, drawer, or page](decisions/modal-drawer-page.md) |
+| Collections, cards, lists, tables, data grids, virtualization | [Collections and data grids](components/collections-and-data-grids.md), optionally [cards versus table](decisions/cards-vs-table.md) |
+| Charts, dashboards, metrics | [Charts and dashboards](components/charts-and-dashboards.md), optionally [choose a chart](decisions/choose-a-chart.md) |
+| Inputs, forms, validation | [Inputs and forms](components/inputs-and-forms.md), [forms, settings, and permissions](components/forms-settings-and-permissions.md), optionally [forms and permissions](decisions/forms-and-permissions.md) |
+| Settings, save behavior, permissions | [Forms, settings, and permissions](components/forms-settings-and-permissions.md), optionally [forms and permissions](decisions/forms-and-permissions.md), [autosave, save, or undo](decisions/autosave-save-undo.md) |
+| Shared editing, ownership, conflicts, universal states | [Collaboration and universal states](components/collaboration-and-universal-states.md) |
+| Feedback, notifications, onboarding, empty states | [Feedback, notifications, and onboarding](components/feedback-notifications-onboarding.md) |
+| Menus, command palette, contextual actions | [Navigation, menus, and command palettes](components/navigation-menus-and-command.md) |
+
+## Ownership and terms
+
+Each reference names its canonical owner and applicability boundary. The stable registry is [taxonomy.json](taxonomy.json); concept IDs, types, aliases, relations, status, and review date live there. Source metadata needed by local retrieval is bundled in `taxonomy.json`; the repository-level [`SOURCES.md`](../../../SOURCES.md) remains the human-readable attribution record.
+
+Terms: HCI/IHC, UX, UI, component patterns, evaluation, and common English/Portuguese variants are indexed as aliases in the taxonomy. Six knowledge domains are represented by the foundation references: human factors; journeys/IA; interaction/components; visual UI/systems; motion; evaluation/accessibility/research operations. Split files keep routes focused; taxonomy domain keys group them without merging references. The skill responds in the user's language.
+
+## Graph retrieval
+
+For multi-component journeys, competing patterns, or trade-offs spanning domains, use the local graph to find bounded candidate references and contraindications. Run `python3 scripts/knowledge_graph.py search --query "bulk triage undo" --depth 2 --max-docs 4`; filter with `--domain`, `--type`, `--component-type`, `--intent`, or repeat `--relation`. The result explains relation paths and reading cost. Scores are ranking heuristics, not confidence. Read the returned Markdown references before recommending a design. For focused tasks, use the routes above directly. If Python is unavailable, use this index. Do not load generated/knowledge-graph.json into context.

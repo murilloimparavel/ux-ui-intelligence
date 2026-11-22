@@ -1,6 +1,8 @@
-# Human factors and research
+# Human behavior and cognition
 
 Use this module when user goals, cognition, physical context, accessibility needs, or behavioral assumptions could change the design decision.
+
+**Type:** foundation. **Owner:** `UXI-FND-HUMAN`. **Applies:** interpreting goals, mental models, attention, memory, perception, and context. **Does not apply:** diagnosing or generalizing an individual from a heuristic or demographic label.
 
 ## Frame the task
 
@@ -25,6 +27,25 @@ Cognitive load, memory, attention, perception, feedback, mapping, signifiers, an
 
 Use behavior design ethically. Make consequences clear, allow meaningful refusal, and avoid dark patterns that exploit urgency, confusion, defaults, or social pressure.
 
+Consider physical, social, language, device, environmental, and situational context. Treat disability access as a design requirement and recognize that needs vary across people and situations. Do not infer an individual's abilities or preferences from a category.
+
+### Use models as lenses, not shortcuts
+
+- **Recognition and memory:** can the user recognize relevant options or must they recall a code/name? Search, recent items, and visible context can help, but each adds maintenance and privacy costs.
+- **Attention and signal:** does emphasis help distinguish the next action, or add competing alerts? Repeated banners and badges can lose salience.
+- **Choice and decision time:** more choices can increase search/decision work in some tasks, but collapsing choices can hide useful options or make the path longer. Selection-set structure and familiarity matter. Treat Hick-Hyman law as a model with assumptions, not a mandate to remove options.
+- **Feedback and mapping:** can the user predict what the control affects and confirm the system registered the action?
+- **Cognitive load:** identify information the user must hold in working memory, externalize stable context, and remove irrelevant steps. Do not claim a cognitive-load reduction without observing the task.
+- **Error and recovery:** prevent high-cost slips where possible; preserve reversibility and a path to recover from understandable mistakes.
+
+### Human factors and inclusive context
+
+Separate knowledge of the task from knowledge of the interface. Novices may need labels and examples; experts may benefit from shortcuts, but essential tasks still require a visible route. Validate shortcuts and adaptive behavior rather than assuming expertise. Consider permanent, temporary, and situational access needs, language proficiency, motor accuracy, low vision, cognitive variation, interruptions, assistive technology, and constrained networks. Avoid turning any disability or age category into a uniform persona.
+
 ## Plan validation
 
 Write neutral tasks that describe a goal without telling participants which control to use. Define observable success, failure, recovery, and the evidence to collect. Test the riskiest assumption with the smallest credible method. State how evidence could change the design.
+
+## Related
+
+See [research and validation](research-and-validation.md), [journeys and information architecture](journeys-and-information-architecture.md), and the [validate and report workflow](../workflows/validate-and-report.md).

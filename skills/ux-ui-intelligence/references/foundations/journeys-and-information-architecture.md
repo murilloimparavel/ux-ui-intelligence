@@ -1,5 +1,7 @@
 # Journeys and information architecture
 
+**Type:** foundation. **Owner:** `UXI-FND-IA`. **Applies:** task flows, journeys, service structure, labels, navigation, findability. **Does not apply:** visual styling without a navigation or content-structure question.
+
 Use this module for task paths, service journeys, content structure, navigation, labels, search, and filters.
 
 ## Choose the right model
@@ -8,9 +10,15 @@ A **task flow** describes a simple linear sequence. A **user flow** captures cho
 
 For nontrivial tasks, include actor and trigger, goal, entry points, decisions, required information, system responses, exits, and recovery. Consider interruption, return, permission, stale state, and repeat use when relevant. Draw important failure paths before polishing the happy path.
 
+## Model the service around the task
+
+Separate user goal, business process, interface steps, and backstage dependencies. A service blueprint is useful when handoffs or operational constraints shape the experience; it is overhead for a single simple interaction. Map actors, triggers, user actions, visible system responses, support/help, and failure recovery. Include entry and exit conditions and what survives returning later. A journey map needs evidence and a defined scope; don't fill emotional curves with invented sentiment.
+
 ## Organize for findability
 
 Group and name information according to users' tasks and vocabulary. Keep terms consistent for the same concept. When findability is uncertain, validate labels and grouping with first-click tasks, card sorting, tree testing, or search-log analysis, as appropriate.
+
+Keep content taxonomy and navigation structure distinct when they have different jobs. Do not copy internal organizational charts into user navigation by default. Prefer mutually understandable labels; use breadcrumbs only where hierarchy helps recover orientation. Progressive disclosure is useful for optional detail, but avoid hiding essential requirements or adding a forced wizard to a task users can complete directly. Every new step needs a user-facing reason such as dependency, risk control, or comprehension.
 
 ## Search, filters, and sorting
 
@@ -42,3 +50,9 @@ Measure before setting performance targets. Track p95 end-to-end result latency 
 ## Cover states
 
 Consider initial, loading, first-use empty, filtered empty, populated, sparse, overflow, partial failure, recoverable error, success, disabled, permission-denied, stale/conflict, and offline/degraded states where they can occur. For every relevant state, make clear what happened and what useful action comes next.
+
+For long journeys, identify save/return behavior, identity/permission transitions, interruption points, duplicate submissions, confirmation, and whether the user can review before committing. Reduce redundant collection across steps by reusing known data safely, while allowing correction.
+
+## Related
+
+See component guidance for [search and filtering](../components/search-and-filtering.md) and [navigation and overlays](../components/navigation-and-overlays.md). Use [design a flow](../workflows/design-a-flow.md) for a repeatable flow design process.
