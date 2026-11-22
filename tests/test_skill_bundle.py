@@ -308,7 +308,8 @@ class SkillBundleTests(unittest.TestCase):
         self.assertIn("UXI-COMP-DATA", top)
         self.assertIn("UXI-PAT-DATA-GRID", top)
         self.assertNotIn("UXI-PAT-NOTIFICATION-INBOX", top)
-        self.assertTrue(result["critical_contraindications"])
+        self.assertFalse(result["critical_contraindications"])
+        self.assertFalse(result["conditional_guidance"])
 
     def test_short_generic_aliases_are_candidates_not_confident_seeds(self):
         import importlib.util
@@ -338,10 +339,150 @@ class SkillBundleTests(unittest.TestCase):
         query = "UXI-INTENT-TRIAGE"
         self.assertLess(module.score(graph["nodes"]["UXI-PAT-INBOX"], query), 65)
         result = module.search(graph, query=query, depth=1)
-        self.assertTrue(any(item["from"] == "UXI-PAT-INBOX" and item["type"] == "AVOID_WHEN" for item in result["critical_contraindications"]))
+        self.assertFalse(result["critical_contraindications"])
+        self.assertTrue(result["conditional_guidance"])
         limited = module.search(graph, query=query, depth=1, max_results=1, types=["intent"])
         self.assertEqual([item["id"] for item in limited["results"]], ["UXI-INTENT-TRIAGE"])
-        self.assertTrue(any(item["from"] == "UXI-PAT-INBOX" for item in limited["critical_contraindications"]))
+        self.assertFalse(limited["critical_contraindications"])
+
+    def test_conditional_contraindication_requires_destructive_or_recovery_evidence(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("knowledge_graph", SKILL / "scripts" / "knowledge_graph.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        graph = module.load_graph()
+        positive_queries = (
+            "Ao apagar mensagens em massa, permitir recuperação da ação",
+            "Remove many messages at once and undo the action",
+            "delete messages from the shared inbox",
+        )
+        for query in positive_queries:
+            with self.subTest(query=query):
+                result = module.search(graph, query=query, depth=2, types=["component"], max_results=1)
+                self.assertEqual([item["id"] for item in result["results"]], ["UXI-COMP-INBOX"])
+                self.assertTrue(any(item["from"] == "UXI-PAT-INBOX" for item in result["critical_contraindications"]))
+        negative_queries = (
+            "inbox prioritize new messages",
+            "triage incoming customer requests",
+            "UXI-INTENT-TRIAGE",
+            "bulk actions",
+            "ações em massa",
+            "delete a form field",
+        )
+        for query in negative_queries:
+            with self.subTest(query=query):
+                result = module.search(graph, query=query, depth=2)
+                self.assertFalse(result["critical_contraindications"])
+                if query in ("inbox prioritize new messages", "triage incoming customer requests", "UXI-INTENT-TRIAGE", "bulk actions", "ações em massa"):
+                    self.assertTrue(result["conditional_guidance"])
+                    self.assertEqual(result["conditional_guidance"][0]["condition_status"], "not_established_by_query")
+                    self.assertIn("## Conditional guidance (condition not established)", module.markdown(result))
+                else:
+                    self.assertFalse(result["conditional_guidance"])
+        unrelated_delete = module.search(graph, query="delete a form field", depth=2)
+        self.assertFalse(unrelated_delete["critical_contraindications"])
+        self.assertFalse(unrelated_delete["conditional_guidance"])
+
+    def test_negation_scope_and_mixed_actions_keep_contraindication_uncertain(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("knowledge_graph", SKILL / "scripts" / "knowledge_graph.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        graph = module.load_graph()
+        negated_queries = (
+            "do not delete messages from the inbox",
+            "don't delete messages from the inbox",
+            "I do not want users to delete messages",
+            "never allow users to permanently delete messages",
+            "não apagar mensagens da caixa de entrada",
+            "não permitir exclusão em massa",
+            "delete messages only one at a time",
+            "delete messages one by one",
+            "excluir mensagens uma por vez",
+        )
+        for query in negated_queries:
+            with self.subTest(query=query):
+                result = module.search(graph, query=query, depth=2)
+                self.assertFalse(result["critical_contraindications"])
+                self.assertTrue(any(item["condition_status"] == "not_established_by_query" for item in result["conditional_guidance"]))
+        folder = module.search(graph, query="delete the inbox folder", depth=2)
+        self.assertFalse(folder["critical_contraindications"])
+        self.assertFalse(folder["conditional_guidance"])
+        for query in ("delete messages from inbox folder", "delete messages inside the inbox folder"):
+            with self.subTest(query=query):
+                result = module.search(graph, query=query, depth=2)
+                self.assertTrue(any(item["from"] == "UXI-PAT-INBOX" for item in result["critical_contraindications"]))
+        archived = module.search(graph, query="permanently archive inbox messages", depth=2)
+        self.assertFalse(archived["critical_contraindications"])
+        self.assertTrue(archived["conditional_guidance"])
+        mixed = module.search(
+            graph,
+            query="In the shared inbox, mark messages as read because it is reversible, and permanently delete messages that must not be recovered.",
+            depth=2,
+        )
+        warning = next(item for item in mixed["critical_contraindications"] if item["from"] == "UXI-PAT-INBOX")
+        self.assertEqual(warning["condition_status"], "supported_by_query")
+        self.assertIn("delete", warning["condition_evidence"])
+        self.assertIn("other co-mentioned actions were not evaluated", warning["condition_scope_note"].lower())
+        self.assertIn("Scope: ", module.markdown(mixed))
+
+    def test_bounded_action_does_not_suppress_a_separate_destructive_action(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("knowledge_graph", SKILL / "scripts" / "knowledge_graph.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        graph = module.load_graph()
+        supported_mixed_queries = (
+            "delete messages one by one and permanently delete all inbox messages",
+            "delete messages one by one; permanently delete all inbox messages",
+        )
+        for query in supported_mixed_queries:
+            with self.subTest(query=query):
+                result = module.search(graph, query=query, depth=2)
+                warning = next(item for item in result["critical_contraindications"] if item["from"] == "UXI-PAT-INBOX")
+                self.assertEqual(warning["condition_status"], "supported_by_query")
+                self.assertIn("delete", warning["condition_evidence"])
+
+        unrelated_actions = (
+            "Do not delete inbox messages, but permanently delete the inbox folder",
+            "Delete inbox messages one by one; permanently delete the user account",
+            "delete messages one by one and remove the entire inbox",
+        )
+        for query in unrelated_actions:
+            with self.subTest(query=query):
+                result = module.search(graph, query=query, depth=2)
+                self.assertFalse(result["critical_contraindications"])
+                self.assertTrue(any(item["condition_status"] == "not_established_by_query" for item in result["conditional_guidance"]))
+
+        negated = module.search(
+            graph,
+            query="delete messages one by one and do not remove the entire inbox",
+            depth=2,
+        )
+        self.assertFalse(negated["critical_contraindications"])
+        self.assertTrue(any(item["condition_status"] == "not_established_by_query" for item in negated["conditional_guidance"]))
+
+        mixed_negation = module.search(
+            graph,
+            query="do not delete individual messages but remove the entire inbox",
+            depth=2,
+        )
+        self.assertFalse(mixed_negation["critical_contraindications"])
+        self.assertTrue(any(item["condition_status"] == "not_established_by_query" for item in mixed_negation["conditional_guidance"]))
+
+    def test_short_query_reports_lexical_ambiguity_without_changing_ranking(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("knowledge_graph", SKILL / "scripts" / "knowledge_graph.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        graph = module.load_graph()
+        result = module.search(graph, query="grid", depth=1)
+        self.assertEqual(result["results"][0]["id"], "UXI-COMP-DATA")
+        self.assertGreaterEqual(len(result["ambiguous_candidates"]), 2)
+        self.assertIn("UXI-COMP-DATA", {item["id"] for item in result["ambiguous_candidates"]})
+        self.assertIn("UXI-PAT-DATA-GRID", {item["id"] for item in result["ambiguous_candidates"]})
+        unique = module.search(graph, query="research", depth=1)
+        self.assertFalse(unique["ambiguous_candidates"])
 
     def test_portuguese_bulk_message_deletion_surfaces_safety_with_filter(self):
         import importlib.util

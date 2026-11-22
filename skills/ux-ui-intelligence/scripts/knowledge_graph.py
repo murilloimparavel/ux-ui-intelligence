@@ -78,6 +78,63 @@ def score(n,q):
  coverage=weighted/max(min(total,18.0),1)
  if not signals or coverage<0.20:return 0
  return min(84,int(30+coverage*55+min(len(signals),4)*2))
+def condition_is_evidenced(node,q,scope_node=None):
+ if not q:return False
+ return bool(condition_evidence(node,q,scope_node))
+def condition_evidence(node,q,scope_node=None):
+ if not q or norm(q)==norm(node.get('id','')):return []
+ if node.get('id')!='UXI-COND-DESTRUCTIVE-ACTION':
+  return [norm(node.get('title',''))] if score(node,q)>=65 else []
+ clause_boundaries={'and','but','however','then','while','whereas','or','yet','mas','porem','entao','enquanto','ou'}
+ words=[]; clause_ids=[]; clause_id=0
+ for segment in re.split(r'[,;.!?\n]+',str(q)):
+  for word in norm(segment).split():
+   if word in clause_boundaries:
+    words.append(word); clause_ids.append(clause_id); clause_id+=1
+   else:
+    words.append(word); clause_ids.append(clause_id)
+  clause_id+=1
+ destructive={'delete','deletes','deleted','deleting','deletion','remove','removes','removed','removing','erase','erases','erased','erasing','destroy','destructive','apagar','apague','apagando','apagou','excluir','exclui','excluindo','exclusao','exclusoes','deletar','deletando','remover','remocao','destrutivo','destrutiva'}
+ scale={'bulk','many','multiple','hundreds','mass','batch','lote','massa','centenas','muitos','muitas','varios','varias'}
+ recovery={'undo','recover','recovery','reversible','rollback','restore','desfazer','recuperacao','reversivel','restaurar'}
+ negators={'not','never','no','without','nao','nunca','sem'}
+ negator_pairs={('don','t'),('doesn','t'),('didn','t'),('can','t'),('couldn','t'),('won','t'),('wouldn','t'),('shouldn','t'),('mustn','t')}
+ def affirmed_positions(terms):
+  found=[]
+  for index,word in enumerate(words):
+   if word not in terms:continue
+   previous=[item for offset,item in enumerate(words[:index]) if clause_ids[offset]==clause_ids[index]][-8:]
+   negated=any(item in negators for item in previous) or any(tuple(previous[offset:offset+2]) in negator_pairs for offset in range(max(0,len(previous)-1)))
+   if 'not' in previous and 'only' in previous[previous.index('not')+1:]:negated=False
+   if not negated:found.append(index)
+  return found
+ def affirmed_terms(terms):
+  return [words[index] for index in affirmed_positions(terms)]
+ affirmed_destructive_positions=affirmed_positions(destructive)
+ if scope_node=='UXI-PAT-INBOX':
+  message_terms={'message','messages','email','emails','thread','threads','mensagem','mensagens','conversa','conversas'}
+  message_clauses={clause_ids[index] for index,word in enumerate(words) if word in message_terms}
+  affirmed_destructive_positions=[index for index in affirmed_destructive_positions if clause_ids[index] in message_clauses]
+ affirmed_destructive=[words[index] for index in affirmed_destructive_positions]
+ if affirmed_destructive:
+  bounded={'single','one','individual','individually','separately','separate','um','uma','unico','unica','individualmente','separadamente'}
+  bounded_phrases=('one at a time','one by one','um de cada vez','uma de cada vez','um por vez','uma por vez')
+  bounded_destructive=[]
+  for index in affirmed_destructive_positions:
+   word=words[index]
+   clause_words=[item for offset,item in enumerate(words) if clause_ids[offset]==clause_ids[index]]
+   clause_text=' '.join(clause_words)
+   bounded_scope=bool(set(clause_words)&bounded) and (any(phrase in clause_text for phrase in bounded_phrases) or bool(set(clause_words)&{'individually','individualmente','separately','separadamente'}))
+   if not bounded_scope:bounded_destructive.append(word)
+  high_recovery={'permanent','permanently','permanente','permanentemente','irreversible','irreversibly','irreversivel','irreversivelmente','undo','recover','recovery','rollback','restore','desfazer','recuperacao','restaurar'}
+  destructive_clauses={clause_ids[index] for index in affirmed_destructive_positions}
+  explicit_high_recovery=any(clause_ids[index] in destructive_clauses for index in affirmed_positions(high_recovery))
+  if bounded_destructive or explicit_high_recovery:return affirmed_destructive
+  return []
+ if set(words)&destructive and not affirmed_destructive:
+  return []
+ affirmed_scale=affirmed_terms(scale); affirmed_recovery=affirmed_terms(recovery)
+ return sorted(set(affirmed_scale+affirmed_recovery)) if affirmed_scale and affirmed_recovery else []
 def search(g,query='',concept=None,domain=None,types=None,component_type=None,intent=None,relations=None,depth=1,max_results=10,max_docs=4,budget_chars=12000):
  if not 0<=depth<=3: raise ValueError('depth must be 0..3')
  if not 1<=max_results<=20 or not 0<=max_docs<=8: raise ValueError('result limits out of range')
@@ -97,7 +154,7 @@ def search(g,query='',concept=None,domain=None,types=None,component_type=None,in
     ranked=sorted(((score(n,intent),i) for i,n in g['nodes'].items() if n.get('type')=='intent'),key=lambda x:(-x[0],x[1]));seeds=[i for value,i in ranked if value>=60]
  else:
   ranked=sorted(((score(n,query),i) for i,n in g['nodes'].items() if n['type'] not in {'source','document'}),key=lambda x:(-x[0],x[1])); seeds=[i for s,i in ranked if s>=40 and (g['nodes'][i]['type']!='problem' or s>=50)][:12]
- if not seeds:return {'query':query,'results':[],'recommended_references':[],'ambiguous_candidates':[],'critical_contraindications':[],'truncated_references':[],'reference_status':[],'remaining_budget_chars':budget_chars,'notes':['No matching concepts. This graph contains no evidence for the query. Try a canonical ID/alias or use INDEX.md.']}
+ if not seeds:return {'query':query,'results':[],'recommended_references':[],'ambiguous_candidates':[],'critical_contraindications':[],'conditional_guidance':[],'truncated_references':[],'reference_status':[],'remaining_budget_chars':budget_chars,'notes':['No matching concepts. This graph contains no evidence for the query. Try a canonical ID/alias or use INDEX.md.']}
  allowed=set(relations or []); best={}; queue=deque()
  seed_scores={i:max(score(g['nodes'][i],query),85 if concept or intent else 0) for i in seeds}
  for i in seeds: queue.append((i,0,seed_scores[i],[i],[]))
@@ -179,24 +236,52 @@ def search(g,query='',concept=None,domain=None,types=None,component_type=None,in
   reference_status.append({'path':ref,'status':'omitted_by_max_docs'})
   truncated.append(ref)
  # Always recover critical contraindications when they match the query concepts.
- critical=[]
+ critical=[]; conditional_guidance=[]
  # Keep safety constraints independent of presentation filters and max_results:
  # a relevant traversed pattern may be absent from the displayed result list.
- critical_nodes={node_id for node_id,(value,_,_,_) in best.items() if value>=65}
- critical_nodes.update(node_id for node_id,value in seed_scores.items() if value>=65)
+ inbox_context_terms={'inbox','message','messages','email','emails','thread','threads','triage','caixa','entrada','mensagem','mensagens','conversa','conversas'}
  for e in g['edges']:
   if e['type']!='AVOID_WHEN':continue
-  if e['from'] in critical_nodes or e['to'] in critical_nodes:
-   critical.append({'from':e['from'],'to':e['to'],'type':e['type'],'context':e['context'],'source_ids':e['source_ids']})
+  condition_ids=[node_id for node_id in (e['from'],e['to']) if g['nodes'].get(node_id,{}).get('type')=='condition']
+  relevant=any(best.get(node_id,(0,))[0]>=45 for node_id in (e['from'],e['to']))
+  if e['from']=='UXI-PAT-INBOX' and query:
+   intent_context=any(g['nodes'].get(node_id,{}).get('type')=='intent' and score(g['nodes'][node_id],query)>=85 for node_id in seed_scores)
+   source=g['nodes'][e['from']]
+   related_component_context=any(node.get('type')=='component' and node.get('canonical_ref')==source.get('canonical_ref') and best.get(node_id,(0,))[0]>=45 for node_id,node in g['nodes'].items())
+   condition_node=g['nodes'][e['to']] if g['nodes'].get(e['to'],{}).get('type')=='condition' else g['nodes'][e['from']]
+   direct_pattern_alias=norm(query) in [norm(alias) for alias in source.get('aliases',[])]
+   object_terms=set(tokens(query)) & inbox_context_terms
+   non_message_object_terms={'folder','folders','directory','directories','carpeta','carpetas','label','labels','etiqueta','etiquetas'}
+   explicit_message_terms={'message','messages','email','emails','thread','threads','mensagem','mensagens','conversa','conversas'}
+   names_messages=bool(set(tokens(query)) & explicit_message_terms)
+   message_context=bool(object_terms) and (not (set(tokens(query)) & non_message_object_terms) or names_messages)
+   direct_condition_query=score(condition_node,query)>=65
+   relevant=(relevant or related_component_context) and (message_context or intent_context or direct_pattern_alias or direct_condition_query)
+  if not relevant:continue
+  item={'from':e['from'],'to':e['to'],'type':e['type'],'context':e['context'],'source_ids':e['source_ids']}
+  scope_node=next((node_id for node_id in (e['from'],e['to']) if g['nodes'].get(node_id,{}).get('type')=='pattern'),None)
+  if condition_ids and any(condition_is_evidenced(g['nodes'][node_id],query,scope_node) for node_id in condition_ids):
+   evidence=next(condition_evidence(g['nodes'][node_id],query,scope_node) for node_id in condition_ids if condition_evidence(g['nodes'][node_id],query,scope_node))
+   scope_note='Applicability is supported only for the action represented by the matched evidence. Other co-mentioned actions were not evaluated.'
+   critical.append({**item,'condition_status':'supported_by_query','condition_evidence':evidence,'condition_scope_note':scope_note})
+  elif condition_ids:
+   conditional_guidance.append({**item,'condition_status':'not_established_by_query'})
+  else:critical.append(item)
  exact_matches=[]
  if query:
   normalized_query=norm(query)
   exact_matches=[{'id':n['id'],'title':n['title'],'type':n['type']} for n in g['nodes'].values() if n['type'] not in {'source','document'} and (normalized_query==norm(n.get('title','')) or normalized_query in [norm(alias) for alias in n.get('aliases',[])])]
+  if len(exact_matches)<=1 and len(tokens(query))==1:
+   lexical_candidates=sorted(((score(n,query),i,n) for i,n in g['nodes'].items() if n['type'] not in {'source','document'}),key=lambda item:(-item[0],item[1]))
+   lexical_candidates=[item for item in lexical_candidates if item[0]>=60]
+   if len(lexical_candidates)>1 and lexical_candidates[0][0]==lexical_candidates[1][0]:
+    top_score=lexical_candidates[0][0]
+    exact_matches=[{'id':node_id,'title':node['title'],'type':node['type']} for value,node_id,node in lexical_candidates if value>=max(60,top_score-20)]
  weak_only=sorted(weak_refs-set(tally))
  for ref in weak_only:reference_status.append({'path':ref,'status':'lower_ranked_candidate'})
  notes=['Ranking is a deterministic lexical/traversal heuristic, not a probability.','Legacy related_ids remain intact and are excluded from graph traversal.','Use INDEX.md for direct Markdown fallback; reference_status distinguishes budget truncation, budget omission, max_docs omission, invalid paths/files, and lower-ranked candidates.']
- if len(exact_matches)>1:notes.insert(0,'Ambiguous exact term. Candidates are all shown below; refine by type, domain, or stable ID.')
- return {'query':query,'results':results,'ambiguous_candidates':exact_matches if len(exact_matches)>1 else [],'critical_contraindications':critical,'recommended_references':docs,'truncated_references':list(dict.fromkeys(truncated)),'reference_status':reference_status,'remaining_budget_chars':remaining,'notes':notes}
+ if len(exact_matches)>1:notes.insert(0,'Ambiguous exact or tied short query. Candidates are shown below; refine by type, domain, or stable ID.')
+ return {'query':query,'results':results,'ambiguous_candidates':exact_matches if len(exact_matches)>1 else [],'critical_contraindications':critical,'conditional_guidance':conditional_guidance,'recommended_references':docs,'truncated_references':list(dict.fromkeys(truncated)),'reference_status':reference_status,'remaining_budget_chars':remaining,'notes':notes}
 def markdown(d):
  o=['# Graph search results','','Query: '+(d['query'] or '(seeded)'), '','## Concepts']
  for r in d['results']:
@@ -209,7 +294,13 @@ def markdown(d):
   o+=['','## Critical contraindications']
   for item in d['critical_contraindications']:
    o.append(f"- `{item['from']}` -{item['type']}-> `{item['to']}`: {item['context']}")
+   if item.get('condition_evidence'):o.append('  - Query evidence: '+', '.join(item['condition_evidence']))
+   if item.get('condition_scope_note'):o.append('  - Scope: '+item['condition_scope_note'])
    if item.get('source_ids'):o.append('  - Sources: '+', '.join(f"`{source_id}`" for source_id in item['source_ids']))
+ if d.get('conditional_guidance'):
+  o+=['','## Conditional guidance (condition not established)']
+  for item in d['conditional_guidance']:
+   o.append(f"- The condition was not established by this query. `{item['from']}` -{item['type']}-> `{item['to']}`: {item['context']}")
  o+=['','## Recommended references']
  o += [f"- `{x['path']}` (~{x['reading_cost_words']} words): {x['why']}" for x in d['recommended_references']]
  if d.get('truncated_references'):

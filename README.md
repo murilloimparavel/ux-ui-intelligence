@@ -2,6 +2,15 @@
 
 An original cross-agent skill for human-computer interaction (IHC), UX, UI, accessibility, motion, and design systems. A concise router and reference index direct Codex or Claude Code to the smallest useful set of foundations, component patterns, decision matrices, and workflows.
 
+## Repository map
+
+- `skills/ux-ui-intelligence/` is the installable skill bundle: its `SKILL.md` routes work to canonical references, taxonomy, generated graph data, and the graph retrieval tool.
+- `scripts/` contains repository-level validation and evaluation runners. The installable retrieval command lives separately at `skills/ux-ui-intelligence/scripts/`.
+- `tests/` checks bundle structure, links, taxonomy, and retrieval behavior; `tests/fixtures/` preserves compatibility data used by those checks.
+- `evals/` holds evaluation prompts, datasets, baselines, and recorded results. The data supports repeatable, bounded comparisons, not claims about user outcomes.
+- `audit/` keeps the design history, independent reviews, and QA evidence behind the current bundle and its limitations.
+- Root documentation explains usage and contribution practices: [`CONTRIBUTING.md`](CONTRIBUTING.md) covers changes and validation, while [`SOURCES.md`](SOURCES.md) records attribution and source limits. [`LICENSE`](LICENSE) states the project license.
+
 ## Português
 
 Ajuda a pesquisar necessidades, mapear jornadas, estruturar informação, desenhar interações e interfaces, avaliar acessibilidade e criar motion com propósito. Responde no idioma da pessoa e distingue evidência observada, interpretação e proposta. Não substitui pesquisa com usuários nem autoriza mudanças ou publicação por conta própria.
