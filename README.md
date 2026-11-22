@@ -38,7 +38,7 @@ python3 scripts/validate_skill.py
 python3 -m unittest discover -s tests -v
 ```
 
-See [`skills/ux-ui-intelligence/references/INDEX.md`](skills/ux-ui-intelligence/references/INDEX.md) for direct routes, [`skills/ux-ui-intelligence/references/taxonomy.json`](skills/ux-ui-intelligence/references/taxonomy.json) for stable concept IDs and ownership, and [`evals/activation-and-quality.md`](evals/activation-and-quality.md) for 25 behavioral prompts and negative routing cases. See [`evals/graph-retrieval.md`](evals/graph-retrieval.md) for graph-search evaluation and [`audit/knowledge-graph-report.md`](audit/knowledge-graph-report.md) for architecture, limitations, and QA notes. See [`CONTRIBUTING.md`](CONTRIBUTING.md) before changing routing or references.
+See [`skills/ux-ui-intelligence/references/INDEX.md`](skills/ux-ui-intelligence/references/INDEX.md) for direct routes, [`skills/ux-ui-intelligence/references/taxonomy.json`](skills/ux-ui-intelligence/references/taxonomy.json) for stable concept IDs and ownership, and [`evals/activation-and-quality.md`](evals/activation-and-quality.md) for 39 behavioral scenarios, including negative routing cases. See [`evals/graph-retrieval.md`](evals/graph-retrieval.md) for graph-search evaluation and [`audit/knowledge-graph-report.md`](audit/knowledge-graph-report.md) for architecture, limitations, and QA notes. See [`CONTRIBUTING.md`](CONTRIBUTING.md) before changing routing or references.
 
 ## Sources and license
 
@@ -54,9 +54,12 @@ python3 scripts/knowledge_graph.py search --query "bulk triage undo" --depth 2 -
 python3 scripts/knowledge_graph.py explain UXI-PAT-INBOX
 python3 scripts/knowledge_graph.py path UXI-PAT-SEARCH UXI-PROB-STALE-SEARCH
 python3 scripts/knowledge_graph.py section UXI-PAT-DATA-GRID
+python3 scripts/knowledge_graph.py section UXI-PAT-DATA-GRID --heading "Data-grid behavior"
 python3 scripts/knowledge_graph.py diagnose
 ```
 
 Search scores are deterministic ranking heuristics, not confidence values. Typed relationships include their context and source IDs; legacy ambiguous links are preserved but are not treated as verified graph edges. The taxonomy is the structured source of truth, Markdown remains the detailed guidance, and generated graph files are checked for freshness. If graph search is unavailable, use `references/INDEX.md` directly.
+
+`section` re-resolves headings from current Markdown at read time, applies a bounded character limit, and returns a replayable `SEC:<reference>#<heading-slug>` ID. `path` follows the relation registry's direction semantics and reports when a symmetric relation is traversed opposite its stored orientation. `diagnose` reports graph health and documentation gaps; a missing contraindication edge means “not documented,” not “safe.” See [`audit/graphify-comparison-report.md`](audit/graphify-comparison-report.md) for the sixth evolution's design comparison, benchmark, observed results, and limits.
 
 The retrieval evaluation records curated test scenarios and observed results. These results measure routing against those expected sets only. They are not a user study or proof that Codex will always select or apply the right guidance.

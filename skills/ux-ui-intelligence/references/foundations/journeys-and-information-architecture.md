@@ -55,4 +55,6 @@ For long journeys, identify save/return behavior, identity/permission transition
 
 ## Related
 
+For a cross-channel handoff, map what the person must repeat, what each channel can access, and where identity, consent, permissions, or service ownership change. Offer a clear status and resume path when technically supported; do not copy sensitive context across channels without authorization. A blueprint is worthwhile when a handoff or backstage dependency changes the design decision; for a simple single-channel task, a short flow can be sufficient. Validate with an interruption and channel switch, including expired links and denied access.
+
 See component guidance for [search and filtering](../components/search-and-filtering.md) and [navigation and overlays](../components/navigation-and-overlays.md). Use [design a flow](../workflows/design-a-flow.md) for a repeatable flow design process.

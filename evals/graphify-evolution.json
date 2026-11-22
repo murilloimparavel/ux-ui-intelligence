@@ -1,0 +1,168 @@
+{
+  "method": "New curated routing and operation-contract scenarios. These expected sets are review targets, not behavioral/user outcome ground truth.",
+  "cases": [
+    {
+      "id": "G6-01",
+      "operation": "search",
+      "query": "triagem em lote inbox excluir em lote com segurança",
+      "expected_concepts": [
+        "UXI-PAT-INBOX",
+        "UXI-COND-DESTRUCTIVE-ACTION",
+        "UXI-INTENT-TRIAGE",
+        "UXI-PAT-NOTIFICATION-INBOX",
+        "UXI-COMP-INBOX"
+      ],
+      "expected_references": [
+        "components/inbox-and-messaging.md"
+      ],
+      "expect_contraindication": true
+    },
+    {
+      "id": "G6-02",
+      "operation": "search",
+      "query": "filtro de clientes com busca ao digitar requisições fora de ordem",
+      "expected_concepts": [
+        "UXI-COMP-SEARCH",
+        "UXI-PAT-SEARCH",
+        "UXI-PROB-STALE-SEARCH",
+        "UXI-INTENT-FIND",
+        "UXI-PAT-FILTER"
+      ],
+      "expected_references": [
+        "components/search-and-filtering.md"
+      ],
+      "expect_contraindication": false
+    },
+    {
+      "id": "G6-03",
+      "operation": "search",
+      "query": "reduce motion while preserving search feedback",
+      "expected_concepts": [
+        "UXI-PAT-MOTION",
+        "UXI-INTENT-REDUCE-MOTION",
+        "UXI-PAT-SEARCH",
+        "UXI-INTENT-FIND"
+      ],
+      "expected_references": [
+        "foundations/motion-design.md",
+        "components/search-and-filtering.md"
+      ],
+      "expect_contraindication": false
+    },
+    {
+      "id": "G6-04",
+      "operation": "search",
+      "query": "table vs grid sortable selection for customers",
+      "expected_concepts": [
+        "UXI-COMP-DATA",
+        "UXI-PAT-DATA-TABLE",
+        "UXI-PAT-DATA-GRID",
+        "UXI-DEC-CARDS-TABLE"
+      ],
+      "expected_references": [
+        "components/collections-and-data-grids.md",
+        "decisions/cards-vs-table.md"
+      ],
+      "expect_contraindication": false
+    },
+    {
+      "id": "G6-05",
+      "operation": "search",
+      "query": "form validation error recovery permissões",
+      "expected_concepts": [
+        "UXI-COMP-FORMS",
+        "UXI-COMP-INPUTS",
+        "UXI-PAT-ERROR-SUMMARY",
+        "UXI-STATE-ERROR",
+        "UXI-INTENT-COMPLETE-FORM",
+        "UXI-INTENT-MANAGE-ACCESS",
+        "UXI-PAT-PERMISSIONS"
+      ],
+      "expected_references": [
+        "components/inputs-and-forms.md",
+        "components/forms-settings-and-permissions.md",
+        "foundations/interaction-and-states.md"
+      ],
+      "expect_contraindication": false
+    },
+    {
+      "id": "G6-06",
+      "operation": "search",
+      "query": "menu navigation command palette",
+      "expected_concepts": [
+        "UXI-COMP-NAV-PATTERNS",
+        "UXI-PAT-COMMAND-PALETTE",
+        "UXI-PAT-MENU",
+        "UXI-COMP-NAV",
+        "UXI-PAT-NAVIGATION"
+      ],
+      "expected_references": [
+        "components/navigation-menus-and-command.md",
+        "components/navigation-and-overlays.md",
+        "decisions/search-vs-browse.md"
+      ],
+      "expect_contraindication": false
+    },
+    {
+      "id": "G6-07",
+      "operation": "search",
+      "query": "no-such-ux-concept-9173",
+      "expected_concepts": [],
+      "expected_references": [],
+      "expect_no_match": true
+    },
+    {
+      "id": "G6-08",
+      "operation": "ambiguous_search",
+      "query": "triage",
+      "expected_candidates": [
+        "UXI-COMP-INBOX",
+        "UXI-INTENT-TRIAGE"
+      ]
+    },
+    {
+      "id": "G6-09",
+      "operation": "path",
+      "source": "UXI-PAT-SEARCH",
+      "target": "UXI-PROB-STALE-SEARCH",
+      "expected_status": "ok",
+      "expected_path_types": [
+        "SOLVES"
+      ]
+    },
+    {
+      "id": "G6-10",
+      "operation": "path",
+      "source": "UXI-PROB-STALE-SEARCH",
+      "target": "UXI-PAT-SEARCH",
+      "expected_status": "no_path"
+    },
+    {
+      "id": "G6-11",
+      "operation": "section",
+      "concept": "UXI-PAT-DATA-GRID",
+      "heading": "Data-grid behavior",
+      "expected_heading": "Data-grid behavior",
+      "max_chars": 1200
+    },
+    {
+      "id": "G6-12",
+      "operation": "search",
+      "query": "permissões inbox excluir em lote versus fewer clicks",
+      "expected_concepts": [
+        "UXI-PAT-INBOX",
+        "UXI-COND-DESTRUCTIVE-ACTION",
+        "UXI-INTENT-TRIAGE",
+        "UXI-PAT-NOTIFICATION-INBOX",
+        "UXI-INTENT-MANAGE-ACCESS",
+        "UXI-PAT-PERMISSIONS"
+      ],
+      "expected_references": [
+        "components/inbox-and-messaging.md",
+        "components/forms-settings-and-permissions.md"
+      ],
+      "expect_contraindication": true
+    }
+  ],
+  "evaluation_rule": "Review targets include the concepts and references needed to address the whole query, including direct routes and a relevant contrast when the query explicitly asks for one. Retrieved items not listed are judged as additional context, not automatically false facts. This remains an author-curated rubric."
+}

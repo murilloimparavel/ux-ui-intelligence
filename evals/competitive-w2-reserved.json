@@ -1,0 +1,137 @@
+{
+  "cases": [
+    {
+      "id": "H01",
+      "query": "A lista de clientes atualiza enquanto digito. Como evitar que uma resposta antiga da API substitua os resultados da consulta mais recente?",
+      "expected_concepts": [
+        "UXI-PROB-STALE-SEARCH",
+        "UXI-COMP-SEARCH"
+      ],
+      "expected_references": [
+        "components/search-and-filtering.md"
+      ]
+    },
+    {
+      "id": "H02",
+      "query": "In a catalog of unfamiliar equipment, should people search, browse categories, or use both to find the right item?",
+      "expected_concepts": [
+        "UXI-DEC-SEARCH-BROWSE",
+        "UXI-FND-IA"
+      ],
+      "expected_references": [
+        "decisions/search-vs-browse.md"
+      ]
+    },
+    {
+      "id": "H03",
+      "query": "Ao apagar centenas de mensagens selecionadas, como deixar claro o escopo e permitir recuperação da ação?",
+      "expected_concepts": [
+        "UXI-COND-DESTRUCTIVE-ACTION",
+        "UXI-PAT-INBOX"
+      ],
+      "expected_references": [
+        "components/inbox-and-messaging.md"
+      ]
+    },
+    {
+      "id": "H04",
+      "query": "A form submission fails because of several invalid fields. How should the error summary help keyboard users find and correct each problem?",
+      "expected_concepts": [
+        "UXI-PAT-ERROR-SUMMARY",
+        "UXI-STATE-ERROR",
+        "UXI-INTENT-COMPLETE-FORM"
+      ],
+      "expected_references": [
+        "components/inputs-and-forms.md"
+      ]
+    },
+    {
+      "id": "H05",
+      "query": "A pessoa abre um diálogo para editar uma configuração, mas precisa consultar informações da página de origem. Como decidir entre diálogo, drawer e página?",
+      "expected_concepts": [
+        "UXI-DEC-SURFACE",
+        "UXI-COMP-NAV"
+      ],
+      "expected_references": [
+        "decisions/modal-drawer-page.md"
+      ]
+    },
+    {
+      "id": "H06",
+      "query": "When someone enables reduced motion, what should happen to animated transitions so the task remains understandable and complete?",
+      "expected_concepts": [
+        "UXI-INTENT-REDUCE-MOTION",
+        "UXI-FND-MOTION"
+      ],
+      "expected_references": [
+        "foundations/motion-design.md"
+      ]
+    },
+    {
+      "id": "H07",
+      "query": "Um campo de busca não encontra correspondências. Que estado vazio pode explicar o resultado e ajudar a pessoa a continuar?",
+      "expected_concepts": [
+        "UXI-STATE-EMPTY",
+        "UXI-COMP-SEARCH"
+      ],
+      "expected_references": [
+        "components/feedback-notifications-onboarding.md"
+      ]
+    },
+    {
+      "id": "H08",
+      "query": "No painel mensal, preciso comparar tendências entre regiões e também consultar valores exatos. Que visualização atende melhor a essas tarefas?",
+      "expected_concepts": [
+        "UXI-DEC-CHART",
+        "UXI-INTENT-INTERPRET-DATA"
+      ],
+      "expected_references": [
+        "decisions/choose-a-chart.md"
+      ]
+    },
+    {
+      "id": "H09",
+      "query": "How should a dense set of support tickets be presented on mobile when people need to compare fields and act on individual records?",
+      "expected_concepts": [
+        "UXI-DEC-CARDS-TABLE",
+        "UXI-COMP-DATA"
+      ],
+      "expected_references": [
+        "decisions/cards-vs-table.md"
+      ]
+    },
+    {
+      "id": "H10",
+      "query": "A atualização de endereço falhou depois do envio. Como informar o erro e orientar uma tentativa de recuperação sem perder o contexto?",
+      "expected_concepts": [
+        "UXI-FND-INTERACTION",
+        "UXI-STATE-ERROR"
+      ],
+      "expected_references": [
+        "foundations/interaction-and-states.md"
+      ]
+    },
+    {
+      "id": "H11",
+      "query": "During a keyboard accessibility review, the sticky footer covers the focused control. Which evaluation guidance should we consult?",
+      "expected_concepts": [
+        "UXI-FND-EVALUATION"
+      ],
+      "expected_references": [
+        "foundations/evaluation-and-validation.md"
+      ]
+    },
+    {
+      "id": "H12",
+      "query": "For a shared inbox, how should reviewers prioritize incoming requests and distinguish reversible actions from consequential ones?",
+      "expected_concepts": [
+        "UXI-INTENT-TRIAGE",
+        "UXI-COMP-INBOX",
+        "UXI-FND-INTERACTION"
+      ],
+      "expected_references": [
+        "components/inbox-and-messaging.md"
+      ]
+    }
+  ]
+}

@@ -34,8 +34,10 @@ Do not add a custom searchable control unless the choice set or task justifies i
 
 ## Example and validation
 
+For date and time input, distinguish a known date from choosing availability on a calendar, and distinguish a calendar date from an instant with a time zone. Provide clear labels and examples, validate impossible dates without erasing entry, and specify ambiguous or nonexistent local times when scheduling across daylight-saving changes. A calendar picker is optional if direct entry better serves the task. GOV.UK's [date input guidance](https://design-system.service.gov.uk/components/date-input/) is a public-service pattern, not a universal date format.
+
 Example: a customer form with country, tax identifier, and optional secondary contact. Country may be a select or searchable combobox depending on option volume and user task; tax ID remains text to preserve formatting; optional contact appears only when requested. This is a decision example, not a universal recipe.
 
 Test completion with realistic data, errors at several fields, screen reader summary/field association, keyboard-only operation, narrow viewport, autofill, duplicate submit, server failure, and retained input. Track completion, correction loops, abandonment, and invalid-submit rate against a baseline; interpret each by task context.
 
-**Related:** [forms, settings, and permissions](forms-settings-and-permissions.md), [forms and permissions](../decisions/forms-and-permissions.md), [autosave, save, or undo](../decisions/autosave-save-undo.md), [error summary source](../../../../SOURCES.md#human-computer-interaction-and-accessibility).
+**Related:** [forms, settings, and permissions](forms-settings-and-permissions.md), [forms and permissions](../decisions/forms-and-permissions.md), [autosave, save, or undo](../decisions/autosave-save-undo.md), [GOV.UK error summary guidance](https://design-system.service.gov.uk/components/error-summary/).

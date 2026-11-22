@@ -42,7 +42,11 @@ Consider physical, social, language, device, environmental, and situational cont
 
 Separate knowledge of the task from knowledge of the interface. Novices may need labels and examples; experts may benefit from shortcuts, but essential tasks still require a visible route. Validate shortcuts and adaptive behavior rather than assuming expertise. Consider permanent, temporary, and situational access needs, language proficiency, motor accuracy, low vision, cognitive variation, interruptions, assistive technology, and constrained networks. Avoid turning any disability or age category into a uniform persona.
 
+For cognitive and learning accessibility, use the W3C [Making Content Usable](https://www.w3.org/TR/coga-usable/) note as supplemental pattern guidance beyond WCAG, not as a conformance standard. Treat its examples as prompts to test clear purpose, predictable behavior, support for errors and memory, and understandable language with people facing the relevant barriers. A pattern example is not population evidence; check whether it helps in this product and task.
+
 ## Plan validation
+
+When a task is interrupted, observe what information people must reconstruct: current step, record identity, unsaved input, and the next action. Preserve a recoverable draft and visible context where authorized; do not infer that a warning or automatic resume is always useful. Compare task resumption, mistaken record selection, and recovery with realistic interruption scenarios. Treat distraction and memory explanations as hypotheses, not diagnoses. W3C's [cognitive accessibility guidance](https://www.w3.org/WAI/WCAG2/supplemental/objectives/o5-user-focus/) is supplemental, not a WCAG success criterion.
 
 Write neutral tasks that describe a goal without telling participants which control to use. Define observable success, failure, recovery, and the evidence to collect. Test the riskiest assumption with the smallest credible method. State how evidence could change the design.
 

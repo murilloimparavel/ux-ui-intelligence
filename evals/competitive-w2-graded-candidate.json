@@ -1,0 +1,458 @@
+{
+  "method": "Incomplete judgments: nDCG proxy assigns zero gain to unjudged for calculation, without labeling them irrelevant; an incomplete ideal means this is not a bound or population estimate. Essential recall covers explicitly judged grade-2 IDs only. Results are not user outcomes.",
+  "summary": {
+    "development": {
+      "cases": 12,
+      "mean_ndcg_judged_proxy": 0.6782,
+      "mean_essential_recall_at_10": 0.6389,
+      "known_irrelevant_top5": 3,
+      "unjudged_top5": 4
+    },
+    "holdout": {
+      "cases": 12,
+      "mean_ndcg_judged_proxy": 0.6832,
+      "mean_essential_recall_at_10": 0.6042,
+      "known_irrelevant_top5": 0,
+      "unjudged_top5": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "split": "development",
+      "query": "Estou desenhando uma busca de pedidos com filtros combináveis e resultados paginados. Como manter os filtros ao avançar de página e deixar claro quantos resultados existem?",
+      "top10": [
+        "UXI-COMP-SEARCH",
+        "UXI-INTENT-FIND",
+        "UXI-PAT-FILTER",
+        "UXI-PAT-SEARCH"
+      ],
+      "judged_top5": 4,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.8688,
+      "essential_recall_at_10": 0.6667,
+      "missing_essential": [
+        "UXI-PAT-FACETED-SEARCH",
+        "UXI-PAT-PAGINATION"
+      ]
+    },
+    {
+      "id": "C02",
+      "split": "development",
+      "query": "Our support team needs to compare many customer records across columns, select rows with a keyboard, and perform bulk actions. Which table or grid behavior should we consider?",
+      "top10": [
+        "UXI-COMP-DATA",
+        "UXI-PAT-DATA-GRID",
+        "UXI-PAT-DATA-TABLE",
+        "UXI-COMP-INPUTS",
+        "UXI-PAT-INBOX",
+        "UXI-COND-DESTRUCTIVE-ACTION",
+        "UXI-INTENT-TRIAGE",
+        "UXI-PAT-NOTIFICATION-INBOX"
+      ],
+      "judged_top5": 4,
+      "unjudged_top5": 1,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.9307,
+      "essential_recall_at_10": 1.0,
+      "missing_essential": []
+    },
+    {
+      "id": "C03",
+      "split": "development",
+      "query": "Como projetar edição simultânea de um documento por várias pessoas, incluindo presença, alterações concorrentes e recuperação de conflito?",
+      "top10": [
+        "UXI-COMP-COLLAB"
+      ],
+      "judged_top5": 1,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.5563,
+      "essential_recall_at_10": 0.5,
+      "missing_essential": [
+        "UXI-FND-COLLAB"
+      ]
+    },
+    {
+      "id": "C04",
+      "split": "development",
+      "query": "Preciso de um formulário de cadastro longo em que erros sejam resumidos no topo e o foco leve a cada campo inválido. Que padrões devo avaliar?",
+      "top10": [
+        "UXI-FND-EVALUATION",
+        "UXI-PAT-ERROR-SUMMARY",
+        "UXI-INTENT-COMPLETE-FORM"
+      ],
+      "judged_top5": 2,
+      "unjudged_top5": 1,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.3836,
+      "essential_recall_at_10": 0.4,
+      "missing_essential": [
+        "UXI-COMP-FORMS",
+        "UXI-COMP-INPUTS",
+        "UXI-DEC-FORMS"
+      ]
+    },
+    {
+      "id": "C05",
+      "split": "development",
+      "query": "On a dense analytics page, how should I establish visual hierarchy and responsive behavior without making the dashboard harder to scan?",
+      "top10": [
+        "UXI-FND-VISUAL",
+        "UXI-COMP-CHARTS",
+        "UXI-INTENT-INTERPRET-DATA",
+        "UXI-PAT-DASHBOARD",
+        "UXI-PAT-CHART"
+      ],
+      "judged_top5": 5,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.9808,
+      "essential_recall_at_10": 1.0,
+      "missing_essential": []
+    },
+    {
+      "id": "C06",
+      "split": "development",
+      "query": "Quero animar a atualização de uma lista ao aplicar filtros, mas respeitar quem prefere movimento reduzido sem perder a confirmação da mudança. O que considerar?",
+      "top10": [
+        "UXI-INTENT-REDUCE-MOTION",
+        "UXI-PAT-MOTION",
+        "UXI-COMP-SEARCH"
+      ],
+      "judged_top5": 2,
+      "unjudged_top5": 1,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.6062,
+      "essential_recall_at_10": 0.5,
+      "missing_essential": [
+        "UXI-DEC-MOTION",
+        "UXI-FND-MOTION"
+      ]
+    },
+    {
+      "id": "C07",
+      "split": "development",
+      "query": "Estamos preparando um teste de usabilidade moderado para descobrir por que clientes abandonam o fluxo de recuperação de senha. Como estruturar a pesquisa e avaliar os achados?",
+      "top10": [
+        "UXI-FND-RESEARCH",
+        "UXI-INTENT-FIND",
+        "UXI-PAT-SEARCH",
+        "UXI-PAT-FILTER"
+      ],
+      "judged_top5": 4,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 3,
+      "ndcg_at_5_judged_proxy": 0.4397,
+      "essential_recall_at_10": 0.3333,
+      "missing_essential": [
+        "UXI-FND-EVALUATION",
+        "UXI-WF-VALIDATE"
+      ]
+    },
+    {
+      "id": "C08",
+      "split": "development",
+      "query": "Can you help define reusable button, field, and status patterns for a design system, including token usage and component governance?",
+      "top10": [
+        "UXI-FND-SYSTEMS",
+        "UXI-WF-COMPONENT"
+      ],
+      "judged_top5": 2,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.8402,
+      "essential_recall_at_10": 1.0,
+      "missing_essential": []
+    },
+    {
+      "id": "C09",
+      "split": "development",
+      "query": "Uma equipe quer trocar uma lista de resultados de busca por navegação por categorias. Como decidir entre pesquisar e navegar quando as pessoas ainda não sabem o nome exato do item?",
+      "top10": [
+        "UXI-COMP-SEARCH",
+        "UXI-COMP-NAV",
+        "UXI-INTENT-FIND",
+        "UXI-PAT-SEARCH",
+        "UXI-PAT-FILTER"
+      ],
+      "judged_top5": 4,
+      "unjudged_top5": 1,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.7665,
+      "essential_recall_at_10": 0.6,
+      "missing_essential": [
+        "UXI-DEC-SEARCH-BROWSE",
+        "UXI-FND-IA"
+      ]
+    },
+    {
+      "id": "C10",
+      "split": "development",
+      "query": "For a task list with thousands of records, should we use cards or a semantic table, and when does virtualization become important?",
+      "top10": [
+        "UXI-COMP-DATA",
+        "UXI-PAT-DATA-TABLE",
+        "UXI-DEC-CARDS-TABLE"
+      ],
+      "judged_top5": 3,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.8866,
+      "essential_recall_at_10": 1.0,
+      "missing_essential": []
+    },
+    {
+      "id": "C11",
+      "split": "development",
+      "query": "Como escolher entre salvar automaticamente, exibir um botão Salvar ou oferecer desfazer para preferências que podem afetar toda a equipe?",
+      "top10": [
+        "UXI-DEC-SAVE"
+      ],
+      "judged_top5": 1,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.4397,
+      "essential_recall_at_10": 0.3333,
+      "missing_essential": [
+        "UXI-COMP-FORMS",
+        "UXI-PAT-SETTINGS"
+      ]
+    },
+    {
+      "id": "C12",
+      "split": "development",
+      "query": "Preciso desenhar um fluxo de aprovação com estados pendente, bloqueado e concluído, incluindo o que o usuário pode fazer quando não tem permissão. Por onde começar?",
+      "top10": [
+        "UXI-WF-FLOW"
+      ],
+      "judged_top5": 1,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.4397,
+      "essential_recall_at_10": 0.3333,
+      "missing_essential": [
+        "UXI-FND-IA",
+        "UXI-PAT-PERMISSIONS"
+      ]
+    },
+    {
+      "id": "C13",
+      "split": "holdout",
+      "query": "No catálogo de produtos, quero que a busca e os filtros atualizem sem perder a posição do usuário. Como lidar com ordenação, estados vazios e número total de resultados?",
+      "top10": [
+        "UXI-COMP-SEARCH",
+        "UXI-INTENT-FIND",
+        "UXI-PAT-FILTER",
+        "UXI-PAT-SEARCH"
+      ],
+      "judged_top5": 4,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.9521,
+      "essential_recall_at_10": 1.0,
+      "missing_essential": []
+    },
+    {
+      "id": "C14",
+      "split": "holdout",
+      "query": "A tabela de auditoria precisa permitir selecionar linhas e colunas usando apenas o teclado. Como evitar que a grade seja confusa para leitores de tela?",
+      "top10": [
+        "UXI-COMP-DATA",
+        "UXI-PAT-DATA-GRID"
+      ],
+      "judged_top5": 2,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.6367,
+      "essential_recall_at_10": 0.5,
+      "missing_essential": [
+        "UXI-FND-EVALUATION",
+        "UXI-PAT-DATA-TABLE"
+      ]
+    },
+    {
+      "id": "C15",
+      "split": "holdout",
+      "query": "Our team is reviewing a proposed real-time coauthoring experience. What states should cover a disconnected editor, a simultaneous change, and deciding whose version to keep?",
+      "top10": [
+        "UXI-COMP-COLLAB"
+      ],
+      "judged_top5": 1,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.4693,
+      "essential_recall_at_10": 0.3333,
+      "missing_essential": [
+        "UXI-FND-COLLAB",
+        "UXI-FND-INTERACTION"
+      ]
+    },
+    {
+      "id": "C16",
+      "split": "holdout",
+      "query": "Como manter os valores digitados quando um formulário falha no servidor e ajudar a pessoa a corrigir somente os campos com problema?",
+      "top10": [
+        "UXI-INTENT-COMPLETE-FORM",
+        "UXI-PAT-ERROR-SUMMARY"
+      ],
+      "judged_top5": 2,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.6062,
+      "essential_recall_at_10": 0.5,
+      "missing_essential": [
+        "UXI-COMP-FORMS",
+        "UXI-COMP-INPUTS"
+      ]
+    },
+    {
+      "id": "C17",
+      "split": "holdout",
+      "query": "We need to redesign a mobile dashboard for field staff who glance at it outdoors. Which visual-system and chart considerations should guide the layout?",
+      "top10": [
+        "UXI-INTENT-INTERPRET-DATA",
+        "UXI-COMP-CHARTS",
+        "UXI-COMP-DATA",
+        "UXI-PAT-CHART",
+        "UXI-PAT-DASHBOARD",
+        "UXI-FND-SYSTEMS"
+      ],
+      "judged_top5": 5,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.8869,
+      "essential_recall_at_10": 0.8,
+      "missing_essential": [
+        "UXI-FND-VISUAL"
+      ]
+    },
+    {
+      "id": "C18",
+      "split": "holdout",
+      "query": "Should a product celebrate a successful upload with a looping animation, or use a static status message for users who have reduced motion enabled?",
+      "top10": [
+        "UXI-INTENT-REDUCE-MOTION",
+        "UXI-PAT-MOTION",
+        "UXI-FND-MOTION"
+      ],
+      "judged_top5": 3,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.792,
+      "essential_recall_at_10": 0.75,
+      "missing_essential": [
+        "UXI-DEC-MOTION"
+      ]
+    },
+    {
+      "id": "C19",
+      "split": "holdout",
+      "query": "Quero entrevistar administradores para entender como concedem acesso temporário a fornecedores. Como evitar perguntas enviesadas e transformar respostas em requisitos?",
+      "top10": [
+        "UXI-FND-RESEARCH"
+      ],
+      "judged_top5": 1,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.5152,
+      "essential_recall_at_10": 0.5,
+      "missing_essential": [
+        "UXI-FND-HUMAN"
+      ]
+    },
+    {
+      "id": "C20",
+      "split": "holdout",
+      "query": "A equipe discorda sobre aplicar um filtro imediatamente ou exigir um botão “Aplicar”. Como avaliar a escolha para filtros caros e combináveis?",
+      "top10": [
+        "UXI-COMP-SEARCH",
+        "UXI-PAT-FILTER",
+        "UXI-INTENT-FIND",
+        "UXI-PAT-SEARCH"
+      ],
+      "judged_top5": 2,
+      "unjudged_top5": 2,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.7171,
+      "essential_recall_at_10": 0.6667,
+      "missing_essential": [
+        "UXI-PAT-FACETED-SEARCH"
+      ]
+    },
+    {
+      "id": "C21",
+      "split": "holdout",
+      "query": "Em uma tela estreita, os cartões são mais legíveis que uma tabela para comparar planos? Que critérios de densidade e reflow devo usar?",
+      "top10": [
+        "UXI-COMP-DATA",
+        "UXI-PAT-DATA-TABLE"
+      ],
+      "judged_top5": 2,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.5531,
+      "essential_recall_at_10": 0.4,
+      "missing_essential": [
+        "UXI-DEC-CARDS-TABLE",
+        "UXI-FND-VISUAL",
+        "UXI-PAT-CARDS"
+      ]
+    },
+    {
+      "id": "C22",
+      "split": "holdout",
+      "query": "How should a settings page explain that changing an organization-wide permission affects teammates, while letting admins review and reverse the change?",
+      "top10": [
+        "UXI-COMP-FORMS",
+        "UXI-PAT-SETTINGS"
+      ],
+      "judged_top5": 2,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.7171,
+      "essential_recall_at_10": 0.6667,
+      "missing_essential": [
+        "UXI-PAT-PERMISSIONS"
+      ]
+    },
+    {
+      "id": "C23",
+      "split": "holdout",
+      "query": "Quais estados devo revisar antes de lançar uma caixa de entrada compartilhada com triagem em lote, mensagens novas e ações que podem ser desfeitas?",
+      "top10": [
+        "UXI-COMP-INBOX",
+        "UXI-INTENT-TRIAGE",
+        "UXI-PAT-INBOX",
+        "UXI-COND-DESTRUCTIVE-ACTION",
+        "UXI-PAT-NOTIFICATION-INBOX"
+      ],
+      "judged_top5": 5,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.9125,
+      "essential_recall_at_10": 0.8,
+      "missing_essential": [
+        "UXI-COMP-COLLAB"
+      ]
+    },
+    {
+      "id": "C24",
+      "split": "holdout",
+      "query": "Estou planejando um experimento controlado para comparar duas versões do checkout. Como definir métricas e verificar se a amostra e a randomização permitem interpretar o resultado?",
+      "top10": [
+        "UXI-FND-RESEARCH"
+      ],
+      "judged_top5": 1,
+      "unjudged_top5": 0,
+      "known_irrelevant_top5": 0,
+      "ndcg_at_5_judged_proxy": 0.4397,
+      "essential_recall_at_10": 0.3333,
+      "missing_essential": [
+        "UXI-FND-EVALUATION",
+        "UXI-WF-VALIDATE"
+      ]
+    }
+  ]
+}

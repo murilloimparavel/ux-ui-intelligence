@@ -1,0 +1,13 @@
+## Achados
+
+- **Defeito reproduzido: consultas curtas em português perdem conceitos de acessibilidade e interação.** Em [knowledge_graph.py](skills/ux-ui-intelligence/scripts/knowledge_graph.py:10), `tokens()` remove palavras com um caractere e stop words; depois, [score()](skills/ux-ui-intelligence/scripts/knowledge_graph.py:66) exige cobertura mínima. `search("foco")` e `search("ordenar")` retornaram lista vazia, enquanto `"focus"` trouxe resultados. `"dark mode"` e `"modo escuro"` também retornaram vazio. São falsos negativos concretos para consultas curtas PT/EN. O teste atual exercita apenas algumas consultas longas e aliases exatos, sem cobrir esses termos.
+
+- **Defeito reproduzido: recuperação de contraindicações depende de resultados que sobreviveram a filtros e limites.** Em [knowledge_graph.py](skills/ux-ui-intelligence/scripts/knowledge_graph.py:163), `critical_nodes` é construído a partir de `results` já filtrados e truncados por `max_results`. Com `query="UXI-PAT-INBOX"`, `depth=1`, `types={"intent"}`, o padrão que possui a aresta `AVOID_WHEN` não aparece entre os resultados filtrados, e a contraindicação também desaparece. Com `max_results=1`, a busca por `"triage"` também não retorna a contraindicação ligada a `UXI-PAT-INBOX`. Isso contraria a intenção de recuperar contraindicações mesmo quando o padrão relevante só foi alcançado por travessia; o teste cobre a travessia sem filtro nem limite apertado.
+
+- **Risco concreto na lista de referências:** o ranqueamento de referências considera apenas os resultados mantidos após `max_results` ([linha 133](skills/ux-ui-intelligence/scripts/knowledge_graph.py:133)). Portanto, reduzir esse limite pode também retirar a referência canônica de um conceito que foi encontrado, mas cortado da lista. Não reproduzi um caso de referência inadequada, então trato isso como risco derivado do fluxo, não como defeito confirmado.
+
+## Verificações
+
+`python3 -m unittest tests.test_skill_bundle` executou 36 testes: 30 passaram e 6 falharam por `TemporaryDirectory` não conseguir criar arquivos temporários no sandbox. Não atribuo essas falhas à implementação. `pytest` não está instalado. Os casos reproduzidos acima foram executados diretamente em memória, sem gravar arquivos.
+
+Não encontrei regressão reproduzida no bônus por aliases múltiplos ou na penalidade de travessia sem match nos exemplos exercitados. A cobertura atual inclui casos de aliases ambíguos e resultados não mencionados, mas não mede sistematicamente consultas curtas/comostas PT/EN nem contraindicações sob filtros e limites.

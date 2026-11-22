@@ -20,10 +20,7 @@
         "UXI-FND-EVALUATION"
       ],
       "source_ids": [
-        "SRC-001",
-        "SRC-002",
-        "SRC-003",
-        "SRC-027"
+        "SRC-028"
       ],
       "status": "active",
       "reviewed": "2026-11-22",
@@ -41,7 +38,21 @@
         "user research",
         "usability research",
         "pesquisa com usuários",
-        "validação"
+        "validação",
+        "teste de usabilidade",
+        "pesquisa de usabilidade",
+        "usability test",
+        "entrevistas",
+        "entrevistar",
+        "entrevista com usuários",
+        "experimento controlado",
+        "A/B test",
+        "AB test",
+        "controlled experiment",
+        "online experiment",
+        "sample ratio mismatch",
+        "statistical power",
+        "randomized experiment"
       ],
       "owner": "foundations/research-and-validation.md",
       "related_ids": [
@@ -51,14 +62,15 @@
       ],
       "source_ids": [
         "SRC-003",
-        "SRC-004"
+        "SRC-004",
+        "SRC-037"
       ],
       "status": "active",
       "reviewed": "2026-11-22",
       "domain": "evaluation-accessibility",
       "canonical_ref": "foundations/research-and-validation.md",
       "evidence_level": "mixed",
-      "definition": "Methods for selecting, conducting, and interpreting proportionate user research and validation with explicit sampling and evidence limits.",
+      "definition": "Methods for selecting, conducting, and interpreting proportionate user research, online A/B tests, and validation with explicit sampling and evidence limits.",
       "node_kind": "concept"
     },
     {
@@ -136,9 +148,9 @@
         "UXI-WF-COMPONENT"
       ],
       "source_ids": [
-        "SRC-006",
-        "SRC-007",
-        "SRC-025"
+        "SRC-025",
+        "SRC-035",
+        "SRC-036"
       ],
       "status": "active",
       "reviewed": "2026-11-22",
@@ -164,6 +176,7 @@
         "UXI-COMP-DATA"
       ],
       "source_ids": [
+        "SRC-001",
         "SRC-006",
         "SRC-007"
       ],
@@ -182,7 +195,11 @@
       "aliases": [
         "animation",
         "transition",
-        "motion design"
+        "motion design",
+        "animação de saída",
+        "transição de saída",
+        "scroll driven animation",
+        "lottie animation"
       ],
       "owner": "foundations/motion-design.md",
       "related_ids": [
@@ -191,7 +208,14 @@
       ],
       "source_ids": [
         "SRC-008",
-        "SRC-009"
+        "SRC-009",
+        "SRC-011",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-038",
+        "SRC-039"
       ],
       "status": "active",
       "reviewed": "2026-11-22",
@@ -209,7 +233,19 @@
         "heuristic review",
         "UX audit",
         "usability evaluation",
-        "avaliação heurística"
+        "avaliação heurística",
+        "foco",
+        "foco acessível",
+        "WCAG 2.2",
+        "dragging movement",
+        "target size minimum",
+        "focus not obscured",
+        "accessible authentication",
+        "animation from interactions",
+        "2.5.7",
+        "2.5.8",
+        "2.4.11",
+        "3.3.8"
       ],
       "owner": "foundations/evaluation-and-validation.md",
       "related_ids": [
@@ -220,14 +256,16 @@
       "source_ids": [
         "SRC-001",
         "SRC-002",
-        "SRC-003"
+        "SRC-028",
+        "SRC-029",
+        "SRC-030"
       ],
       "status": "active",
       "reviewed": "2026-11-22",
       "domain": "evaluation-accessibility",
       "canonical_ref": "foundations/evaluation-and-validation.md",
       "evidence_level": "mixed",
-      "definition": "Evidence-labeled product inspection and methods for validating whether an experience meets task and accessibility goals.",
+      "definition": "Evidence-labeled product inspection and methods for validating whether an experience meets task and accessibility goals, including criterion-level WCAG 2.2 review.",
       "node_kind": "concept"
     },
     {
@@ -264,7 +302,11 @@
         "faceted search",
         "filters",
         "busca",
-        "filtros avançados"
+        "filtros avançados",
+        "filtros",
+        "busca enquanto digita",
+        "filtros e paginação",
+        "resultados fora de ordem"
       ],
       "owner": "components/search-and-filtering.md",
       "related_ids": [
@@ -292,9 +334,13 @@
         "queue",
         "triage",
         "message list",
+        "mensagens em massa",
+        "remove many messages",
+        "delete messages in bulk",
         "caixa de entrada",
         "triagem",
-        "bulk deletion"
+        "bulk deletion",
+        "fila de triagem"
       ],
       "owner": "components/inbox-and-messaging.md",
       "related_ids": [
@@ -356,7 +402,9 @@
         "interactive data grid",
         "keyboard",
         "charts",
-        "chart"
+        "chart",
+        "tabela semântica",
+        "grade interativa"
       ],
       "owner": "components/collections-and-data-grids.md",
       "related_ids": [
@@ -412,7 +460,6 @@
         "settings",
         "access control UI",
         "formulários",
-        "permissões",
         "input errors",
         "error recovery"
       ],
@@ -442,6 +489,9 @@
         "shared editing",
         "conflict resolution",
         "offline state",
+        "coauthoring",
+        "coautoria",
+        "edição colaborativa",
         "colaboração",
         "conflito"
       ],
@@ -629,7 +679,14 @@
       ],
       "source_ids": [
         "SRC-008",
-        "SRC-009"
+        "SRC-009",
+        "SRC-011",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-038",
+        "SRC-039"
       ],
       "status": "active",
       "reviewed": "2026-11-22",
@@ -852,7 +909,9 @@
         "context menu",
         "command palette",
         "skip link",
-        "navigation"
+        "navigation",
+        "paleta de comandos",
+        "menus de navegação"
       ],
       "owner": "components/navigation-menus-and-command.md",
       "canonical_ref": "components/navigation-menus-and-command.md",
@@ -927,7 +986,10 @@
         "validation summary",
         "form errors",
         "validation errors",
-        "error summary"
+        "error summary",
+        "resumo de erros do formulário",
+        "validation error recovery",
+        "recuperação de erros de formulário"
       ],
       "owner": "components/feedback-notifications-onboarding.md",
       "canonical_ref": "components/feedback-notifications-onboarding.md",
@@ -1148,7 +1210,8 @@
         "sortable table",
         "data table",
         "table",
-        "compare rows"
+        "compare rows",
+        "tabela para comparar registros"
       ],
       "owner": "components/collections-and-data-grids.md",
       "canonical_ref": "components/collections-and-data-grids.md",
@@ -1176,7 +1239,10 @@
         "spreadsheet grid",
         "data grid",
         "grid",
-        "keyboard selection"
+        "keyboard selection",
+        "data-grid behavior",
+        "comportamento da grade",
+        "seleção por teclado"
       ],
       "owner": "components/collections-and-data-grids.md",
       "canonical_ref": "components/collections-and-data-grids.md",
@@ -1203,7 +1269,13 @@
         "case queue",
         "bulk actions",
         "bulk delete",
-        "undo"
+        "undo",
+        "triagem em lote",
+        "ações em massa",
+        "desfazer ação em lote",
+        "excluir em lote",
+        "bulk delete safely",
+        "apagar mensagens"
       ],
       "owner": "components/inbox-and-messaging.md",
       "canonical_ref": "components/inbox-and-messaging.md",
@@ -1349,7 +1421,10 @@
       "title": "Purposeful motion",
       "aliases": [
         "transition animation",
-        "reduced motion"
+        "reduced motion",
+        "movimento reduzido",
+        "reduce motion",
+        "preserve feedback while reducing motion"
       ],
       "owner": "foundations/motion-design.md",
       "canonical_ref": "foundations/motion-design.md",
@@ -1360,7 +1435,14 @@
       ],
       "source_ids": [
         "SRC-001",
-        "SRC-017"
+        "SRC-017",
+        "SRC-029",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033",
+        "SRC-034",
+        "SRC-038",
+        "SRC-039"
       ],
       "evidence_level": "standard+practice",
       "definition": "A visual change over time used only when it communicates feedback, orientation, continuity, or state.",
@@ -1375,7 +1457,12 @@
       "aliases": [
         "search input",
         "inline search",
-        "busca em lista"
+        "busca em lista",
+        "busca instantânea",
+        "busca ao digitar",
+        "pesquisa de clientes",
+        "search feedback",
+        "live search feedback"
       ],
       "owner": "components/search-and-filtering.md",
       "canonical_ref": "components/search-and-filtering.md",
@@ -1401,7 +1488,8 @@
       "aliases": [
         "filter control",
         "applied filter",
-        "faceted filter"
+        "faceted filter",
+        "filtro"
       ],
       "owner": "components/search-and-filtering.md",
       "canonical_ref": "components/search-and-filtering.md",
@@ -1553,7 +1641,9 @@
         "role editor",
         "access management",
         "permissions",
-        "roles"
+        "roles",
+        "gestão de permissões",
+        "permissões"
       ],
       "owner": "components/forms-settings-and-permissions.md",
       "canonical_ref": "components/forms-settings-and-permissions.md",
@@ -1630,7 +1720,11 @@
         "locate",
         "search",
         "encontrar",
-        "localizar"
+        "localizar",
+        "filtrar resultados",
+        "busca de clientes",
+        "pesquisa de lista",
+        "buscar e filtrar"
       ],
       "domain": "interaction-components",
       "canonical_ref": "components/search-and-filtering.md",
@@ -1648,7 +1742,9 @@
         "triage",
         "inbox",
         "prioritize",
-        "classify"
+        "classify",
+        "triagem de mensagens",
+        "triagem em lote"
       ],
       "domain": "interaction-components",
       "canonical_ref": "components/inbox-and-messaging.md",
@@ -1665,7 +1761,10 @@
       "aliases": [
         "submit form",
         "form completion",
-        "preencher formulário"
+        "preencher formulário",
+        "corrigir erro de formulário",
+        "recuperar formulário",
+        "form validation error recovery"
       ],
       "domain": "interaction-components",
       "canonical_ref": "components/inputs-and-forms.md",
@@ -1699,7 +1798,16 @@
       "aliases": [
         "permissions",
         "roles",
-        "access control"
+        "access control",
+        "gestão de permissões",
+        "controlar acesso",
+        "permissões",
+        "manage permissions",
+        "gestionar acesso",
+        "invite team",
+        "team invitation",
+        "grant role",
+        "permission journey"
       ],
       "domain": "interaction-components",
       "canonical_ref": "components/forms-settings-and-permissions.md",
@@ -1716,7 +1824,10 @@
       "aliases": [
         "reduced motion",
         "prefers-reduced-motion",
-        "motion sensitivity"
+        "motion sensitivity",
+        "movimento reduzido",
+        "reduzir animações",
+        "reduce motion"
       ],
       "domain": "motion",
       "canonical_ref": "foundations/motion-design.md",
@@ -1733,7 +1844,11 @@
       "aliases": [
         "search race",
         "out-of-order response",
-        "stale response"
+        "stale response",
+        "respostas antigas",
+        "resultados de busca atrasados",
+        "resposta fora de ordem",
+        "resposta obsoleta"
       ],
       "domain": "interaction-components",
       "canonical_ref": "components/search-and-filtering.md",
@@ -1757,7 +1872,12 @@
         "click minimization",
         "reduce clicks",
         "bulk deletion",
-        "deleting many records"
+        "deleting many records",
+        "exclusão em massa",
+        "apagar muitos registros",
+        "ação destrutiva em lote",
+        "excluir em lote",
+        "delete in bulk"
       ],
       "domain": "interaction-components",
       "canonical_ref": "components/inbox-and-messaging.md",
@@ -1773,7 +1893,9 @@
       "title": "Empty state",
       "aliases": [
         "no results",
-        "empty results"
+        "empty results",
+        "sem resultados",
+        "nenhum resultado"
       ],
       "domain": "interaction-components",
       "canonical_ref": "components/feedback-notifications-onboarding.md",
@@ -1797,6 +1919,44 @@
         "SRC-020"
       ],
       "definition": "An operation cannot complete and the interface should communicate recovery.",
+      "node_kind": "graph"
+    },
+    {
+      "id": "UXI-TECH-FLIP-TRANSITION",
+      "type": "technique",
+      "title": "FLIP layout transition",
+      "aliases": [
+        "FLIP",
+        "FLIP animation",
+        "First Last Invert Play"
+      ],
+      "domain": "motion",
+      "canonical_ref": "foundations/motion-design.md",
+      "source_ids": [
+        "SRC-033",
+        "SRC-034"
+      ],
+      "definition": "A measured layout-transition technique that captures an element or container’s first and last geometry, applies an inverse transform, then animates that transform back to the final layout.",
+      "node_kind": "graph"
+    },
+    {
+      "id": "UXI-TECH-SHARED-ELEMENT-TRANSITION",
+      "type": "technique",
+      "title": "Shared-element transition",
+      "aliases": [
+        "shared element transition",
+        "shared element",
+        "view transition API",
+        "shared-element navigation transition"
+      ],
+      "domain": "motion",
+      "canonical_ref": "foundations/motion-design.md",
+      "source_ids": [
+        "SRC-032",
+        "SRC-033",
+        "SRC-039"
+      ],
+      "definition": "A technique that carries the visual identity or bounds of the same content between interface states to preserve a relationship; platform APIs and exact semantics differ, and visual continuity does not itself preserve programmatic focus or reading position.",
       "node_kind": "graph"
     },
     {
@@ -2003,7 +2163,7 @@
       "evidence_type": "Example",
       "title": "Skills for designers and engineers",
       "url": "https://github.com/emilkowalski/skills",
-      "scope_limitations": "Practical motion craft reference; current license not independently rechecked in this pass.",
+      "scope_limitations": "Practical motion craft reference; repository metadata reported MIT on 2026-11-22. Examples and fixed timing are not universal evidence; check individual asset provenance.",
       "reviewed": "2026-11-22",
       "type": "source",
       "node_kind": "source"
@@ -2014,7 +2174,7 @@
       "evidence_type": "Example/practice guidance",
       "title": "Motion Design Skill",
       "url": "https://github.com/LottieFiles/motion-design-skill",
-      "scope_limitations": "Implementation-agnostic motion reference; current license not independently rechecked in this pass.",
+      "scope_limitations": "Implementation-agnostic motion reference; repository metadata reported MIT on 2026-11-22. Timing and personality prescriptions are context-dependent; check individual asset provenance.",
       "reviewed": "2026-11-22",
       "type": "source",
       "node_kind": "source"
@@ -2092,6 +2252,138 @@
       "title": "Build skills",
       "url": "https://developers.openai.com/plugins/build/skills",
       "scope_limitations": "OpenAI skill authoring guidance: focused workflows, concise instructions, references, and representative evals. Scope is OpenAI plugin skills. Retrieved 2026-11-22.",
+      "reviewed": "2026-11-22",
+      "type": "source",
+      "node_kind": "source"
+    },
+    {
+      "id": "SRC-028",
+      "organization": "W3C WAI Cognitive and Learning Disabilities Accessibility Task Force",
+      "evidence_type": "Supplemental guidance",
+      "title": "Making Content Usable for People with Cognitive and Learning Disabilities",
+      "url": "https://www.w3.org/TR/coga-usable/",
+      "scope_limitations": "W3C Working Group Note with user needs, patterns, examples, and test questions. Supplemental guidance beyond WCAG, not a normative conformance standard; apply with user input and context.",
+      "reviewed": "2026-11-22",
+      "type": "source",
+      "node_kind": "source"
+    },
+    {
+      "id": "SRC-029",
+      "organization": "W3C WAI",
+      "evidence_type": "Standard interpretation guidance",
+      "title": "Understanding WCAG 2.2",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/",
+      "scope_limitations": "Explanatory material for success criteria; the WCAG 2.2 Recommendation in SRC-001 remains normative. Use the level and scope of each criterion accurately.",
+      "reviewed": "2026-11-22",
+      "type": "source",
+      "node_kind": "source"
+    },
+    {
+      "id": "SRC-030",
+      "organization": "W3C WAI-ARIA APG",
+      "evidence_type": "Practice guidance",
+      "title": "Developing a Keyboard Interface",
+      "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/",
+      "scope_limitations": "Focus and keyboard interaction guidance for ARIA widgets; not a substitute for selecting native semantics or testing assistive technology.",
+      "reviewed": "2026-11-22",
+      "type": "source",
+      "node_kind": "source"
+    },
+    {
+      "id": "SRC-031",
+      "organization": "MDN Web Docs",
+      "evidence_type": "Implementation documentation",
+      "title": "prefers-reduced-motion",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion",
+      "scope_limitations": "CSS media feature for detecting an OS/user-agent motion preference; browser compatibility and implementation details can change. Not a normative WCAG criterion.",
+      "reviewed": "2026-11-22",
+      "type": "source",
+      "node_kind": "source"
+    },
+    {
+      "id": "SRC-032",
+      "organization": "Chrome for Developers",
+      "evidence_type": "Implementation guidance",
+      "title": "Same-document view transitions",
+      "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/same-document-transitions",
+      "scope_limitations": "View Transition API implementation examples; calls out reduced motion, progressive fallback, and the need to manage programmatic focus. Not evidence that transitions improve usability for every task.",
+      "reviewed": "2026-11-22",
+      "type": "source",
+      "node_kind": "source"
+    },
+    {
+      "id": "SRC-033",
+      "organization": "MDN Web Docs",
+      "evidence_type": "Implementation documentation",
+      "title": "Animation performance and frame rate",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Animation_performance_and_frame_rate",
+      "scope_limitations": "Explains style/layout/paint/compositing costs and browser profiling; property cost is implementation- and device-dependent, so profile before prescribing.",
+      "reviewed": "2026-11-22",
+      "type": "source",
+      "node_kind": "source"
+    },
+    {
+      "id": "SRC-034",
+      "organization": "Google Chrome Developers",
+      "evidence_type": "Implementation example",
+      "title": "FLIP: First, Last, Invert, Play",
+      "url": "https://developers.google.com/web/shows/supercharged/season-2/flip-microtip-2-supercharged",
+      "scope_limitations": "Demonstrates FLIP as a layout-animation implementation technique. Does not establish that animation is useful, accessible, or needed for a particular product task.",
+      "reviewed": "2026-11-22",
+      "type": "source",
+      "node_kind": "source"
+    },
+    {
+      "id": "SRC-035",
+      "organization": "W3C Design Tokens Community Group",
+      "evidence_type": "Community Group Final Report",
+      "title": "Design Tokens Format Module 2025.10",
+      "url": "https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/",
+      "scope_limitations": "Defines an interoperable token exchange format and reference/group semantics. A W3C Community Group report, not a W3C Recommendation or a mandate to adopt tokens.",
+      "reviewed": "2026-11-22",
+      "type": "source",
+      "node_kind": "source"
+    },
+    {
+      "id": "SRC-036",
+      "organization": "IBM Carbon Design System",
+      "evidence_type": "Design-system implementation guidance",
+      "title": "Versioning guide",
+      "url": "https://github.com/carbon-design-system/carbon/blob/021b5384a4ac7a77258b158228f547be8fb0a06e/docs/guides/versioning.md",
+      "scope_limitations": "Carbon-specific package API and SemVer examples, inspected through gh api at the pinned commit without cloning. Illustrates one governance approach, not a universal component-system policy.",
+      "reviewed": "2026-11-22",
+      "type": "source",
+      "node_kind": "source"
+    },
+    {
+      "id": "SRC-037",
+      "organization": "Larsen, Stallrich, Sengupta, Deng, Kohavi, Stevens",
+      "evidence_type": "Peer-reviewed research review",
+      "title": "Statistical Challenges in Online Controlled Experiments: A Review of A/B Testing Methodology",
+      "url": "https://doi.org/10.1080/00031305.2023.2257237",
+      "scope_limitations": "2024 review of online controlled experiments, including power, instrumentation/data quality, sample-ratio mismatch, and multiplicity. Large-scale online experimentation, not a direct prescription for small qualitative usability studies.",
+      "reviewed": "2026-11-22",
+      "type": "source",
+      "node_kind": "source"
+    },
+    {
+      "id": "SRC-038",
+      "organization": "Android Developers",
+      "evidence_type": "Platform-specific implementation guidance",
+      "title": "Building Beautiful Transitions with Material Motion for Android",
+      "url": "https://developer.android.com/codelabs/material-motion-android",
+      "scope_limitations": "Explains Material transition pattern terminology and MDC-Android implementation. Platform/library-specific examples, not current cross-platform normative guidance or evidence of user benefit in every context.",
+      "reviewed": "2026-11-22",
+      "type": "source",
+      "node_kind": "source"
+    },
+    {
+      "id": "SRC-039",
+      "organization": "Android Developers",
+      "evidence_type": "Platform-specific implementation documentation",
+      "title": "Shared element transitions in Jetpack Compose",
+      "url": "https://developer.android.com/develop/ui/compose/animation/shared-elements",
+      "scope_limitations": "Jetpack Compose API behavior and constraints for shared elements/bounds. Android implementation documentation; it does not establish web behavior or usability outcomes.",
       "reviewed": "2026-11-22",
       "type": "source",
       "node_kind": "source"
@@ -2348,41 +2640,11 @@
   "edges": [
     {
       "from": "UXI-FND-HUMAN",
-      "to": "SRC-001",
+      "to": "SRC-028",
       "type": "SUPPORTED_BY",
       "context": "Inherited from canonical source_ids.",
       "source_ids": [
-        "SRC-001"
-      ],
-      "generated": true
-    },
-    {
-      "from": "UXI-FND-HUMAN",
-      "to": "SRC-002",
-      "type": "SUPPORTED_BY",
-      "context": "Inherited from canonical source_ids.",
-      "source_ids": [
-        "SRC-002"
-      ],
-      "generated": true
-    },
-    {
-      "from": "UXI-FND-HUMAN",
-      "to": "SRC-003",
-      "type": "SUPPORTED_BY",
-      "context": "Inherited from canonical source_ids.",
-      "source_ids": [
-        "SRC-003"
-      ],
-      "generated": true
-    },
-    {
-      "from": "UXI-FND-HUMAN",
-      "to": "SRC-027",
-      "type": "SUPPORTED_BY",
-      "context": "Inherited from canonical source_ids.",
-      "source_ids": [
-        "SRC-027"
+        "SRC-028"
       ],
       "generated": true
     },
@@ -2411,6 +2673,16 @@
       "context": "Inherited from canonical source_ids.",
       "source_ids": [
         "SRC-004"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-FND-RESEARCH",
+      "to": "SRC-037",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-037"
       ],
       "generated": true
     },
@@ -2480,26 +2752,6 @@
     },
     {
       "from": "UXI-FND-SYSTEMS",
-      "to": "SRC-006",
-      "type": "SUPPORTED_BY",
-      "context": "Inherited from canonical source_ids.",
-      "source_ids": [
-        "SRC-006"
-      ],
-      "generated": true
-    },
-    {
-      "from": "UXI-FND-SYSTEMS",
-      "to": "SRC-007",
-      "type": "SUPPORTED_BY",
-      "context": "Inherited from canonical source_ids.",
-      "source_ids": [
-        "SRC-007"
-      ],
-      "generated": true
-    },
-    {
-      "from": "UXI-FND-SYSTEMS",
       "to": "SRC-025",
       "type": "SUPPORTED_BY",
       "context": "Inherited from canonical source_ids.",
@@ -2510,10 +2762,40 @@
     },
     {
       "from": "UXI-FND-SYSTEMS",
+      "to": "SRC-035",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-035"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-FND-SYSTEMS",
+      "to": "SRC-036",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-036"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-FND-SYSTEMS",
       "to": "DOC:foundations/visual-systems-and-engineering.md",
       "type": "DOCUMENTED_IN",
       "context": "Inherited from canonical_ref.",
       "source_ids": [],
+      "generated": true
+    },
+    {
+      "from": "UXI-FND-VISUAL",
+      "to": "SRC-001",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-001"
+      ],
       "generated": true
     },
     {
@@ -2566,6 +2848,76 @@
     },
     {
       "from": "UXI-FND-MOTION",
+      "to": "SRC-011",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-011"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-FND-MOTION",
+      "to": "SRC-031",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-031"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-FND-MOTION",
+      "to": "SRC-032",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-032"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-FND-MOTION",
+      "to": "SRC-033",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-033"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-FND-MOTION",
+      "to": "SRC-034",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-034"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-FND-MOTION",
+      "to": "SRC-038",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-038"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-FND-MOTION",
+      "to": "SRC-039",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-039"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-FND-MOTION",
       "to": "DOC:foundations/motion-design.md",
       "type": "DOCUMENTED_IN",
       "context": "Inherited from canonical_ref.",
@@ -2594,11 +2946,31 @@
     },
     {
       "from": "UXI-FND-EVALUATION",
-      "to": "SRC-003",
+      "to": "SRC-028",
       "type": "SUPPORTED_BY",
       "context": "Inherited from canonical source_ids.",
       "source_ids": [
-        "SRC-003"
+        "SRC-028"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-FND-EVALUATION",
+      "to": "SRC-029",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-029"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-FND-EVALUATION",
+      "to": "SRC-030",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-030"
       ],
       "generated": true
     },
@@ -3019,6 +3391,76 @@
       "context": "Inherited from canonical source_ids.",
       "source_ids": [
         "SRC-009"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-DEC-MOTION",
+      "to": "SRC-011",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-011"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-DEC-MOTION",
+      "to": "SRC-031",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-031"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-DEC-MOTION",
+      "to": "SRC-032",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-032"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-DEC-MOTION",
+      "to": "SRC-033",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-033"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-DEC-MOTION",
+      "to": "SRC-034",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-034"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-DEC-MOTION",
+      "to": "SRC-038",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-038"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-DEC-MOTION",
+      "to": "SRC-039",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-039"
       ],
       "generated": true
     },
@@ -3878,6 +4320,76 @@
     },
     {
       "from": "UXI-PAT-MOTION",
+      "to": "SRC-029",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-029"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-PAT-MOTION",
+      "to": "SRC-031",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-031"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-PAT-MOTION",
+      "to": "SRC-032",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-032"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-PAT-MOTION",
+      "to": "SRC-033",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-033"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-PAT-MOTION",
+      "to": "SRC-034",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-034"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-PAT-MOTION",
+      "to": "SRC-038",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-038"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-PAT-MOTION",
+      "to": "SRC-039",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-039"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-PAT-MOTION",
       "to": "DOC:foundations/motion-design.md",
       "type": "DOCUMENTED_IN",
       "context": "Inherited from canonical_ref.",
@@ -4295,6 +4807,72 @@
       "generated": true
     },
     {
+      "from": "UXI-TECH-FLIP-TRANSITION",
+      "to": "SRC-033",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from graph node source_ids.",
+      "source_ids": [
+        "SRC-033"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-TECH-FLIP-TRANSITION",
+      "to": "SRC-034",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from graph node source_ids.",
+      "source_ids": [
+        "SRC-034"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-TECH-FLIP-TRANSITION",
+      "to": "DOC:foundations/motion-design.md",
+      "type": "DOCUMENTED_IN",
+      "context": "Inherited from canonical_ref.",
+      "source_ids": [],
+      "generated": true
+    },
+    {
+      "from": "UXI-TECH-SHARED-ELEMENT-TRANSITION",
+      "to": "SRC-032",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from graph node source_ids.",
+      "source_ids": [
+        "SRC-032"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-TECH-SHARED-ELEMENT-TRANSITION",
+      "to": "SRC-033",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from graph node source_ids.",
+      "source_ids": [
+        "SRC-033"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-TECH-SHARED-ELEMENT-TRANSITION",
+      "to": "SRC-039",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from graph node source_ids.",
+      "source_ids": [
+        "SRC-039"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-TECH-SHARED-ELEMENT-TRANSITION",
+      "to": "DOC:foundations/motion-design.md",
+      "type": "DOCUMENTED_IN",
+      "context": "Inherited from canonical_ref.",
+      "source_ids": [],
+      "generated": true
+    },
+    {
       "from": "UXI-PAT-SEARCH",
       "to": "UXI-PROB-STALE-SEARCH",
       "type": "SOLVES",
@@ -4451,12 +5029,26 @@
       "generated": false
     },
     {
-      "from": "UXI-PAT-MENU",
-      "to": "UXI-INTENT-TRIAGE",
-      "type": "SUPPORTS_INTENT",
-      "context": "A contextual menu can expose less frequent actions in the current context, subject to discoverability and keyboard access.",
+      "from": "UXI-TECH-FLIP-TRANSITION",
+      "to": "UXI-COMP-FEEDBACK",
+      "type": "APPLIES_TO",
+      "context": "A FLIP transition can preserve position continuity when adding or removing stacked feedback messages changes their layout and users need to track those messages; omit it when immediate state clarity is enough.",
       "source_ids": [
-        "SRC-017"
+        "SRC-034"
+      ],
+      "origin": "curated",
+      "editorial_status": "reviewed",
+      "reviewed": "2026-11-22",
+      "generated": false
+    },
+    {
+      "from": "UXI-TECH-SHARED-ELEMENT-TRANSITION",
+      "to": "UXI-COMP-NAV",
+      "type": "APPLIES_TO",
+      "context": "A shared-element transition can preserve the visual identity of primary content across navigation when continuity helps orientation; the application must separately manage focus, reading position, reduced motion, and fallback behavior.",
+      "source_ids": [
+        "SRC-032",
+        "SRC-039"
       ],
       "origin": "curated",
       "editorial_status": "reviewed",

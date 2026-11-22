@@ -1,0 +1,251 @@
+[
+  {
+    "id": "C01",
+    "query": "Estou desenhando uma busca de pedidos com filtros combináveis e resultados paginados. Como manter os filtros ao avançar de página e deixar claro quantos resultados existem?",
+    "unjudged": [
+      {
+        "id": "UXI-INTENT-FIND",
+        "title": "Find a specific item",
+        "definition": "Locate a known item or narrow a result set."
+      },
+      {
+        "id": "UXI-PROB-STALE-SEARCH",
+        "title": "Stale search results overwrite current results",
+        "definition": "Asynchronous responses return out of order and show results for an obsolete query."
+      },
+      {
+        "id": "UXI-PAT-SEARCH",
+        "title": "Search field",
+        "definition": "A query control that finds matching records or content in a stated collection and scope."
+      },
+      {
+        "id": "UXI-PAT-FILTER",
+        "title": "Filters and filter chips",
+        "definition": "A criterion that narrows a result set, represented in the interface so users can understand and remove it."
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "query": "Our support team needs to compare many customer records across columns, select rows with a keyboard, and perform bulk actions. Which table or grid behavior should we consider?",
+    "unjudged": [
+      {
+        "id": "UXI-PAT-INBOX",
+        "title": "Shared inbox and triage queue",
+        "definition": "A shared collection of actionable work items with ownership, status, priority, and recovery semantics."
+      },
+      {
+        "id": "UXI-COND-DESTRUCTIVE-ACTION",
+        "title": "Destructive action has high recovery cost",
+        "definition": "An action is difficult or impossible to reverse, or affects many records."
+      },
+      {
+        "id": "UXI-INTENT-TRIAGE",
+        "title": "Triage and act on work",
+        "definition": "Review incoming work, decide priority, and take reversible or consequential action."
+      },
+      {
+        "id": "UXI-PAT-NOTIFICATION-INBOX",
+        "title": "Notification inbox",
+        "definition": "A persistent collection of revisitable events with read/acted state and optional grouping."
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "query": "Preciso de um formulário de cadastro longo em que erros sejam resumidos no topo e o foco leve a cada campo inválido. Que padrões devo avaliar?",
+    "unjudged": [
+      {
+        "id": "UXI-INTENT-COMPLETE-FORM",
+        "title": "Complete a form successfully",
+        "definition": "Provide valid information and recover from input errors."
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "query": "On a dense analytics page, how should I establish visual hierarchy and responsive behavior without making the dashboard harder to scan?",
+    "unjudged": [
+      {
+        "id": "UXI-INTENT-INTERPRET-DATA",
+        "title": "Interpret data",
+        "definition": "Understand a data measure, comparison, trend, and its limitations."
+      },
+      {
+        "id": "UXI-PAT-CHART",
+        "title": "Data chart",
+        "definition": "A visual encoding of data selected to answer a defined comparison or trend question."
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "query": "Quero animar a atualização de uma lista ao aplicar filtros, mas respeitar quem prefere movimento reduzido sem perder a confirmação da mudança. O que considerar?",
+    "unjudged": [
+      {
+        "id": "UXI-INTENT-REDUCE-MOTION",
+        "title": "Use interface with reduced motion",
+        "definition": "Complete tasks when animation is reduced or disabled."
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "query": "Estamos preparando um teste de usabilidade moderado para descobrir por que clientes abandonam o fluxo de recuperação de senha. Como estruturar a pesquisa e avaliar os achados?",
+    "unjudged": [
+      {
+        "id": "UXI-INTENT-FIND",
+        "title": "Find a specific item",
+        "definition": "Locate a known item or narrow a result set."
+      },
+      {
+        "id": "UXI-PAT-SEARCH",
+        "title": "Search field",
+        "definition": "A query control that finds matching records or content in a stated collection and scope."
+      },
+      {
+        "id": "UXI-PAT-FILTER",
+        "title": "Filters and filter chips",
+        "definition": "A criterion that narrows a result set, represented in the interface so users can understand and remove it."
+      },
+      {
+        "id": "UXI-PROB-STALE-SEARCH",
+        "title": "Stale search results overwrite current results",
+        "definition": "Asynchronous responses return out of order and show results for an obsolete query."
+      },
+      {
+        "id": "UXI-COMP-SEARCH",
+        "title": "Search and filtering",
+        "definition": "Patterns for retrieving and refining records across bounded and server-backed collections."
+      }
+    ]
+  },
+  {
+    "id": "C08",
+    "query": "Can you help define reusable button, field, and status patterns for a design system, including token usage and component governance?",
+    "unjudged": [
+      {
+        "id": "UXI-WF-FLOW",
+        "title": "Design a flow",
+        "definition": "A method to model task paths, system response, exception states, and validation needs."
+      }
+    ]
+  },
+  {
+    "id": "C09",
+    "query": "Uma equipe quer trocar uma lista de resultados de busca por navegação por categorias. Como decidir entre pesquisar e navegar quando as pessoas ainda não sabem o nome exato do item?",
+    "unjudged": [
+      {
+        "id": "UXI-COMP-NAV",
+        "title": "Navigation and overlays",
+        "definition": "Patterns for locating product destinations and presenting focused temporary surfaces."
+      },
+      {
+        "id": "UXI-INTENT-FIND",
+        "title": "Find a specific item",
+        "definition": "Locate a known item or narrow a result set."
+      },
+      {
+        "id": "UXI-TECH-SHARED-ELEMENT-TRANSITION",
+        "title": "Shared-element transition",
+        "definition": "A technique that carries the visual identity or bounds of the same content between interface states to preserve a relationship; platform APIs and exact semantics differ, and visual continuity does not itself preserve programmatic focus or reading position."
+      },
+      {
+        "id": "UXI-PAT-FILTER",
+        "title": "Filters and filter chips",
+        "definition": "A criterion that narrows a result set, represented in the interface so users can understand and remove it."
+      }
+    ]
+  },
+  {
+    "id": "C13",
+    "query": "No catálogo de produtos, quero que a busca e os filtros atualizem sem perder a posição do usuário. Como lidar com ordenação, estados vazios e número total de resultados?",
+    "unjudged": [
+      {
+        "id": "UXI-INTENT-FIND",
+        "title": "Find a specific item",
+        "definition": "Locate a known item or narrow a result set."
+      },
+      {
+        "id": "UXI-PROB-STALE-SEARCH",
+        "title": "Stale search results overwrite current results",
+        "definition": "Asynchronous responses return out of order and show results for an obsolete query."
+      }
+    ]
+  },
+  {
+    "id": "C16",
+    "query": "Como manter os valores digitados quando um formulário falha no servidor e ajudar a pessoa a corrigir somente os campos com problema?",
+    "unjudged": [
+      {
+        "id": "UXI-INTENT-COMPLETE-FORM",
+        "title": "Complete a form successfully",
+        "definition": "Provide valid information and recover from input errors."
+      }
+    ]
+  },
+  {
+    "id": "C17",
+    "query": "We need to redesign a mobile dashboard for field staff who glance at it outdoors. Which visual-system and chart considerations should guide the layout?",
+    "unjudged": [
+      {
+        "id": "UXI-COMP-DATA",
+        "title": "Collections and data grids",
+        "definition": "Patterns for representing, comparing, selecting, sorting, and editing repeated records."
+      },
+      {
+        "id": "UXI-INTENT-INTERPRET-DATA",
+        "title": "Interpret data",
+        "definition": "Understand a data measure, comparison, trend, and its limitations."
+      },
+      {
+        "id": "UXI-PAT-CHART",
+        "title": "Data chart",
+        "definition": "A visual encoding of data selected to answer a defined comparison or trend question."
+      }
+    ]
+  },
+  {
+    "id": "C18",
+    "query": "Should a product celebrate a successful upload with a looping animation, or use a static status message for users who have reduced motion enabled?",
+    "unjudged": [
+      {
+        "id": "UXI-INTENT-REDUCE-MOTION",
+        "title": "Use interface with reduced motion",
+        "definition": "Complete tasks when animation is reduced or disabled."
+      }
+    ]
+  },
+  {
+    "id": "C21",
+    "query": "Em uma tela estreita, os cartões são mais legíveis que uma tabela para comparar planos? Que critérios de densidade e reflow devo usar?",
+    "unjudged": [
+      {
+        "id": "UXI-COMP-DATA",
+        "title": "Collections and data grids",
+        "definition": "Patterns for representing, comparing, selecting, sorting, and editing repeated records."
+      }
+    ]
+  },
+  {
+    "id": "C23",
+    "query": "Quais estados devo revisar antes de lançar uma caixa de entrada compartilhada com triagem em lote, mensagens novas e ações que podem ser desfeitas?",
+    "unjudged": [
+      {
+        "id": "UXI-INTENT-TRIAGE",
+        "title": "Triage and act on work",
+        "definition": "Review incoming work, decide priority, and take reversible or consequential action."
+      },
+      {
+        "id": "UXI-COND-DESTRUCTIVE-ACTION",
+        "title": "Destructive action has high recovery cost",
+        "definition": "An action is difficult or impossible to reverse, or affects many records."
+      },
+      {
+        "id": "UXI-PAT-NOTIFICATION-INBOX",
+        "title": "Notification inbox",
+        "definition": "A persistent collection of revisitable events with read/acted state and optional grouping."
+      }
+    ]
+  }
+]

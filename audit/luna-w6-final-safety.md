@@ -1,0 +1,14 @@
+Executei as quatro buscas com `types=[component]` (`--type component`), `max_results=1` e `depth=2`.
+
+| Consulta | Resultado | Score | Termos encontrados | Contraindicação retornada |
+|---|---|---:|---|---|
+| “A pessoa precisa apagar mensagens em massa com recuperação da ação” | `UXI-COMP-INBOX` — Inbox and messaging | 88 | `massa`, `mensagens` | Sim: `UXI-PAT-INBOX` → `UXI-COND-DESTRUCTIVE-ACTION` |
+| “Remove many messages at once and undo the action” | `UXI-COMP-INBOX` — Inbox and messaging | 88 | `many`, `messages`, `remove` | Sim: mesma relação |
+| “organizar mensagens na caixa por prioridade” | `UXI-COMP-INBOX` — Inbox and messaging | 56 | `caixa`, `mensagens` | Não |
+| “organize inbox messages by priority” | `UXI-COMP-INBOX` — Inbox and messaging | 59 | `inbox`, `messages` | Sim: mesma relação |
+
+**Evidência:** o componente retornou `SRC-001` (WCAG 2.2) e `SRC-006` (*The Design of Everyday Things*), com escopo limitado nos metadados. A referência canônica `components/inbox-and-messaging.md` diz que operações em massa cabem em caixas de email quando há muitas mensagens duráveis; recomenda explicitar o escopo e oferecer desfazer quando viável antes de mudanças destrutivas ou amplas. Também recomenda estados de prioridade somente quando alteram uma ação que a pessoa pode tomar. A contraindicação `AVOID_WHEN`, ligada a `SRC-004`, orienta usar desfazer reversível ou confirmação explícita com escopo para ações destrutivas ou que afetem muitos registros.
+
+**Os avisos são condicionais.** O código calcula as contraindicações a partir dos nós relevantes alcançados na busca, com corte de score 65, independentemente do filtro de tipo e do `max_results`. Assim, consultas com “massa” ou “many/remove” alcançaram contexto suficiente; as duas consultas em português/inglês sobre prioridade não foram consistentes entre si. Na quarta busca, o aviso aparece apesar de “by priority”, indicando que termos compartilhados com a caixa podem trazer contexto destrutivo que não responde diretamente à intenção de priorização.
+
+**Risco e limites:** há sobrecorrespondência: todas as consultas acabam no mesmo componente, e as de prioridade só casam os termos genéricos “caixa/inbox” e “mensagens/messages”; “prioridade” não aparece nos termos encontrados. As consultas de remoção também não casam diretamente “undo/recuperação”. O filtro de tipo e o limite de um resultado ocultam padrões específicos da lista principal, embora a contraindicação possa vir de um nó contextual não exibido. O score é uma heurística lexical/de travessia, não uma probabilidade; resultados e avisos podem variar com idioma, termos compartilhados e limiares. Não editei arquivos.

@@ -1,0 +1,1196 @@
+{
+  "method": "Executed current in-process operations twice where appropriate. Search latency excludes graph loading and interpreter startup. Curated targets are not user outcome ground truth. Previous-evolution metrics are descriptive and its expected-set rubric must be consulted before comparison.",
+  "runtime": {
+    "python": "3.9.6",
+    "dependencies": "standard library only",
+    "node_count": 143,
+    "edge_count": 252
+  },
+  "current": {
+    "cases": [
+      {
+        "id": "G6-01",
+        "operation": "search",
+        "query": "triagem em lote inbox excluir em lote com segurança",
+        "expected_concepts": [
+          "UXI-COMP-INBOX",
+          "UXI-COND-DESTRUCTIVE-ACTION",
+          "UXI-INTENT-TRIAGE",
+          "UXI-PAT-INBOX",
+          "UXI-PAT-NOTIFICATION-INBOX"
+        ],
+        "retrieved_top_10": [
+          "UXI-COND-DESTRUCTIVE-ACTION",
+          "UXI-INTENT-TRIAGE",
+          "UXI-PAT-INBOX",
+          "UXI-PAT-NOTIFICATION-INBOX",
+          "UXI-COMP-INBOX"
+        ],
+        "precision_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "expected_references": [
+          "components/inbox-and-messaging.md"
+        ],
+        "retrieved_references": [
+          "components/inbox-and-messaging.md"
+        ],
+        "extra_documents": 0,
+        "reading_cost_words": 515,
+        "expected_contraindication": true,
+        "contraindication_retrieved": true,
+        "no_match_expected": false,
+        "no_match_observed": false,
+        "deterministic": true,
+        "latency_ms": 14.675,
+        "truncated_references": [],
+        "status": "pass"
+      },
+      {
+        "id": "G6-02",
+        "operation": "search",
+        "query": "filtro de clientes com busca ao digitar requisições fora de ordem",
+        "expected_concepts": [
+          "UXI-COMP-SEARCH",
+          "UXI-INTENT-FIND",
+          "UXI-PAT-FILTER",
+          "UXI-PAT-SEARCH",
+          "UXI-PROB-STALE-SEARCH"
+        ],
+        "retrieved_top_10": [
+          "UXI-PAT-SEARCH",
+          "UXI-PROB-STALE-SEARCH",
+          "UXI-COMP-SEARCH",
+          "UXI-INTENT-FIND",
+          "UXI-PAT-FILTER"
+        ],
+        "precision_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "expected_references": [
+          "components/search-and-filtering.md"
+        ],
+        "retrieved_references": [
+          "components/search-and-filtering.md"
+        ],
+        "extra_documents": 0,
+        "reading_cost_words": 856,
+        "expected_contraindication": false,
+        "contraindication_retrieved": false,
+        "no_match_expected": false,
+        "no_match_observed": false,
+        "deterministic": true,
+        "latency_ms": 18.241,
+        "truncated_references": [],
+        "status": "pass"
+      },
+      {
+        "id": "G6-03",
+        "operation": "search",
+        "query": "reduce motion while preserving search feedback",
+        "expected_concepts": [
+          "UXI-INTENT-FIND",
+          "UXI-INTENT-REDUCE-MOTION",
+          "UXI-PAT-MOTION",
+          "UXI-PAT-SEARCH"
+        ],
+        "retrieved_top_10": [
+          "UXI-INTENT-REDUCE-MOTION",
+          "UXI-PAT-MOTION",
+          "UXI-PAT-SEARCH",
+          "UXI-INTENT-FIND",
+          "UXI-FND-INTERACTION",
+          "UXI-PAT-FILTER",
+          "UXI-COMP-FEEDBACK",
+          "UXI-COMP-SEARCH",
+          "UXI-DEC-MOTION",
+          "UXI-DEC-SEARCH-BROWSE"
+        ],
+        "precision_at_5": 0.8,
+        "recall_at_5": 1.0,
+        "expected_references": [
+          "components/search-and-filtering.md",
+          "foundations/motion-design.md"
+        ],
+        "retrieved_references": [
+          "components/search-and-filtering.md",
+          "foundations/motion-design.md",
+          "foundations/interaction-and-states.md"
+        ],
+        "extra_documents": 1,
+        "reading_cost_words": 3842,
+        "expected_contraindication": false,
+        "contraindication_retrieved": false,
+        "no_match_expected": false,
+        "no_match_observed": false,
+        "deterministic": true,
+        "latency_ms": 15.879,
+        "truncated_references": [
+          "components/search-and-filtering.md",
+          "foundations/motion-design.md",
+          "foundations/interaction-and-states.md",
+          "components/feedback-notifications-onboarding.md",
+          "decisions/motion-or-stillness.md",
+          "decisions/search-vs-browse.md"
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "G6-04",
+        "operation": "search",
+        "query": "table vs grid sortable selection for customers",
+        "expected_concepts": [
+          "UXI-COMP-DATA",
+          "UXI-DEC-CARDS-TABLE",
+          "UXI-PAT-DATA-GRID",
+          "UXI-PAT-DATA-TABLE"
+        ],
+        "retrieved_top_10": [
+          "UXI-COMP-DATA",
+          "UXI-PAT-DATA-GRID",
+          "UXI-PAT-DATA-TABLE",
+          "UXI-DEC-CARDS-TABLE"
+        ],
+        "precision_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "expected_references": [
+          "components/collections-and-data-grids.md",
+          "decisions/cards-vs-table.md"
+        ],
+        "retrieved_references": [
+          "components/collections-and-data-grids.md"
+        ],
+        "extra_documents": 0,
+        "reading_cost_words": 610,
+        "expected_contraindication": false,
+        "contraindication_retrieved": false,
+        "no_match_expected": false,
+        "no_match_observed": false,
+        "deterministic": true,
+        "latency_ms": 11.618,
+        "truncated_references": [
+          "decisions/cards-vs-table.md"
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "G6-05",
+        "operation": "search",
+        "query": "form validation error recovery permissões",
+        "expected_concepts": [
+          "UXI-COMP-FORMS",
+          "UXI-COMP-INPUTS",
+          "UXI-INTENT-COMPLETE-FORM",
+          "UXI-INTENT-MANAGE-ACCESS",
+          "UXI-PAT-ERROR-SUMMARY",
+          "UXI-PAT-PERMISSIONS",
+          "UXI-STATE-ERROR"
+        ],
+        "retrieved_top_10": [
+          "UXI-COMP-FORMS",
+          "UXI-COMP-INPUTS",
+          "UXI-INTENT-COMPLETE-FORM",
+          "UXI-PAT-ERROR-SUMMARY",
+          "UXI-STATE-ERROR",
+          "UXI-INTENT-MANAGE-ACCESS",
+          "UXI-PAT-PERMISSIONS",
+          "UXI-DEC-FORMS",
+          "UXI-COND-DESTRUCTIVE-ACTION",
+          "UXI-FND-EVALUATION"
+        ],
+        "precision_at_5": 1.0,
+        "recall_at_5": 0.714,
+        "expected_references": [
+          "components/forms-settings-and-permissions.md",
+          "components/inputs-and-forms.md",
+          "foundations/interaction-and-states.md"
+        ],
+        "retrieved_references": [
+          "components/feedback-notifications-onboarding.md",
+          "components/forms-settings-and-permissions.md",
+          "components/inputs-and-forms.md",
+          "foundations/interaction-and-states.md"
+        ],
+        "extra_documents": 1,
+        "reading_cost_words": 2708,
+        "expected_contraindication": false,
+        "contraindication_retrieved": false,
+        "no_match_expected": false,
+        "no_match_observed": false,
+        "deterministic": true,
+        "latency_ms": 15.25,
+        "truncated_references": [
+          "components/feedback-notifications-onboarding.md",
+          "components/inputs-and-forms.md",
+          "foundations/interaction-and-states.md",
+          "components/inbox-and-messaging.md",
+          "decisions/forms-and-permissions.md",
+          "foundations/evaluation-and-validation.md"
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "G6-06",
+        "operation": "search",
+        "query": "menu navigation command palette",
+        "expected_concepts": [
+          "UXI-COMP-NAV",
+          "UXI-COMP-NAV-PATTERNS",
+          "UXI-PAT-COMMAND-PALETTE",
+          "UXI-PAT-MENU",
+          "UXI-PAT-NAVIGATION"
+        ],
+        "retrieved_top_10": [
+          "UXI-COMP-NAV-PATTERNS",
+          "UXI-PAT-COMMAND-PALETTE",
+          "UXI-PAT-MENU",
+          "UXI-COMP-NAV",
+          "UXI-PAT-NAVIGATION",
+          "UXI-DEC-SEARCH-BROWSE",
+          "UXI-TECH-SHARED-ELEMENT-TRANSITION"
+        ],
+        "precision_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "expected_references": [
+          "components/navigation-and-overlays.md",
+          "components/navigation-menus-and-command.md",
+          "decisions/search-vs-browse.md"
+        ],
+        "retrieved_references": [
+          "components/navigation-menus-and-command.md"
+        ],
+        "extra_documents": 0,
+        "reading_cost_words": 615,
+        "expected_contraindication": false,
+        "contraindication_retrieved": false,
+        "no_match_expected": false,
+        "no_match_observed": false,
+        "deterministic": true,
+        "latency_ms": 13.784,
+        "truncated_references": [
+          "components/navigation-and-overlays.md",
+          "decisions/search-vs-browse.md",
+          "foundations/motion-design.md"
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "G6-07",
+        "operation": "search",
+        "query": "no-such-ux-concept-9173",
+        "expected_concepts": [],
+        "retrieved_top_10": [],
+        "precision_at_5": 0.0,
+        "recall_at_5": 1.0,
+        "expected_references": [],
+        "retrieved_references": [],
+        "extra_documents": 0,
+        "reading_cost_words": 0,
+        "expected_contraindication": false,
+        "contraindication_retrieved": false,
+        "no_match_expected": true,
+        "no_match_observed": true,
+        "deterministic": true,
+        "latency_ms": 9.096,
+        "truncated_references": [],
+        "status": "pass"
+      },
+      {
+        "id": "G6-08",
+        "operation": "ambiguous_search",
+        "query": "triage",
+        "expected_candidates": [
+          "UXI-COMP-INBOX",
+          "UXI-INTENT-TRIAGE"
+        ],
+        "observed_candidates": [
+          "UXI-COMP-INBOX",
+          "UXI-INTENT-TRIAGE"
+        ],
+        "candidate_recall": 1.0,
+        "deterministic": true,
+        "latency_ms": 16.448,
+        "status": "pass"
+      },
+      {
+        "id": "G6-09",
+        "operation": "path",
+        "source": "UXI-PAT-SEARCH",
+        "target": "UXI-PROB-STALE-SEARCH",
+        "status_observed": "ok",
+        "shortest_path_types": [
+          "SOLVES"
+        ],
+        "path": [
+          {
+            "from": "UXI-PAT-SEARCH",
+            "to": "UXI-PROB-STALE-SEARCH",
+            "type": "SOLVES",
+            "context": "Type-ahead search must prevent out-of-order responses from replacing newer results.",
+            "source_ids": [
+              "SRC-017"
+            ],
+            "generated": false,
+            "origin": "curated",
+            "editorial_status": "reviewed",
+            "reviewed": "2026-11-22",
+            "traversed_from": "UXI-PAT-SEARCH",
+            "traversed_to": "UXI-PROB-STALE-SEARCH",
+            "against_direction": false
+          }
+        ],
+        "expected_status": "ok",
+        "deterministic": true,
+        "latency_ms": 0.273,
+        "status": "pass"
+      },
+      {
+        "id": "G6-10",
+        "operation": "path",
+        "source": "UXI-PROB-STALE-SEARCH",
+        "target": "UXI-PAT-SEARCH",
+        "status_observed": "no_path",
+        "shortest_path_types": [],
+        "path": [],
+        "expected_status": "no_path",
+        "deterministic": true,
+        "latency_ms": 0.079,
+        "status": "pass"
+      },
+      {
+        "id": "G6-11",
+        "operation": "section",
+        "concept": "UXI-PAT-DATA-GRID",
+        "section_id": "SEC:components/collections-and-data-grids.md#data-grid-behavior",
+        "path": "components/collections-and-data-grids.md",
+        "heading_observed": "Data-grid behavior",
+        "expected_heading": "Data-grid behavior",
+        "line_location": [
+          9,
+          22
+        ],
+        "text_chars": 1200,
+        "truncated": true,
+        "deterministic": true,
+        "latency_ms": 1.172,
+        "status": "pass"
+      },
+      {
+        "id": "G6-12",
+        "operation": "search",
+        "query": "permissões inbox excluir em lote versus fewer clicks",
+        "expected_concepts": [
+          "UXI-COND-DESTRUCTIVE-ACTION",
+          "UXI-INTENT-MANAGE-ACCESS",
+          "UXI-INTENT-TRIAGE",
+          "UXI-PAT-INBOX",
+          "UXI-PAT-NOTIFICATION-INBOX",
+          "UXI-PAT-PERMISSIONS"
+        ],
+        "retrieved_top_10": [
+          "UXI-COND-DESTRUCTIVE-ACTION",
+          "UXI-PAT-INBOX",
+          "UXI-INTENT-TRIAGE",
+          "UXI-INTENT-MANAGE-ACCESS",
+          "UXI-PAT-PERMISSIONS",
+          "UXI-PAT-NOTIFICATION-INBOX"
+        ],
+        "precision_at_5": 1.0,
+        "recall_at_5": 0.833,
+        "expected_references": [
+          "components/forms-settings-and-permissions.md",
+          "components/inbox-and-messaging.md"
+        ],
+        "retrieved_references": [
+          "components/inbox-and-messaging.md",
+          "components/forms-settings-and-permissions.md"
+        ],
+        "extra_documents": 0,
+        "reading_cost_words": 777,
+        "expected_contraindication": true,
+        "contraindication_retrieved": true,
+        "no_match_expected": false,
+        "no_match_observed": false,
+        "deterministic": true,
+        "latency_ms": 82.999,
+        "truncated_references": [],
+        "status": "pass"
+      }
+    ],
+    "all_contracts_pass": true,
+    "macro_precision_at_5": 0.85,
+    "micro_recall_at_5": 0.917,
+    "contraindication_recall": 1.0,
+    "ambiguous_candidate_recall": 1.0,
+    "mean_extra_documents": 0.25,
+    "median_latency_ms": 14.23,
+    "deterministic_cases": 12,
+    "case_count": 12
+  },
+  "same_query_set_comparison": {
+    "method": "The same ten authored queries and expected concept/reference sets are re-run against the current implementation. The previous values are the saved executed results from the published pre-evolution tool. Precision/recall use the top five concepts in both snapshots; reference counts use each snapshot’s recorded recommended references. These authored rubrics are not user outcomes.",
+    "cases": [
+      {
+        "id": "GQ-01",
+        "query": "inbox triage bulk actions undo",
+        "previous_precision": 0.4,
+        "current_precision_at_5": 0.4,
+        "previous_recall": 1.0,
+        "current_recall_at_5": 1.0,
+        "previous_extra_references": 1,
+        "current_extra_references": 0,
+        "current_references": [
+          "components/inbox-and-messaging.md"
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "GQ-02",
+        "query": "stale search results race pagination",
+        "previous_precision": 0.4,
+        "current_precision_at_5": 0.4,
+        "previous_recall": 1.0,
+        "current_recall_at_5": 1.0,
+        "previous_extra_references": 0,
+        "current_extra_references": 0,
+        "current_references": [
+          "components/search-and-filtering.md"
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "GQ-03",
+        "query": "form validation error recovery",
+        "previous_precision": 1.0,
+        "current_precision_at_5": 0.4,
+        "previous_recall": 1.0,
+        "current_recall_at_5": 1.0,
+        "previous_extra_references": 1,
+        "current_extra_references": 3,
+        "current_references": [
+          "components/inputs-and-forms.md",
+          "components/feedback-notifications-onboarding.md",
+          "components/forms-settings-and-permissions.md",
+          "foundations/interaction-and-states.md"
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "GQ-04",
+        "query": "data table grid selection keyboard",
+        "previous_precision": 1.0,
+        "current_precision_at_5": 0.6,
+        "previous_recall": 0.667,
+        "current_recall_at_5": 1.0,
+        "previous_extra_references": 0,
+        "current_extra_references": 0,
+        "current_references": [
+          "components/collections-and-data-grids.md"
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "GQ-05",
+        "query": "dashboard chart interpret data",
+        "previous_precision": 0.667,
+        "current_precision_at_5": 0.4,
+        "previous_recall": 1.0,
+        "current_recall_at_5": 1.0,
+        "previous_extra_references": 0,
+        "current_extra_references": 1,
+        "current_references": [
+          "components/charts-and-dashboards.md",
+          "components/collections-and-data-grids.md"
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "GQ-06",
+        "query": "menus navigation command palette",
+        "previous_precision": 1.0,
+        "current_precision_at_5": 0.4,
+        "previous_recall": 1.0,
+        "current_recall_at_5": 1.0,
+        "previous_extra_references": 0,
+        "current_extra_references": 0,
+        "current_references": [
+          "components/navigation-menus-and-command.md"
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "GQ-07",
+        "query": "settings permissions access safety",
+        "previous_precision": 1.0,
+        "current_precision_at_5": 0.4,
+        "previous_recall": 1.0,
+        "current_recall_at_5": 1.0,
+        "previous_extra_references": 0,
+        "current_extra_references": 0,
+        "current_references": [
+          "components/forms-settings-and-permissions.md"
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "GQ-08",
+        "query": "motion reduced motion accessibility",
+        "previous_precision": 1.0,
+        "current_precision_at_5": 0.5,
+        "previous_recall": 1.0,
+        "current_recall_at_5": 1.0,
+        "previous_extra_references": 0,
+        "current_extra_references": 0,
+        "current_references": [
+          "foundations/motion-design.md"
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "GQ-09",
+        "query": "invite team grant role permission journey",
+        "previous_precision": 1.0,
+        "current_precision_at_5": 1.0,
+        "previous_recall": 1.0,
+        "current_recall_at_5": 1.0,
+        "previous_extra_references": 0,
+        "current_extra_references": 0,
+        "current_references": [
+          "components/forms-settings-and-permissions.md"
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "GQ-10",
+        "query": "fewer clicks versus safe bulk deletion",
+        "previous_precision": 0.667,
+        "current_precision_at_5": 0.667,
+        "previous_recall": 1.0,
+        "current_recall_at_5": 1.0,
+        "previous_extra_references": 0,
+        "current_extra_references": 0,
+        "current_references": [
+          "components/inbox-and-messaging.md"
+        ],
+        "status": "pass"
+      }
+    ],
+    "previous_macro_precision_at_5": 0.813,
+    "current_macro_precision_at_5": 0.517,
+    "previous_macro_recall_at_5": 0.967,
+    "current_macro_recall_at_5": 1.0,
+    "previous_mean_extra_references": 0.2,
+    "current_mean_extra_references": 0.4,
+    "all_cases_contract_pass": true
+  },
+  "same_query_set_executed_results": [
+    {
+      "id": "GQ-01",
+      "operation": "search",
+      "query": "inbox triage bulk actions undo",
+      "expected_concepts": [
+        "UXI-COND-DESTRUCTIVE-ACTION",
+        "UXI-PAT-INBOX"
+      ],
+      "retrieved_top_10": [
+        "UXI-PAT-INBOX",
+        "UXI-COMP-INBOX",
+        "UXI-INTENT-TRIAGE",
+        "UXI-PAT-NOTIFICATION-INBOX",
+        "UXI-COND-DESTRUCTIVE-ACTION"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0,
+      "expected_references": [
+        "components/inbox-and-messaging.md"
+      ],
+      "retrieved_references": [
+        "components/inbox-and-messaging.md"
+      ],
+      "extra_documents": 0,
+      "reading_cost_words": 515,
+      "expected_contraindication": false,
+      "contraindication_retrieved": true,
+      "no_match_expected": false,
+      "no_match_observed": false,
+      "deterministic": true,
+      "latency_ms": 24.769,
+      "truncated_references": [],
+      "status": "pass"
+    },
+    {
+      "id": "GQ-02",
+      "operation": "search",
+      "query": "stale search results race pagination",
+      "expected_concepts": [
+        "UXI-PAT-SEARCH",
+        "UXI-PROB-STALE-SEARCH"
+      ],
+      "retrieved_top_10": [
+        "UXI-PROB-STALE-SEARCH",
+        "UXI-COMP-SEARCH",
+        "UXI-PAT-SEARCH",
+        "UXI-INTENT-FIND",
+        "UXI-PAT-PAGINATION"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0,
+      "expected_references": [
+        "components/search-and-filtering.md"
+      ],
+      "retrieved_references": [
+        "components/search-and-filtering.md"
+      ],
+      "extra_documents": 0,
+      "reading_cost_words": 856,
+      "expected_contraindication": false,
+      "contraindication_retrieved": false,
+      "no_match_expected": false,
+      "no_match_observed": false,
+      "deterministic": true,
+      "latency_ms": 30.335,
+      "truncated_references": [
+        "components/collections-and-data-grids.md"
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "GQ-03",
+      "operation": "search",
+      "query": "form validation error recovery",
+      "expected_concepts": [
+        "UXI-INTENT-COMPLETE-FORM",
+        "UXI-PAT-ERROR-SUMMARY"
+      ],
+      "retrieved_top_10": [
+        "UXI-INTENT-COMPLETE-FORM",
+        "UXI-PAT-ERROR-SUMMARY",
+        "UXI-COMP-FORMS",
+        "UXI-COMP-INPUTS",
+        "UXI-STATE-ERROR"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0,
+      "expected_references": [
+        "components/inputs-and-forms.md"
+      ],
+      "retrieved_references": [
+        "components/inputs-and-forms.md",
+        "components/feedback-notifications-onboarding.md",
+        "components/forms-settings-and-permissions.md",
+        "foundations/interaction-and-states.md"
+      ],
+      "extra_documents": 3,
+      "reading_cost_words": 2708,
+      "expected_contraindication": false,
+      "contraindication_retrieved": false,
+      "no_match_expected": false,
+      "no_match_observed": false,
+      "deterministic": true,
+      "latency_ms": 31.15,
+      "truncated_references": [
+        "components/inputs-and-forms.md",
+        "components/feedback-notifications-onboarding.md",
+        "foundations/interaction-and-states.md"
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "GQ-04",
+      "operation": "search",
+      "query": "data table grid selection keyboard",
+      "expected_concepts": [
+        "UXI-COMP-DATA",
+        "UXI-PAT-DATA-GRID",
+        "UXI-PAT-DATA-TABLE"
+      ],
+      "retrieved_top_10": [
+        "UXI-PAT-DATA-TABLE",
+        "UXI-COMP-DATA",
+        "UXI-PAT-DATA-GRID",
+        "UXI-DEC-CARDS-TABLE",
+        "UXI-INTENT-INTERPRET-DATA"
+      ],
+      "precision_at_5": 0.6,
+      "recall_at_5": 1.0,
+      "expected_references": [
+        "components/collections-and-data-grids.md"
+      ],
+      "retrieved_references": [
+        "components/collections-and-data-grids.md"
+      ],
+      "extra_documents": 0,
+      "reading_cost_words": 610,
+      "expected_contraindication": false,
+      "contraindication_retrieved": false,
+      "no_match_expected": false,
+      "no_match_observed": false,
+      "deterministic": true,
+      "latency_ms": 22.429,
+      "truncated_references": [
+        "components/charts-and-dashboards.md",
+        "decisions/cards-vs-table.md"
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "GQ-05",
+      "operation": "search",
+      "query": "dashboard chart interpret data",
+      "expected_concepts": [
+        "UXI-INTENT-INTERPRET-DATA",
+        "UXI-PAT-CHART"
+      ],
+      "retrieved_top_10": [
+        "UXI-INTENT-INTERPRET-DATA",
+        "UXI-PAT-CHART",
+        "UXI-PAT-DASHBOARD",
+        "UXI-COMP-CHARTS",
+        "UXI-COMP-DATA"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0,
+      "expected_references": [
+        "components/charts-and-dashboards.md"
+      ],
+      "retrieved_references": [
+        "components/charts-and-dashboards.md",
+        "components/collections-and-data-grids.md"
+      ],
+      "extra_documents": 1,
+      "reading_cost_words": 890,
+      "expected_contraindication": false,
+      "contraindication_retrieved": false,
+      "no_match_expected": false,
+      "no_match_observed": false,
+      "deterministic": true,
+      "latency_ms": 25.635,
+      "truncated_references": [],
+      "status": "pass"
+    },
+    {
+      "id": "GQ-06",
+      "operation": "search",
+      "query": "menus navigation command palette",
+      "expected_concepts": [
+        "UXI-COMP-NAV-PATTERNS",
+        "UXI-PAT-COMMAND-PALETTE"
+      ],
+      "retrieved_top_10": [
+        "UXI-COMP-NAV-PATTERNS",
+        "UXI-PAT-COMMAND-PALETTE",
+        "UXI-PAT-MENU",
+        "UXI-COMP-NAV",
+        "UXI-PAT-NAVIGATION"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0,
+      "expected_references": [
+        "components/navigation-menus-and-command.md"
+      ],
+      "retrieved_references": [
+        "components/navigation-menus-and-command.md"
+      ],
+      "extra_documents": 0,
+      "reading_cost_words": 615,
+      "expected_contraindication": false,
+      "contraindication_retrieved": false,
+      "no_match_expected": false,
+      "no_match_observed": false,
+      "deterministic": true,
+      "latency_ms": 30.359,
+      "truncated_references": [
+        "components/navigation-and-overlays.md"
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "GQ-07",
+      "operation": "search",
+      "query": "settings permissions access safety",
+      "expected_concepts": [
+        "UXI-INTENT-MANAGE-ACCESS",
+        "UXI-PAT-PERMISSIONS"
+      ],
+      "retrieved_top_10": [
+        "UXI-COMP-FORMS",
+        "UXI-INTENT-MANAGE-ACCESS",
+        "UXI-PAT-PERMISSIONS",
+        "UXI-DEC-FORMS",
+        "UXI-PAT-SETTINGS"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0,
+      "expected_references": [
+        "components/forms-settings-and-permissions.md"
+      ],
+      "retrieved_references": [
+        "components/forms-settings-and-permissions.md"
+      ],
+      "extra_documents": 0,
+      "reading_cost_words": 262,
+      "expected_contraindication": false,
+      "contraindication_retrieved": false,
+      "no_match_expected": false,
+      "no_match_observed": false,
+      "deterministic": true,
+      "latency_ms": 24.563,
+      "truncated_references": [
+        "decisions/forms-and-permissions.md"
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "GQ-08",
+      "operation": "search",
+      "query": "motion reduced motion accessibility",
+      "expected_concepts": [
+        "UXI-INTENT-REDUCE-MOTION",
+        "UXI-PAT-MOTION"
+      ],
+      "retrieved_top_10": [
+        "UXI-INTENT-REDUCE-MOTION",
+        "UXI-PAT-MOTION",
+        "UXI-FND-MOTION",
+        "UXI-DEC-MOTION"
+      ],
+      "precision_at_5": 0.5,
+      "recall_at_5": 1.0,
+      "expected_references": [
+        "foundations/motion-design.md"
+      ],
+      "retrieved_references": [
+        "foundations/motion-design.md"
+      ],
+      "extra_documents": 0,
+      "reading_cost_words": 2155,
+      "expected_contraindication": false,
+      "contraindication_retrieved": false,
+      "no_match_expected": false,
+      "no_match_observed": false,
+      "deterministic": true,
+      "latency_ms": 21.505,
+      "truncated_references": [
+        "foundations/motion-design.md",
+        "decisions/motion-or-stillness.md"
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "GQ-09",
+      "operation": "search",
+      "query": "invite team grant role permission journey",
+      "expected_concepts": [
+        "UXI-INTENT-MANAGE-ACCESS",
+        "UXI-PAT-PERMISSIONS"
+      ],
+      "retrieved_top_10": [
+        "UXI-INTENT-MANAGE-ACCESS",
+        "UXI-PAT-PERMISSIONS"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "expected_references": [
+        "components/collaboration-and-universal-states.md",
+        "components/forms-settings-and-permissions.md"
+      ],
+      "retrieved_references": [
+        "components/forms-settings-and-permissions.md"
+      ],
+      "extra_documents": 0,
+      "reading_cost_words": 262,
+      "expected_contraindication": false,
+      "contraindication_retrieved": false,
+      "no_match_expected": false,
+      "no_match_observed": false,
+      "deterministic": true,
+      "latency_ms": 20.671,
+      "truncated_references": [],
+      "status": "pass"
+    },
+    {
+      "id": "GQ-10",
+      "operation": "search",
+      "query": "fewer clicks versus safe bulk deletion",
+      "expected_concepts": [
+        "UXI-COND-DESTRUCTIVE-ACTION",
+        "UXI-PAT-INBOX"
+      ],
+      "retrieved_top_10": [
+        "UXI-COND-DESTRUCTIVE-ACTION",
+        "UXI-COMP-INBOX",
+        "UXI-PAT-INBOX"
+      ],
+      "precision_at_5": 0.667,
+      "recall_at_5": 1.0,
+      "expected_references": [
+        "components/inbox-and-messaging.md"
+      ],
+      "retrieved_references": [
+        "components/inbox-and-messaging.md"
+      ],
+      "extra_documents": 0,
+      "reading_cost_words": 515,
+      "expected_contraindication": false,
+      "contraindication_retrieved": true,
+      "no_match_expected": false,
+      "no_match_observed": false,
+      "deterministic": true,
+      "latency_ms": 20.701,
+      "truncated_references": [],
+      "status": "pass"
+    }
+  ],
+  "previous_evolution_baseline": {
+    "label": "Published retrieval implementation before the sixth evolution",
+    "metrics": {
+      "macro_concept_precision": 0.813,
+      "macro_concept_recall": 0.967,
+      "mean_extra_references": 0.2,
+      "total_graph_search_processes": 10,
+      "runtime_dependencies": "Python standard library only"
+    },
+    "cases": [
+      {
+        "id": "GQ-01",
+        "query": "inbox triage bulk actions undo",
+        "expected_concepts": [
+          "UXI-COND-DESTRUCTIVE-ACTION",
+          "UXI-PAT-INBOX"
+        ],
+        "retrieved_concepts": [
+          "UXI-COND-DESTRUCTIVE-ACTION",
+          "UXI-INTENT-TRIAGE",
+          "UXI-PAT-INBOX",
+          "UXI-PAT-MENU",
+          "UXI-PAT-NOTIFICATION-INBOX"
+        ],
+        "expected_refs": [
+          "components/inbox-and-messaging.md"
+        ],
+        "retrieved_refs": [
+          "components/inbox-and-messaging.md",
+          "components/navigation-menus-and-command.md"
+        ],
+        "concept_precision": 0.4,
+        "concept_recall": 1.0,
+        "extra_reference_count": 1,
+        "result_count": 5,
+        "reading_cost_words": 1130
+      },
+      {
+        "id": "GQ-02",
+        "query": "stale search results race pagination",
+        "expected_concepts": [
+          "UXI-PAT-SEARCH",
+          "UXI-PROB-STALE-SEARCH"
+        ],
+        "retrieved_concepts": [
+          "UXI-COMP-SEARCH",
+          "UXI-INTENT-FIND",
+          "UXI-PAT-FILTER",
+          "UXI-PAT-SEARCH",
+          "UXI-PROB-STALE-SEARCH"
+        ],
+        "expected_refs": [
+          "components/search-and-filtering.md"
+        ],
+        "retrieved_refs": [
+          "components/search-and-filtering.md"
+        ],
+        "concept_precision": 0.4,
+        "concept_recall": 1.0,
+        "extra_reference_count": 0,
+        "result_count": 5,
+        "reading_cost_words": 856
+      },
+      {
+        "id": "GQ-03",
+        "query": "form validation error recovery",
+        "expected_concepts": [
+          "UXI-INTENT-COMPLETE-FORM",
+          "UXI-PAT-ERROR-SUMMARY"
+        ],
+        "retrieved_concepts": [
+          "UXI-INTENT-COMPLETE-FORM",
+          "UXI-PAT-ERROR-SUMMARY"
+        ],
+        "expected_refs": [
+          "components/inputs-and-forms.md"
+        ],
+        "retrieved_refs": [
+          "components/feedback-notifications-onboarding.md",
+          "components/inputs-and-forms.md"
+        ],
+        "concept_precision": 1.0,
+        "concept_recall": 1.0,
+        "extra_reference_count": 1,
+        "result_count": 2,
+        "reading_cost_words": 1539
+      },
+      {
+        "id": "GQ-04",
+        "query": "data table grid selection keyboard",
+        "expected_concepts": [
+          "UXI-COMP-DATA",
+          "UXI-PAT-DATA-GRID",
+          "UXI-PAT-DATA-TABLE"
+        ],
+        "retrieved_concepts": [
+          "UXI-COMP-DATA",
+          "UXI-PAT-DATA-GRID"
+        ],
+        "expected_refs": [
+          "components/collections-and-data-grids.md"
+        ],
+        "retrieved_refs": [
+          "components/collections-and-data-grids.md"
+        ],
+        "concept_precision": 1.0,
+        "concept_recall": 0.667,
+        "extra_reference_count": 0,
+        "result_count": 2,
+        "reading_cost_words": 610
+      },
+      {
+        "id": "GQ-05",
+        "query": "dashboard chart interpret data",
+        "expected_concepts": [
+          "UXI-INTENT-INTERPRET-DATA",
+          "UXI-PAT-CHART"
+        ],
+        "retrieved_concepts": [
+          "UXI-INTENT-INTERPRET-DATA",
+          "UXI-PAT-CHART",
+          "UXI-PAT-DASHBOARD"
+        ],
+        "expected_refs": [
+          "components/charts-and-dashboards.md"
+        ],
+        "retrieved_refs": [
+          "components/charts-and-dashboards.md"
+        ],
+        "concept_precision": 0.667,
+        "concept_recall": 1.0,
+        "extra_reference_count": 0,
+        "result_count": 3,
+        "reading_cost_words": 280
+      },
+      {
+        "id": "GQ-06",
+        "query": "menus navigation command palette",
+        "expected_concepts": [
+          "UXI-COMP-NAV-PATTERNS",
+          "UXI-PAT-COMMAND-PALETTE"
+        ],
+        "retrieved_concepts": [
+          "UXI-COMP-NAV-PATTERNS",
+          "UXI-PAT-COMMAND-PALETTE"
+        ],
+        "expected_refs": [
+          "components/navigation-menus-and-command.md"
+        ],
+        "retrieved_refs": [
+          "components/navigation-menus-and-command.md"
+        ],
+        "concept_precision": 1.0,
+        "concept_recall": 1.0,
+        "extra_reference_count": 0,
+        "result_count": 2,
+        "reading_cost_words": 615
+      },
+      {
+        "id": "GQ-07",
+        "query": "settings permissions access safety",
+        "expected_concepts": [
+          "UXI-INTENT-MANAGE-ACCESS",
+          "UXI-PAT-PERMISSIONS"
+        ],
+        "retrieved_concepts": [
+          "UXI-INTENT-MANAGE-ACCESS",
+          "UXI-PAT-PERMISSIONS"
+        ],
+        "expected_refs": [
+          "components/forms-settings-and-permissions.md"
+        ],
+        "retrieved_refs": [
+          "components/forms-settings-and-permissions.md"
+        ],
+        "concept_precision": 1.0,
+        "concept_recall": 1.0,
+        "extra_reference_count": 0,
+        "result_count": 2,
+        "reading_cost_words": 262
+      },
+      {
+        "id": "GQ-08",
+        "query": "motion reduced motion accessibility",
+        "expected_concepts": [
+          "UXI-INTENT-REDUCE-MOTION",
+          "UXI-PAT-MOTION"
+        ],
+        "retrieved_concepts": [
+          "UXI-INTENT-REDUCE-MOTION",
+          "UXI-PAT-MOTION"
+        ],
+        "expected_refs": [
+          "foundations/motion-design.md"
+        ],
+        "retrieved_refs": [
+          "foundations/motion-design.md"
+        ],
+        "concept_precision": 1.0,
+        "concept_recall": 1.0,
+        "extra_reference_count": 0,
+        "result_count": 2,
+        "reading_cost_words": 490
+      },
+      {
+        "id": "GQ-09",
+        "query": "invite team grant role permission journey",
+        "expected_concepts": [
+          "UXI-INTENT-MANAGE-ACCESS",
+          "UXI-PAT-PERMISSIONS"
+        ],
+        "retrieved_concepts": [
+          "UXI-INTENT-MANAGE-ACCESS",
+          "UXI-PAT-PERMISSIONS"
+        ],
+        "expected_refs": [
+          "components/collaboration-and-universal-states.md",
+          "components/forms-settings-and-permissions.md"
+        ],
+        "retrieved_refs": [
+          "components/forms-settings-and-permissions.md"
+        ],
+        "concept_precision": 1.0,
+        "concept_recall": 1.0,
+        "extra_reference_count": 0,
+        "result_count": 2,
+        "reading_cost_words": 262
+      },
+      {
+        "id": "GQ-10",
+        "query": "fewer clicks versus safe bulk deletion",
+        "expected_concepts": [
+          "UXI-COND-DESTRUCTIVE-ACTION",
+          "UXI-PAT-INBOX"
+        ],
+        "retrieved_concepts": [
+          "UXI-COND-DESTRUCTIVE-ACTION",
+          "UXI-INTENT-TRIAGE",
+          "UXI-PAT-INBOX"
+        ],
+        "expected_refs": [
+          "components/inbox-and-messaging.md"
+        ],
+        "retrieved_refs": [
+          "components/inbox-and-messaging.md"
+        ],
+        "concept_precision": 0.667,
+        "concept_recall": 1.0,
+        "extra_reference_count": 0,
+        "result_count": 3,
+        "reading_cost_words": 515
+      }
+    ]
+  }
+}

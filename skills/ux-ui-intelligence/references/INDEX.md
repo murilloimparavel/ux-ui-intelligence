@@ -15,6 +15,7 @@ Use this index to load only the material that fits the request. Start with one f
 | Review an existing screen or journey | [Review an interface](workflows/review-interface.md), plus the matching family page |
 | Standardize a reusable component | [Audit a component](workflows/audit-component.md), plus the matching family page |
 | Validate a proposal or report results | [Evaluation and validation](foundations/evaluation-and-validation.md), [validate and report](workflows/validate-and-report.md) |
+| Check interaction-specific WCAG requirements or design an experiment | [Evaluation and validation](foundations/evaluation-and-validation.md), [research and validation](foundations/research-and-validation.md) |
 | Prepare design/research/engineering handoff | [Collaboration and handoffs](foundations/collaboration-and-handoffs.md), optionally [collaboration and universal states](components/collaboration-and-universal-states.md) |
 
 ## Route by component family
@@ -34,10 +35,12 @@ Use this index to load only the material that fits the request. Start with one f
 
 ## Ownership and terms
 
-Each reference names its canonical owner and applicability boundary. The stable registry is [taxonomy.json](taxonomy.json); concept IDs, types, aliases, relations, status, and review date live there. Source metadata needed by local retrieval is bundled in `taxonomy.json`; the repository-level [`SOURCES.md`](../../../SOURCES.md) remains the human-readable attribution record.
+Each reference names its canonical owner and applicability boundary. The stable registry is [taxonomy.json](taxonomy.json); concept IDs, types, aliases, relations, status, review date and source metadata live there. The source checkout also includes a human-readable `SOURCES.md`; that repository-level file is not part of the standalone skill bundle.
 
 Terms: HCI/IHC, UX, UI, component patterns, evaluation, and common English/Portuguese variants are indexed as aliases in the taxonomy. Six knowledge domains are represented by the foundation references: human factors; journeys/IA; interaction/components; visual UI/systems; motion; evaluation/accessibility/research operations. Split files keep routes focused; taxonomy domain keys group them without merging references. The skill responds in the user's language.
 
 ## Graph retrieval
 
 For multi-component journeys, competing patterns, or trade-offs spanning domains, use the local graph to find bounded candidate references and contraindications. Run `python3 scripts/knowledge_graph.py search --query "bulk triage undo" --depth 2 --max-docs 4`; filter with `--domain`, `--type`, `--component-type`, `--intent`, or repeat `--relation`. The result explains relation paths and reading cost. Scores are ranking heuristics, not confidence. Read the returned Markdown references before recommending a design. For focused tasks, use the routes above directly. If Python is unavailable, use this index. Do not load generated/knowledge-graph.json into context.
+
+Use `explain <ID-or-alias>` to inspect an item and its provenance, `path <FROM> <TO>` to check typed relationships and direction, and `section <ID-or-alias> --heading "Exact heading"` to read one bounded section. A returned `SEC:<reference>#<slug>` can be passed back to re-read that section; line locations are recalculated when Markdown changes. `diagnose` reports unresolved aliases, broken provenance, stale generated artifacts, hubs, and missing authored links. Missing contraindication documentation is a gap to investigate, not evidence that a pattern is safe. The source checkout includes an optional graph engineering report under `audit/`; it is not needed to run the installed skill.

@@ -1,0 +1,903 @@
+{
+  "method": "Independent Luna-authored cases; selected before ranking candidate was frozen. Expected IDs are sparse and additional useful IDs count against precision; no human labels, no statistical generalization. In-process timing includes search, excludes load. First revealed after candidate freeze.",
+  "results": {
+    "w0": {
+      "summary": {
+        "precision5": 0.426,
+        "recall5": 0.597,
+        "recall10": 0.597,
+        "mean_extra_refs": 0.667,
+        "mean_words": 840,
+        "median_latency_ms": 14.811,
+        "missing_ids": 10
+      },
+      "cases": [
+        {
+          "id": "H01",
+          "query": "A lista de clientes atualiza enquanto digito. Como evitar que uma resposta antiga da API substitua os resultados da consulta mais recente?",
+          "top5": [
+            "UXI-INTENT-FIND",
+            "UXI-PAT-SEARCH",
+            "UXI-COMP-SEARCH",
+            "UXI-PAT-FILTER"
+          ],
+          "top10": [
+            "UXI-INTENT-FIND",
+            "UXI-PAT-SEARCH",
+            "UXI-COMP-SEARCH",
+            "UXI-PAT-FILTER"
+          ],
+          "expected": [
+            "UXI-COMP-SEARCH",
+            "UXI-PROB-STALE-SEARCH"
+          ],
+          "precision5": 0.25,
+          "recall5": 0.5,
+          "recall10": 0.5,
+          "missing": [
+            "UXI-PROB-STALE-SEARCH"
+          ],
+          "expected_refs": [
+            "components/search-and-filtering.md"
+          ],
+          "refs": [
+            "components/search-and-filtering.md"
+          ],
+          "extra_refs": 0,
+          "words": 856,
+          "truncated": [],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 18.639
+        },
+        {
+          "id": "H02",
+          "query": "In a catalog of unfamiliar equipment, should people search, browse categories, or use both to find the right item?",
+          "top5": [
+            "UXI-INTENT-FIND",
+            "UXI-PAT-FILTER",
+            "UXI-PAT-SEARCH",
+            "UXI-DEC-SEARCH-BROWSE",
+            "UXI-PAT-FACETED-SEARCH"
+          ],
+          "top10": [
+            "UXI-INTENT-FIND",
+            "UXI-PAT-FILTER",
+            "UXI-PAT-SEARCH",
+            "UXI-DEC-SEARCH-BROWSE",
+            "UXI-PAT-FACETED-SEARCH"
+          ],
+          "expected": [
+            "UXI-DEC-SEARCH-BROWSE",
+            "UXI-FND-IA"
+          ],
+          "precision5": 0.2,
+          "recall5": 0.5,
+          "recall10": 0.5,
+          "missing": [
+            "UXI-FND-IA"
+          ],
+          "expected_refs": [
+            "decisions/search-vs-browse.md"
+          ],
+          "refs": [
+            "components/search-and-filtering.md"
+          ],
+          "extra_refs": 1,
+          "words": 856,
+          "truncated": [
+            "decisions/search-vs-browse.md"
+          ],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 15.259
+        },
+        {
+          "id": "H03",
+          "query": "Ao apagar centenas de mensagens selecionadas, como deixar claro o escopo e permitir recuperação da ação?",
+          "top5": [
+            "UXI-COND-DESTRUCTIVE-ACTION",
+            "UXI-PAT-INBOX",
+            "UXI-INTENT-TRIAGE"
+          ],
+          "top10": [
+            "UXI-COND-DESTRUCTIVE-ACTION",
+            "UXI-PAT-INBOX",
+            "UXI-INTENT-TRIAGE"
+          ],
+          "expected": [
+            "UXI-COND-DESTRUCTIVE-ACTION",
+            "UXI-PAT-INBOX"
+          ],
+          "precision5": 0.6666666666666666,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "missing": [],
+          "expected_refs": [
+            "components/inbox-and-messaging.md"
+          ],
+          "refs": [
+            "components/inbox-and-messaging.md"
+          ],
+          "extra_refs": 0,
+          "words": 515,
+          "truncated": [],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 14.156
+        },
+        {
+          "id": "H04",
+          "query": "A form submission fails because of several invalid fields. How should the error summary help keyboard users find and correct each problem?",
+          "top5": [
+            "UXI-PAT-ERROR-SUMMARY",
+            "UXI-INTENT-COMPLETE-FORM",
+            "UXI-COMP-DATA",
+            "UXI-INTENT-FIND",
+            "UXI-STATE-ERROR"
+          ],
+          "top10": [
+            "UXI-PAT-ERROR-SUMMARY",
+            "UXI-INTENT-COMPLETE-FORM",
+            "UXI-COMP-DATA",
+            "UXI-INTENT-FIND",
+            "UXI-STATE-ERROR",
+            "UXI-PAT-FILTER",
+            "UXI-PAT-SEARCH"
+          ],
+          "expected": [
+            "UXI-INTENT-COMPLETE-FORM",
+            "UXI-PAT-ERROR-SUMMARY",
+            "UXI-STATE-ERROR"
+          ],
+          "precision5": 0.6,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "missing": [],
+          "expected_refs": [
+            "components/inputs-and-forms.md"
+          ],
+          "refs": [
+            "components/feedback-notifications-onboarding.md",
+            "components/inputs-and-forms.md",
+            "components/collections-and-data-grids.md",
+            "components/search-and-filtering.md"
+          ],
+          "extra_refs": 3,
+          "words": 3080,
+          "truncated": [
+            "components/feedback-notifications-onboarding.md",
+            "components/inputs-and-forms.md",
+            "components/collections-and-data-grids.md",
+            "components/search-and-filtering.md",
+            "foundations/interaction-and-states.md"
+          ],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 18.555
+        },
+        {
+          "id": "H05",
+          "query": "A pessoa abre um diálogo para editar uma configuração, mas precisa consultar informações da página de origem. Como decidir entre diálogo, drawer e página?",
+          "top5": [
+            "UXI-COMP-NAV",
+            "UXI-DEC-SURFACE"
+          ],
+          "top10": [
+            "UXI-COMP-NAV",
+            "UXI-DEC-SURFACE"
+          ],
+          "expected": [
+            "UXI-COMP-NAV",
+            "UXI-DEC-SURFACE"
+          ],
+          "precision5": 1.0,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "missing": [],
+          "expected_refs": [
+            "decisions/modal-drawer-page.md"
+          ],
+          "refs": [
+            "components/navigation-and-overlays.md"
+          ],
+          "extra_refs": 1,
+          "words": 361,
+          "truncated": [
+            "decisions/modal-drawer-page.md"
+          ],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 15.801
+        },
+        {
+          "id": "H06",
+          "query": "When someone enables reduced motion, what should happen to animated transitions so the task remains understandable and complete?",
+          "top5": [
+            "UXI-INTENT-REDUCE-MOTION",
+            "UXI-PAT-MOTION",
+            "UXI-FND-IA",
+            "UXI-FND-MOTION"
+          ],
+          "top10": [
+            "UXI-INTENT-REDUCE-MOTION",
+            "UXI-PAT-MOTION",
+            "UXI-FND-IA",
+            "UXI-FND-MOTION"
+          ],
+          "expected": [
+            "UXI-FND-MOTION",
+            "UXI-INTENT-REDUCE-MOTION"
+          ],
+          "precision5": 0.5,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "missing": [],
+          "expected_refs": [
+            "foundations/motion-design.md"
+          ],
+          "refs": [
+            "foundations/motion-design.md"
+          ],
+          "extra_refs": 0,
+          "words": 2155,
+          "truncated": [
+            "foundations/motion-design.md",
+            "foundations/journeys-and-information-architecture.md"
+          ],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 14.942
+        },
+        {
+          "id": "H07",
+          "query": "Um campo de busca não encontra correspondências. Que estado vazio pode explicar o resultado e ajudar a pessoa a continuar?",
+          "top5": [
+            "UXI-COMP-SEARCH"
+          ],
+          "top10": [
+            "UXI-COMP-SEARCH"
+          ],
+          "expected": [
+            "UXI-COMP-SEARCH",
+            "UXI-STATE-EMPTY"
+          ],
+          "precision5": 1.0,
+          "recall5": 0.5,
+          "recall10": 0.5,
+          "missing": [
+            "UXI-STATE-EMPTY"
+          ],
+          "expected_refs": [
+            "components/feedback-notifications-onboarding.md"
+          ],
+          "refs": [
+            "components/search-and-filtering.md"
+          ],
+          "extra_refs": 1,
+          "words": 856,
+          "truncated": [],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 14.515
+        },
+        {
+          "id": "H08",
+          "query": "No painel mensal, preciso comparar tendências entre regiões e também consultar valores exatos. Que visualização atende melhor a essas tarefas?",
+          "top5": [
+            "UXI-COMP-CHARTS"
+          ],
+          "top10": [
+            "UXI-COMP-CHARTS"
+          ],
+          "expected": [
+            "UXI-DEC-CHART",
+            "UXI-INTENT-INTERPRET-DATA"
+          ],
+          "precision5": 0.0,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "missing": [
+            "UXI-DEC-CHART",
+            "UXI-INTENT-INTERPRET-DATA"
+          ],
+          "expected_refs": [
+            "decisions/choose-a-chart.md"
+          ],
+          "refs": [
+            "components/charts-and-dashboards.md"
+          ],
+          "extra_refs": 1,
+          "words": 280,
+          "truncated": [],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 14.681
+        },
+        {
+          "id": "H09",
+          "query": "How should a dense set of support tickets be presented on mobile when people need to compare fields and act on individual records?",
+          "top5": [],
+          "top10": [],
+          "expected": [
+            "UXI-COMP-DATA",
+            "UXI-DEC-CARDS-TABLE"
+          ],
+          "precision5": 0.0,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "missing": [
+            "UXI-COMP-DATA",
+            "UXI-DEC-CARDS-TABLE"
+          ],
+          "expected_refs": [
+            "decisions/cards-vs-table.md"
+          ],
+          "refs": [],
+          "extra_refs": 0,
+          "words": 0,
+          "truncated": [],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 12.03
+        },
+        {
+          "id": "H10",
+          "query": "A atualização de endereço falhou depois do envio. Como informar o erro e orientar uma tentativa de recuperação sem perder o contexto?",
+          "top5": [],
+          "top10": [],
+          "expected": [
+            "UXI-FND-INTERACTION",
+            "UXI-STATE-ERROR"
+          ],
+          "precision5": 0.0,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "missing": [
+            "UXI-FND-INTERACTION",
+            "UXI-STATE-ERROR"
+          ],
+          "expected_refs": [
+            "foundations/interaction-and-states.md"
+          ],
+          "refs": [],
+          "extra_refs": 0,
+          "words": 0,
+          "truncated": [],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 11.668
+        },
+        {
+          "id": "H11",
+          "query": "During a keyboard accessibility review, the sticky footer covers the focused control. Which evaluation guidance should we consult?",
+          "top5": [
+            "UXI-COMP-DATA",
+            "UXI-FND-EVALUATION"
+          ],
+          "top10": [
+            "UXI-COMP-DATA",
+            "UXI-FND-EVALUATION"
+          ],
+          "expected": [
+            "UXI-FND-EVALUATION"
+          ],
+          "precision5": 0.5,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "missing": [],
+          "expected_refs": [
+            "foundations/evaluation-and-validation.md"
+          ],
+          "refs": [
+            "components/collections-and-data-grids.md"
+          ],
+          "extra_refs": 1,
+          "words": 610,
+          "truncated": [
+            "foundations/evaluation-and-validation.md"
+          ],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 14.551
+        },
+        {
+          "id": "H12",
+          "query": "For a shared inbox, how should reviewers prioritize incoming requests and distinguish reversible actions from consequential ones?",
+          "top5": [
+            "UXI-INTENT-TRIAGE",
+            "UXI-PAT-INBOX",
+            "UXI-PAT-NOTIFICATION-INBOX",
+            "UXI-COND-DESTRUCTIVE-ACTION",
+            "UXI-COMP-INBOX"
+          ],
+          "top10": [
+            "UXI-INTENT-TRIAGE",
+            "UXI-PAT-INBOX",
+            "UXI-PAT-NOTIFICATION-INBOX",
+            "UXI-COND-DESTRUCTIVE-ACTION",
+            "UXI-COMP-INBOX"
+          ],
+          "expected": [
+            "UXI-COMP-INBOX",
+            "UXI-FND-INTERACTION",
+            "UXI-INTENT-TRIAGE"
+          ],
+          "precision5": 0.4,
+          "recall5": 0.6666666666666666,
+          "recall10": 0.6666666666666666,
+          "missing": [
+            "UXI-FND-INTERACTION"
+          ],
+          "expected_refs": [
+            "components/inbox-and-messaging.md"
+          ],
+          "refs": [
+            "components/inbox-and-messaging.md"
+          ],
+          "extra_refs": 0,
+          "words": 515,
+          "truncated": [],
+          "critical": [
+            {
+              "from": "UXI-PAT-INBOX",
+              "to": "UXI-COND-DESTRUCTIVE-ACTION",
+              "type": "AVOID_WHEN",
+              "context": "Use reversible undo or explicit scoped confirmation when actions are destructive or affect many records.",
+              "source_ids": [
+                "SRC-004"
+              ]
+            }
+          ],
+          "ambiguous": [],
+          "latency_ms": 16.004
+        }
+      ]
+    },
+    "candidate": {
+      "summary": {
+        "precision5": 0.429,
+        "recall5": 0.5,
+        "recall10": 0.5,
+        "mean_extra_refs": 0.667,
+        "mean_words": 840,
+        "median_latency_ms": 15.308,
+        "missing_ids": 13
+      },
+      "cases": [
+        {
+          "id": "H01",
+          "query": "A lista de clientes atualiza enquanto digito. Como evitar que uma resposta antiga da API substitua os resultados da consulta mais recente?",
+          "top5": [
+            "UXI-INTENT-FIND",
+            "UXI-PAT-SEARCH",
+            "UXI-COMP-SEARCH",
+            "UXI-PAT-FILTER"
+          ],
+          "top10": [
+            "UXI-INTENT-FIND",
+            "UXI-PAT-SEARCH",
+            "UXI-COMP-SEARCH",
+            "UXI-PAT-FILTER"
+          ],
+          "expected": [
+            "UXI-COMP-SEARCH",
+            "UXI-PROB-STALE-SEARCH"
+          ],
+          "precision5": 0.25,
+          "recall5": 0.5,
+          "recall10": 0.5,
+          "missing": [
+            "UXI-PROB-STALE-SEARCH"
+          ],
+          "expected_refs": [
+            "components/search-and-filtering.md"
+          ],
+          "refs": [
+            "components/search-and-filtering.md"
+          ],
+          "extra_refs": 0,
+          "words": 856,
+          "truncated": [],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 17.083
+        },
+        {
+          "id": "H02",
+          "query": "In a catalog of unfamiliar equipment, should people search, browse categories, or use both to find the right item?",
+          "top5": [
+            "UXI-INTENT-FIND",
+            "UXI-PAT-FILTER",
+            "UXI-PAT-SEARCH",
+            "UXI-DEC-SEARCH-BROWSE"
+          ],
+          "top10": [
+            "UXI-INTENT-FIND",
+            "UXI-PAT-FILTER",
+            "UXI-PAT-SEARCH",
+            "UXI-DEC-SEARCH-BROWSE"
+          ],
+          "expected": [
+            "UXI-DEC-SEARCH-BROWSE",
+            "UXI-FND-IA"
+          ],
+          "precision5": 0.25,
+          "recall5": 0.5,
+          "recall10": 0.5,
+          "missing": [
+            "UXI-FND-IA"
+          ],
+          "expected_refs": [
+            "decisions/search-vs-browse.md"
+          ],
+          "refs": [
+            "components/search-and-filtering.md"
+          ],
+          "extra_refs": 1,
+          "words": 856,
+          "truncated": [
+            "decisions/search-vs-browse.md"
+          ],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 14.887
+        },
+        {
+          "id": "H03",
+          "query": "Ao apagar centenas de mensagens selecionadas, como deixar claro o escopo e permitir recuperação da ação?",
+          "top5": [
+            "UXI-COND-DESTRUCTIVE-ACTION",
+            "UXI-PAT-INBOX"
+          ],
+          "top10": [
+            "UXI-COND-DESTRUCTIVE-ACTION",
+            "UXI-PAT-INBOX"
+          ],
+          "expected": [
+            "UXI-COND-DESTRUCTIVE-ACTION",
+            "UXI-PAT-INBOX"
+          ],
+          "precision5": 1.0,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "missing": [],
+          "expected_refs": [
+            "components/inbox-and-messaging.md"
+          ],
+          "refs": [
+            "components/inbox-and-messaging.md"
+          ],
+          "extra_refs": 0,
+          "words": 515,
+          "truncated": [],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 13.938
+        },
+        {
+          "id": "H04",
+          "query": "A form submission fails because of several invalid fields. How should the error summary help keyboard users find and correct each problem?",
+          "top5": [
+            "UXI-PAT-ERROR-SUMMARY",
+            "UXI-INTENT-COMPLETE-FORM",
+            "UXI-COMP-DATA",
+            "UXI-INTENT-FIND",
+            "UXI-PAT-FILTER"
+          ],
+          "top10": [
+            "UXI-PAT-ERROR-SUMMARY",
+            "UXI-INTENT-COMPLETE-FORM",
+            "UXI-COMP-DATA",
+            "UXI-INTENT-FIND",
+            "UXI-PAT-FILTER",
+            "UXI-PAT-SEARCH"
+          ],
+          "expected": [
+            "UXI-INTENT-COMPLETE-FORM",
+            "UXI-PAT-ERROR-SUMMARY",
+            "UXI-STATE-ERROR"
+          ],
+          "precision5": 0.4,
+          "recall5": 0.6666666666666666,
+          "recall10": 0.6666666666666666,
+          "missing": [
+            "UXI-STATE-ERROR"
+          ],
+          "expected_refs": [
+            "components/inputs-and-forms.md"
+          ],
+          "refs": [
+            "components/feedback-notifications-onboarding.md",
+            "components/inputs-and-forms.md",
+            "components/collections-and-data-grids.md",
+            "components/search-and-filtering.md"
+          ],
+          "extra_refs": 3,
+          "words": 3080,
+          "truncated": [
+            "components/feedback-notifications-onboarding.md",
+            "components/inputs-and-forms.md",
+            "components/collections-and-data-grids.md",
+            "components/search-and-filtering.md"
+          ],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 17.522
+        },
+        {
+          "id": "H05",
+          "query": "A pessoa abre um diálogo para editar uma configuração, mas precisa consultar informações da página de origem. Como decidir entre diálogo, drawer e página?",
+          "top5": [
+            "UXI-COMP-NAV",
+            "UXI-DEC-SURFACE"
+          ],
+          "top10": [
+            "UXI-COMP-NAV",
+            "UXI-DEC-SURFACE"
+          ],
+          "expected": [
+            "UXI-COMP-NAV",
+            "UXI-DEC-SURFACE"
+          ],
+          "precision5": 1.0,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "missing": [],
+          "expected_refs": [
+            "decisions/modal-drawer-page.md"
+          ],
+          "refs": [
+            "components/navigation-and-overlays.md"
+          ],
+          "extra_refs": 1,
+          "words": 361,
+          "truncated": [
+            "decisions/modal-drawer-page.md"
+          ],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 15.747
+        },
+        {
+          "id": "H06",
+          "query": "When someone enables reduced motion, what should happen to animated transitions so the task remains understandable and complete?",
+          "top5": [
+            "UXI-INTENT-REDUCE-MOTION",
+            "UXI-PAT-MOTION"
+          ],
+          "top10": [
+            "UXI-INTENT-REDUCE-MOTION",
+            "UXI-PAT-MOTION"
+          ],
+          "expected": [
+            "UXI-FND-MOTION",
+            "UXI-INTENT-REDUCE-MOTION"
+          ],
+          "precision5": 0.5,
+          "recall5": 0.5,
+          "recall10": 0.5,
+          "missing": [
+            "UXI-FND-MOTION"
+          ],
+          "expected_refs": [
+            "foundations/motion-design.md"
+          ],
+          "refs": [
+            "foundations/motion-design.md"
+          ],
+          "extra_refs": 0,
+          "words": 2155,
+          "truncated": [
+            "foundations/motion-design.md"
+          ],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 13.7
+        },
+        {
+          "id": "H07",
+          "query": "Um campo de busca não encontra correspondências. Que estado vazio pode explicar o resultado e ajudar a pessoa a continuar?",
+          "top5": [
+            "UXI-COMP-SEARCH"
+          ],
+          "top10": [
+            "UXI-COMP-SEARCH"
+          ],
+          "expected": [
+            "UXI-COMP-SEARCH",
+            "UXI-STATE-EMPTY"
+          ],
+          "precision5": 1.0,
+          "recall5": 0.5,
+          "recall10": 0.5,
+          "missing": [
+            "UXI-STATE-EMPTY"
+          ],
+          "expected_refs": [
+            "components/feedback-notifications-onboarding.md"
+          ],
+          "refs": [
+            "components/search-and-filtering.md"
+          ],
+          "extra_refs": 1,
+          "words": 856,
+          "truncated": [],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 16.137
+        },
+        {
+          "id": "H08",
+          "query": "No painel mensal, preciso comparar tendências entre regiões e também consultar valores exatos. Que visualização atende melhor a essas tarefas?",
+          "top5": [
+            "UXI-COMP-CHARTS"
+          ],
+          "top10": [
+            "UXI-COMP-CHARTS"
+          ],
+          "expected": [
+            "UXI-DEC-CHART",
+            "UXI-INTENT-INTERPRET-DATA"
+          ],
+          "precision5": 0.0,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "missing": [
+            "UXI-DEC-CHART",
+            "UXI-INTENT-INTERPRET-DATA"
+          ],
+          "expected_refs": [
+            "decisions/choose-a-chart.md"
+          ],
+          "refs": [
+            "components/charts-and-dashboards.md"
+          ],
+          "extra_refs": 1,
+          "words": 280,
+          "truncated": [],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 15.728
+        },
+        {
+          "id": "H09",
+          "query": "How should a dense set of support tickets be presented on mobile when people need to compare fields and act on individual records?",
+          "top5": [],
+          "top10": [],
+          "expected": [
+            "UXI-COMP-DATA",
+            "UXI-DEC-CARDS-TABLE"
+          ],
+          "precision5": 0.0,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "missing": [
+            "UXI-COMP-DATA",
+            "UXI-DEC-CARDS-TABLE"
+          ],
+          "expected_refs": [
+            "decisions/cards-vs-table.md"
+          ],
+          "refs": [],
+          "extra_refs": 0,
+          "words": 0,
+          "truncated": [],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 11.679
+        },
+        {
+          "id": "H10",
+          "query": "A atualização de endereço falhou depois do envio. Como informar o erro e orientar uma tentativa de recuperação sem perder o contexto?",
+          "top5": [],
+          "top10": [],
+          "expected": [
+            "UXI-FND-INTERACTION",
+            "UXI-STATE-ERROR"
+          ],
+          "precision5": 0.0,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "missing": [
+            "UXI-FND-INTERACTION",
+            "UXI-STATE-ERROR"
+          ],
+          "expected_refs": [
+            "foundations/interaction-and-states.md"
+          ],
+          "refs": [],
+          "extra_refs": 0,
+          "words": 0,
+          "truncated": [],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 11.939
+        },
+        {
+          "id": "H11",
+          "query": "During a keyboard accessibility review, the sticky footer covers the focused control. Which evaluation guidance should we consult?",
+          "top5": [
+            "UXI-COMP-DATA",
+            "UXI-FND-EVALUATION"
+          ],
+          "top10": [
+            "UXI-COMP-DATA",
+            "UXI-FND-EVALUATION"
+          ],
+          "expected": [
+            "UXI-FND-EVALUATION"
+          ],
+          "precision5": 0.5,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "missing": [],
+          "expected_refs": [
+            "foundations/evaluation-and-validation.md"
+          ],
+          "refs": [
+            "components/collections-and-data-grids.md"
+          ],
+          "extra_refs": 1,
+          "words": 610,
+          "truncated": [
+            "foundations/evaluation-and-validation.md"
+          ],
+          "critical": [],
+          "ambiguous": [],
+          "latency_ms": 14.829
+        },
+        {
+          "id": "H12",
+          "query": "For a shared inbox, how should reviewers prioritize incoming requests and distinguish reversible actions from consequential ones?",
+          "top5": [
+            "UXI-INTENT-TRIAGE",
+            "UXI-PAT-INBOX",
+            "UXI-PAT-NOTIFICATION-INBOX",
+            "UXI-COND-DESTRUCTIVE-ACTION"
+          ],
+          "top10": [
+            "UXI-INTENT-TRIAGE",
+            "UXI-PAT-INBOX",
+            "UXI-PAT-NOTIFICATION-INBOX",
+            "UXI-COND-DESTRUCTIVE-ACTION"
+          ],
+          "expected": [
+            "UXI-COMP-INBOX",
+            "UXI-FND-INTERACTION",
+            "UXI-INTENT-TRIAGE"
+          ],
+          "precision5": 0.25,
+          "recall5": 0.3333333333333333,
+          "recall10": 0.3333333333333333,
+          "missing": [
+            "UXI-COMP-INBOX",
+            "UXI-FND-INTERACTION"
+          ],
+          "expected_refs": [
+            "components/inbox-and-messaging.md"
+          ],
+          "refs": [
+            "components/inbox-and-messaging.md"
+          ],
+          "extra_refs": 0,
+          "words": 515,
+          "truncated": [],
+          "critical": [
+            {
+              "from": "UXI-PAT-INBOX",
+              "to": "UXI-COND-DESTRUCTIVE-ACTION",
+              "type": "AVOID_WHEN",
+              "context": "Use reversible undo or explicit scoped confirmation when actions are destructive or affect many records.",
+              "source_ids": [
+                "SRC-004"
+              ]
+            }
+          ],
+          "ambiguous": [],
+          "latency_ms": 16.608
+        }
+      ]
+    }
+  }
+}
