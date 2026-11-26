@@ -7,6 +7,8 @@ Use this index to load only the material that fits the request. Start with one f
 | Goal | Read |
 | --- | --- |
 | Understand goals, context, cognition, or mental models | [Human behavior and cognition](foundations/human-behavior-and-cognition.md) |
+| Diagnose whether a task difficulty involves recall, findability, or understanding | [Human behavior and cognition](foundations/human-behavior-and-cognition.md); add [journeys and information architecture](foundations/journeys-and-information-architecture.md) for location/label issues, [interaction and states](foundations/interaction-and-states.md) for meaning/feedback issues, or [research and validation](foundations/research-and-validation.md) when evidence or method choice matters |
+| Design an AI-supported interaction | Use the relevant prompts in [human behavior and cognition](foundations/human-behavior-and-cognition.md) only if AI output, ranking, or recommendations affect the task; add the relevant component/interaction reference and research guidance only when needed |
 | Plan or assess interviews, usability tests, analytics, or research quality | [Research and validation](foundations/research-and-validation.md) |
 | Map tasks, journeys, content structure, labels, or findability | [Journeys and information architecture](foundations/journeys-and-information-architecture.md), optionally [design a flow](workflows/design-a-flow.md) |
 | Specify controls, feedback, errors, status, or recovery | [Interaction and states](foundations/interaction-and-states.md) |
