@@ -47,7 +47,7 @@ python3 scripts/validate_skill.py
 python3 -m unittest discover -s tests -v
 ```
 
-See [`skills/ux-ui-intelligence/references/INDEX.md`](skills/ux-ui-intelligence/references/INDEX.md) for direct routes, [`skills/ux-ui-intelligence/references/taxonomy.json`](skills/ux-ui-intelligence/references/taxonomy.json) for stable concept IDs and ownership, and [`evals/activation-and-quality.md`](evals/activation-and-quality.md) for 39 behavioral scenarios, including negative routing cases. See [`evals/graph-retrieval.md`](evals/graph-retrieval.md) for graph-search evaluation and [`audit/knowledge-graph-report.md`](audit/knowledge-graph-report.md) for architecture, limitations, and QA notes. See [`CONTRIBUTING.md`](CONTRIBUTING.md) before changing routing or references.
+See [`skills/ux-ui-intelligence/references/INDEX.md`](skills/ux-ui-intelligence/references/INDEX.md) for direct routes, [`skills/ux-ui-intelligence/references/taxonomy.json`](skills/ux-ui-intelligence/references/taxonomy.json) for stable concept IDs and ownership, and [`evals/activation-and-quality.md`](evals/activation-and-quality.md) for 52 documented behavioral scenarios, including negative routing cases. See [`evals/graph-retrieval.md`](evals/graph-retrieval.md) for graph-search evaluation and [`audit/knowledge-graph-report.md`](audit/knowledge-graph-report.md) for architecture, limitations, and QA notes. See [`CONTRIBUTING.md`](CONTRIBUTING.md) before changing routing or references.
 
 ## Sources and license
 
