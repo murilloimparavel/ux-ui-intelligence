@@ -26,6 +26,10 @@ Group related questions and reveal conditional fields only when their dependency
 
 Validate at the earliest point that is helpful and does not interrupt entry. Avoid announcing an error on every keystroke for incomplete input. On submit, preserve all entered data, identify each invalid field in context, summarize errors with links when a long form requires it, and focus the summary or first actionable error according to the product pattern. Match summary and field messages. Distinguish field error, service error, permission issue, and network failure.
 
+Choose one page when the fields are short, users benefit from seeing dependencies together, and the page remains scannable. Use steps when a long task has meaningful phases, later questions depend on earlier answers, or users need a clear checkpoint; show progress and allow returning to earlier answers without losing them. Do not split a short, cohesive form just to reduce initial screen length, or use steps to hide required choices and their consequences. A step boundary is not a save guarantee: state when answers persist and what happens if the user leaves.
+
+Verify both patterns with realistic completion and correction: in one page, users can find conditional fields and reach errors; in steps, users understand progress, revisit and correct prior answers, and recover after leaving at each boundary. Check keyboard and screen reader navigation, narrow viewports, and whether validation or a failed transition preserves entered data.
+
 ## States, recovery, accessibility, performance
 
 Cover untouched, focused, filled, invalid, disabled/read-only, saving, saved, server error, conflict, and recovery states. Associate labels, hints, and errors programmatically. Support keyboard, zoom/reflow, touch, autofill, password managers, speech input, and screen-reader status. Avoid changing focus unexpectedly during validation. Keep error summaries near the start and field errors near correction points.
