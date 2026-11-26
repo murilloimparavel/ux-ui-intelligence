@@ -16,6 +16,24 @@ def norm(v):
  return re.sub(r'[^\w]+',' ',plain,flags=re.UNICODE).strip()
 def tokens(v):
  return [part for part in norm(v).split() if len(part)>1 and part not in STOP_WORDS]
+def query_tokens_from_unnegated_clauses(query):
+ clause_boundaries={'but','however','then','while','whereas','mas','porem','entao','enquanto'}
+ negators={'not','never','no','without','nao','nunca','sem','nem','cannot'}
+ negator_pairs={('don','t'),('doesn','t'),('didn','t'),('can','t'),('couldn','t'),('won','t'),('wouldn','t'),('shouldn','t'),('mustn','t')}
+ tokens_without_uncertain_scope=set()
+ negator_tokens={word for pair in negator_pairs for word in pair} | negators
+ for segment in re.split(r'[;.!?\n]+',str(query)):
+  clause=[]
+  for word in norm(segment).split():
+   if word in clause_boundaries:
+    if not (set(clause) & negator_tokens) and not any(tuple(clause[index:index+2]) in negator_pairs for index in range(max(0,len(clause)-1))):
+     tokens_without_uncertain_scope.update(word for word in clause if len(word)>1 and word not in STOP_WORDS)
+    clause=[]
+   else:
+    clause.append(word)
+  if not (set(clause) & negator_tokens) and not any(tuple(clause[index:index+2]) in negator_pairs for index in range(max(0,len(clause)-1))):
+   tokens_without_uncertain_scope.update(word for word in clause if len(word)>1 and word not in STOP_WORDS)
+ return tokens_without_uncertain_scope
 def load_graph(path=TAXONOMY):
  t=json.loads(path.read_text(encoding='utf-8')); nodes={}; docs={}
  for c in t['concepts']:
@@ -181,7 +199,7 @@ def search(g,query='',concept=None,domain=None,types=None,component_type=None,in
    # does not by itself make each technique relevant to the user's request.
    if query and e['type']=='APPLIES_TO' and e['to']==i and score(g['nodes'][other],query)<40:continue
    if next_score>0:queue.append((other,d+1,next_score,path+[other],ep+[e]))
- results=[]
+ results=[]; explicit_seed=bool(concept or intent)
  for i,(s,d,path,ep) in best.items():
   n=g['nodes'][i]
   if n['type'] in {'source','document'} or domain and n.get('domain')!=domain or types and n['type'] not in types:continue
@@ -198,13 +216,25 @@ def search(g,query='',concept=None,domain=None,types=None,component_type=None,in
   for sid in n.get('source_ids',[]):
    src=g['nodes'].get(sid,{})
    evidence.append({'id':sid,'type':src.get('evidence_type'),'title':src.get('title'),'scope_limitations':src.get('scope_limitations')})
-  results.append({'id':i,'type':n['type'],'title':n['title'],'definition':n.get('definition',''),'score':s,'matched_terms':sorted(set(tokens(query)) & (set(tokens(n.get('title',''))) | set(token for alias in n.get('aliases',[]) for token in tokens(alias)) | set(tokens(n.get('definition',''))))),'depth':d,'node_path':path,'path':relations_path,'references':refs,'source_ids':n.get('source_ids',[]),'evidence':evidence,'aliases':n.get('aliases',[])})
+  query_terms=set(tokens(query)); title_terms=set(tokens(n.get('title',''))); definition_terms=set(tokens(n.get('definition','')))
+  alias_evidence=[{'alias':alias,'matched_terms':sorted(query_terms & set(tokens(alias)))} for alias in n.get('aliases',[]) if query_terms & set(tokens(alias))]
+  matched_terms=query_terms & (title_terms | set(token for alias in n.get('aliases',[]) for token in tokens(alias)) | definition_terms)
+  retrieval_basis='explicit_seed' if explicit_seed and d==0 else 'direct_match' if d==0 else 'graph_traversal'
+  results.append({'id':i,'type':n['type'],'title':n['title'],'definition':n.get('definition',''),'score':s,'matched_terms':sorted(matched_terms),'match_evidence':{'title_terms':sorted(query_terms & title_terms),'alias_matches':alias_evidence,'definition_terms':sorted(query_terms & definition_terms),'interpretation':'lexical_matches_only','retrieval_basis':retrieval_basis},'depth':d,'node_path':path,'path':relations_path,'references':refs,'source_ids':n.get('source_ids',[]),'evidence':evidence,'aliases':n.get('aliases',[])})
  results.sort(key=lambda x:(-x['score'],x['depth'],x['id'])); ranked_results=results; results=ranked_results[:max_results]; tally={}; weak_refs=set()
  # Rank canonical documents from every eligible candidate before applying the
  # display cap. A small result limit should not hide relevant references.
  for r in ranked_results:
   ref=g['nodes'][r['id']].get('canonical_ref')
-  if ref and (r['score']>=60 or not tally):
+  # Directly matched decision or component routes can score below 60 when a
+  # query uses several generic terms. Keep those references eligible, while
+  # retaining the stronger threshold for other candidates to limit noise.
+  match=r.get('match_evidence',{})
+  directly_matched_terms=set(match.get('title_terms',[])) | set(match.get('definition_terms',[]))
+  directly_matched_terms.update(term for alias in match.get('alias_matches',[]) for term in alias.get('matched_terms',[]))
+  has_unnegated_direct_match=bool(directly_matched_terms & query_tokens_from_unnegated_clauses(query))
+  is_low_scoring_route=r['score']>=40 and r['depth']==0 and r['type'] in {'decision','component'} and has_unnegated_direct_match
+  if ref and (r['score']>=60 or is_low_scoring_route or not tally):
    rank=(r['score'], -r['depth'])
    tally[ref]=max(tally.get(ref,(-1,-4)),rank)
   elif ref:weak_refs.add(ref)
@@ -286,6 +316,13 @@ def markdown(d):
  o=['# Graph search results','','Query: '+(d['query'] or '(seeded)'), '','## Concepts']
  for r in d['results']:
   o += ['',f"- **{r['title']}** (`{r['id']}`, {r['type']}, score {r['score']})"]
+  match=r.get('match_evidence',{})
+  if match:
+   details=[]
+   if match.get('title_terms'):details.append('title: '+', '.join(match['title_terms']))
+   if match.get('alias_matches'):details.append('aliases: '+', '.join(item['alias'] for item in match['alias_matches']))
+   if match.get('definition_terms'):details.append('definition: '+', '.join(match['definition_terms']))
+   o.append('  - Query evidence ('+match.get('retrieval_basis','unknown')+'; lexical matches only): '+('; '.join(details) if details else 'no direct lexical match; see relation path.'))
   for e in r['path']:o.append(f"  - Path: `{e['from']}` -{e['type']}-> `{e['to']}`: {e['context']}")
  if d.get('ambiguous_candidates'):
   o+=['','## Ambiguous query']

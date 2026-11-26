@@ -492,9 +492,70 @@ class SkillBundleTests(unittest.TestCase):
         result = module.search(module.load_graph(), query="A pessoa precisa apagar mensagens em massa com recuperação da ação", types=["component"], max_results=1, depth=2)
         self.assertEqual([item["id"] for item in result["results"]], ["UXI-COMP-INBOX"])
         self.assertTrue(any(item["from"] == "UXI-PAT-INBOX" and item["type"] == "AVOID_WHEN" for item in result["critical_contraindications"]))
-        english = module.search(module.load_graph(), query="Remove many messages at once and undo the action", types=["component"], max_results=1, depth=2)
+        english = module.search(module.load_graph(), query="Bulk delete messages with undo", types=["component"], max_results=1, depth=2)
         self.assertEqual([item["id"] for item in english["results"]], ["UXI-COMP-INBOX"])
-        self.assertTrue(any(item["from"] == "UXI-PAT-INBOX" for item in english["critical_contraindications"]))
+        warning = next(item for item in english["critical_contraindications"] if item["from"] == "UXI-PAT-INBOX")
+        self.assertEqual(warning["condition_status"], "supported_by_query")
+        self.assertIn("delete", warning["condition_evidence"])
+        self.assertIn("components/inbox-and-messaging.md", [item["path"] for item in english["recommended_references"]])
+    def test_reference_recovery_includes_directly_matched_decisions_below_score_60(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("knowledge_graph", SKILL / "scripts" / "knowledge_graph.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        graph = module.load_graph()
+        query = module.search(graph, query="table vs grid sortable selection for customers", depth=2, max_docs=4)
+        self.assertIn("UXI-DEC-CARDS-TABLE", [item["id"] for item in query["results"]])
+        self.assertIn("decisions/cards-vs-table.md", [item["path"] for item in query["recommended_references"]])
+        self.assertNotIn("decisions/cards-vs-table.md", query["truncated_references"])
+        navigation = module.search(module.load_graph(), query="menu navigation command palette", depth=2, max_docs=4)
+        navigation_references = {item["path"] for item in navigation["recommended_references"]}
+        self.assertTrue({"components/navigation-menus-and-command.md", "components/navigation-and-overlays.md", "decisions/search-vs-browse.md"}.issubset(navigation_references))
+        self.assertNotIn("foundations/motion-design.md", navigation_references)
+        negated = module.search(module.load_graph(), query="do not delete messages in bulk", depth=2, max_docs=8)
+        self.assertNotIn("decisions/motion-or-stillness.md", [item["path"] for item in negated["recommended_references"]])
+        without_undo = module.search(module.load_graph(), query="delete messages in bulk without undo", depth=2, max_docs=8)
+        self.assertNotIn("decisions/autosave-save-undo.md", [item["path"] for item in without_undo["recommended_references"]])
+
+    def test_search_explains_direct_and_traversed_match_evidence(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("knowledge_graph", SKILL / "scripts" / "knowledge_graph.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        graph = module.load_graph()
+        direct = module.search(graph, query="bulk delete messages with undo", depth=2)
+        inbox = next(item for item in direct["results"] if item["id"] == "UXI-COMP-INBOX")
+        self.assertEqual(inbox["match_evidence"]["retrieval_basis"], "direct_match")
+        self.assertTrue(inbox["match_evidence"]["alias_matches"])
+        self.assertEqual(inbox["match_evidence"]["interpretation"], "lexical_matches_only")
+        self.assertNotIn("affirmed_terms", inbox["match_evidence"])
+        self.assertNotIn("negated_terms", inbox["match_evidence"])
+        self.assertIn("Query evidence (direct_match; lexical matches only)", module.markdown(direct))
+        negative_queries = (
+            "Don't delete or remove messages in bulk",
+            "Don’t delete or remove messages in bulk",
+            "Do not delete or remove messages in bulk",
+            "not only do not delete messages in bulk",
+            "do not delete messages, remove records in bulk",
+            "Não apagar nem remover mensagens em massa",
+        )
+        for query in negative_queries:
+            with self.subTest(query=query):
+                result = module.search(graph, query=query, depth=2, max_docs=8)
+                self.assertNotIn("decisions/motion-or-stillness.md", [item["path"] for item in result["recommended_references"]])
+        legacy_terms = module.search(graph, query="don't delete messages in bulk", depth=2)
+        legacy_inbox = next(item for item in legacy_terms["results"] if item["id"] == "UXI-COMP-INBOX")
+        self.assertTrue({"delete", "messages", "bulk"}.issubset(set(legacy_inbox["matched_terms"])))
+        explicit = module.search(graph, concept="UXI-COMP-INBOX", depth=1)
+        self.assertEqual(next(item for item in explicit["results"] if item["id"] == "UXI-COMP-INBOX")["match_evidence"]["retrieval_basis"], "explicit_seed")
+        explicit_intent = module.search(graph, intent="triage", depth=1)
+        self.assertTrue(all(item["match_evidence"]["retrieval_basis"] == "explicit_seed" for item in explicit_intent["results"] if item["depth"] == 0))
+        self.assertTrue(all(item["match_evidence"]["retrieval_basis"] == "graph_traversal" for item in explicit_intent["results"] if item["depth"] > 0))
+        traversed = next(item for item in direct["results"] if item["id"] == "UXI-INTENT-TRIAGE")
+        self.assertEqual(traversed["match_evidence"]["retrieval_basis"], "graph_traversal")
+        reached = module.search(graph, query="stale search results race pagination", depth=2)
+        problem = next(item for item in reached["results"] if item["id"] == "UXI-PROB-STALE-SEARCH")
+        self.assertIn(problem["match_evidence"]["retrieval_basis"], {"direct_match", "graph_traversal"})
 
     def test_research_query_does_not_promote_unrelated_stale_search(self):
         import importlib.util
@@ -712,6 +773,9 @@ class SkillBundleTests(unittest.TestCase):
         self.assertIn("UXI-COMP-INBOX", result_ids)
         self.assertIn("UXI-INTENT-TRIAGE", result_ids)
         self.assertEqual({item["id"] for item in query["ambiguous_candidates"]}, {"UXI-COMP-INBOX", "UXI-INTENT-TRIAGE"})
+        constrained = module.search(graph, query="triage", depth=1, types=["component"], max_results=1)
+        self.assertEqual([item["id"] for item in constrained["results"]], ["UXI-COMP-INBOX"])
+        self.assertEqual({item["id"] for item in constrained["ambiguous_candidates"]}, {"UXI-COMP-INBOX", "UXI-INTENT-TRIAGE"})
 
     def test_search_does_not_match_only_generic_or_unknown_tokens(self):
         import importlib.util
