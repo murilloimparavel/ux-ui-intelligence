@@ -498,6 +498,44 @@ class SkillBundleTests(unittest.TestCase):
         self.assertEqual(warning["condition_status"], "supported_by_query")
         self.assertIn("delete", warning["condition_evidence"])
         self.assertIn("components/inbox-and-messaging.md", [item["path"] for item in english["recommended_references"]])
+
+    def test_bulk_destructive_action_in_inbox_context_allows_implicit_object(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("knowledge_graph", SKILL / "scripts" / "knowledge_graph.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        graph = module.load_graph()
+        positive_queries = (
+            "triagem em lote inbox excluir em lote com segurança",
+            "Inbox triage: safely delete in bulk",
+            "triagem da caixa de entrada apagar vários de uma vez com recuperação",
+        )
+        for query in positive_queries:
+            with self.subTest(query=query):
+                result = module.search(graph, query=query, depth=2)
+                warning = next(item for item in result["critical_contraindications"] if item["from"] == "UXI-PAT-INBOX")
+                self.assertEqual(warning["condition_status"], "supported_by_query")
+                self.assertTrue(set(warning["condition_evidence"]) & {"delete", "excluir", "apagar"})
+
+        negative_queries = (
+            "triagem inbox em lote, não excluir em lote",
+            "inbox triage; delete records in bulk",
+            "inbox bulk delete settings",
+            "inbox bulk delete preferences",
+            "inbox bulk delete contacts",
+            "inbox bulk delete records",
+            "inbox bulk delete data",
+            "inbox triagem excluir configurações em lote",
+            "inbox triagem excluir contatos em lote",
+            "inbox triagem excluir registros em lote",
+            "inbox triagem excluir dados em lote",
+            "bulk delete the inbox folder",
+            "bulk delete the user account from inbox settings",
+        )
+        for query in negative_queries:
+            with self.subTest(query=query):
+                result = module.search(graph, query=query, depth=2)
+                self.assertFalse(result["critical_contraindications"])
     def test_reference_recovery_includes_directly_matched_decisions_below_score_60(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location("knowledge_graph", SKILL / "scripts" / "knowledge_graph.py")

@@ -837,6 +837,42 @@
       "node_kind": "concept"
     },
     {
+      "id": "UXI-WF-DESIGN-SYSTEM",
+      "type": "workflow",
+      "title": "Create, document, and evolve a design system",
+      "aliases": [
+        "design system workflow",
+        "design system audit",
+        "create a design system",
+        "evolve a design system",
+        "design system governance",
+        "criar um sistema de design",
+        "auditar um sistema de design",
+        "evoluir um sistema de design",
+        "governança de sistema de design",
+        "documentar um sistema de design"
+      ],
+      "owner": "workflows/design-system.md",
+      "related_ids": [
+        "UXI-FND-SYSTEMS",
+        "UXI-FND-VISUAL",
+        "UXI-FND-EVALUATION",
+        "UXI-WF-COMPONENT"
+      ],
+      "source_ids": [
+        "SRC-018",
+        "SRC-035",
+        "SRC-036"
+      ],
+      "status": "active",
+      "reviewed": "2026-11-22",
+      "domain": "visual-ui-systems",
+      "canonical_ref": "workflows/design-system.md",
+      "evidence_level": "mixed",
+      "definition": "A staged method to scope, diagnose, prioritize, specify, document, govern, implement, and proportionately validate a reusable design system using traceable evidence and lifecycle labels.",
+      "node_kind": "concept"
+    },
+    {
       "id": "UXI-WF-VALIDATE",
       "type": "workflow",
       "title": "Validate and report",
@@ -2642,6 +2678,14 @@
       "node_kind": "document"
     },
     {
+      "id": "DOC:workflows/design-system.md",
+      "type": "document",
+      "title": "workflows/design-system.md",
+      "canonical_ref": "workflows/design-system.md",
+      "domain": "visual-ui-systems",
+      "node_kind": "document"
+    },
+    {
       "id": "DOC:workflows/validate-and-report.md",
       "type": "document",
       "title": "workflows/validate-and-report.md",
@@ -3616,6 +3660,44 @@
     {
       "from": "UXI-WF-COMPONENT",
       "to": "DOC:workflows/audit-component.md",
+      "type": "DOCUMENTED_IN",
+      "context": "Inherited from canonical_ref.",
+      "source_ids": [],
+      "generated": true
+    },
+    {
+      "from": "UXI-WF-DESIGN-SYSTEM",
+      "to": "SRC-018",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-018"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-WF-DESIGN-SYSTEM",
+      "to": "SRC-035",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-035"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-WF-DESIGN-SYSTEM",
+      "to": "SRC-036",
+      "type": "SUPPORTED_BY",
+      "context": "Inherited from canonical source_ids.",
+      "source_ids": [
+        "SRC-036"
+      ],
+      "generated": true
+    },
+    {
+      "from": "UXI-WF-DESIGN-SYSTEM",
+      "to": "DOC:workflows/design-system.md",
       "type": "DOCUMENTED_IN",
       "context": "Inherited from canonical_ref.",
       "source_ids": [],

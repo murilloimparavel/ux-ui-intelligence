@@ -810,6 +810,41 @@
       "definition": "A method to audit a reusable component contract, state coverage, accessibility, and governance."
     },
     {
+      "id": "UXI-WF-DESIGN-SYSTEM",
+      "type": "workflow",
+      "title": "Create, document, and evolve a design system",
+      "aliases": [
+        "design system workflow",
+        "design system audit",
+        "create a design system",
+        "evolve a design system",
+        "design system governance",
+        "criar um sistema de design",
+        "auditar um sistema de design",
+        "evoluir um sistema de design",
+        "governança de sistema de design",
+        "documentar um sistema de design"
+      ],
+      "owner": "workflows/design-system.md",
+      "related_ids": [
+        "UXI-FND-SYSTEMS",
+        "UXI-FND-VISUAL",
+        "UXI-FND-EVALUATION",
+        "UXI-WF-COMPONENT"
+      ],
+      "source_ids": [
+        "SRC-018",
+        "SRC-035",
+        "SRC-036"
+      ],
+      "status": "active",
+      "reviewed": "2026-11-22",
+      "domain": "visual-ui-systems",
+      "canonical_ref": "workflows/design-system.md",
+      "evidence_level": "mixed",
+      "definition": "A staged method to scope, diagnose, prioritize, specify, document, govern, implement, and proportionately validate a reusable design system using traceable evidence and lifecycle labels."
+    },
+    {
       "id": "UXI-WF-VALIDATE",
       "type": "workflow",
       "title": "Validate and report",

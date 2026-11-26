@@ -131,8 +131,18 @@ def condition_evidence(node,q,scope_node=None):
  affirmed_destructive_positions=affirmed_positions(destructive)
  if scope_node=='UXI-PAT-INBOX':
   message_terms={'message','messages','email','emails','thread','threads','mensagem','mensagens','conversa','conversas'}
+  inbox_terms={'inbox','triage','caixa','entrada','triagem'}
+  bulk_terms={'bulk','many','multiple','hundreds','mass','batch','lote','massa','centenas','muitos','muitas','varios','varias'}
+  non_message_object_terms={'folder','folders','directory','directories','carpeta','carpetas','label','labels','etiqueta','etiquetas','account','accounts','user','users','conta','contas','usuario','usuarios','setting','settings','preference','preferences','contact','contacts','record','records','data','configuracao','configuracoes','preferencia','preferencias','contato','contatos','registro','registros','dado','dados'}
   message_clauses={clause_ids[index] for index,word in enumerate(words) if word in message_terms}
-  affirmed_destructive_positions=[index for index in affirmed_destructive_positions if clause_ids[index] in message_clauses]
+  implicit_inbox_bulk_clauses={
+   clause_id for clause_id in set(clause_ids)
+   if any(clause_ids[index]==clause_id for index in affirmed_destructive_positions)
+   and any(clause_ids[index]==clause_id and word in bulk_terms for index,word in enumerate(words))
+   and any(clause_ids[index]==clause_id and word in inbox_terms for index,word in enumerate(words))
+   and not any(clause_ids[index]==clause_id and word in non_message_object_terms for index,word in enumerate(words))
+  }
+  affirmed_destructive_positions=[index for index in affirmed_destructive_positions if clause_ids[index] in message_clauses or clause_ids[index] in implicit_inbox_bulk_clauses]
  affirmed_destructive=[words[index] for index in affirmed_destructive_positions]
  if affirmed_destructive:
   bounded={'single','one','individual','individually','separately','separate','um','uma','unico','unica','individualmente','separadamente'}
