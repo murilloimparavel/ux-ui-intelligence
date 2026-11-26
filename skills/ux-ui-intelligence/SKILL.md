@@ -20,9 +20,12 @@ Start with [the reference index](references/INDEX.md). Read only the relevant re
 - Component-specific behavior: use the matching component-family reference in the index.
 - Choosing between patterns: use the relevant decision matrix in the index.
 - Reviewing, designing a flow, auditing a component, validating/reporting: use the relevant workflow in the index.
+- For a request to review an entire existing project or application comprehensively, use the staged review route in the index and [review an interface](references/workflows/review-interface.md): inspect the relevant code first, then inspect the rendered application when it can be run or accessed, and report findings with evidence and clear limits. Keep this review bounded to the user-facing scope requested; do not treat a focused screen, journey, component, or named concern as authorization for a project-wide audit.
 - Graph retrieval: [local knowledge graph search](scripts/knowledge_graph.py) and [graph retrieval guidance](references/INDEX.md#graph-retrieval). Use `python3 scripts/knowledge_graph.py search --query "..." --depth 2 --max-docs 4`. Use `explain`, `path`, `section`, and `diagnose` only when the task needs provenance, a typed connection, one bounded Markdown section, or graph health. `section` accepts `--heading` or a returned `SEC:<reference>#<slug>` ID; headings and line numbers are re-resolved from the current Markdown. If an exact concept/alias has multiple candidates, present them; if no evidence path exists, say so. Use direct index routes when Python is unavailable. Never load the complete generated graph into context.
 
 For a small change in an established product, inspect the current pattern and relevant states; do not force full discovery. For a new product area, identify user, task, success condition, constraints, and unknowns before proposing screens.
+
+Keep reviews proportional. A broad request such as “review the whole project” calls for staged code and rendered-interface review when rendering is available, followed by an evidence-based report. A partial or focused request stays within its named screen, flow, component, or concern and uses only the relevant checks. If the application cannot be rendered, complete the useful code review and state which visual or runtime checks were unavailable.
 
 ## Shared decision rules
 

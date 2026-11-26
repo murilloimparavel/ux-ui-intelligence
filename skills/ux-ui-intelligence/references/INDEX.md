@@ -15,6 +15,8 @@ Use this index to load only the material that fits the request. Start with one f
 | Improve visual hierarchy, responsive presentation, or design-system rules | [Visual UI](foundations/visual-ui.md), [visual systems and engineering](foundations/visual-systems-and-engineering.md) |
 | Decide whether/how to animate | [Motion design](foundations/motion-design.md), [motion or stillness](decisions/motion-or-stillness.md) |
 | Review an existing screen or journey | [Review an interface](workflows/review-interface.md), plus the matching family page |
+| Review an entire existing project or application comprehensively | Use [Review an interface](workflows/review-interface.md) as a staged workflow: inspect source code first, inspect the rendered application when it is available, then report prioritized findings with evidence, locations, and verification limits. Keep the pass proportional to the requested breadth; if rendering is unavailable, complete the useful source review and mark visual/runtime checks not tested |
+| Review a named screen, journey, component, or concern | Use [Review an interface](workflows/review-interface.md) within that scope, plus only the matching family or domain references; do not expand it into a project-wide audit |
 | Standardize a reusable component | [Audit a component](workflows/audit-component.md), plus the matching family page |
 | Validate a proposal or report results | [Evaluation and validation](foundations/evaluation-and-validation.md), [validate and report](workflows/validate-and-report.md) |
 | Check interaction-specific WCAG requirements or design an experiment | [Evaluation and validation](foundations/evaluation-and-validation.md), [research and validation](foundations/research-and-validation.md) |
