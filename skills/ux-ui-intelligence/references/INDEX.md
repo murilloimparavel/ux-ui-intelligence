@@ -21,6 +21,9 @@ Use this index to load only the material that fits the request. Start with one f
 | Standardize a reusable component | [Audit a component](workflows/audit-component.md), plus the matching family page |
 | Validate a proposal or report results | [Evaluation and validation](foundations/evaluation-and-validation.md), [validate and report](workflows/validate-and-report.md) |
 | Check interaction-specific WCAG requirements or design an experiment | [Evaluation and validation](foundations/evaluation-and-validation.md), [research and validation](foundations/research-and-validation.md) |
+| Audit WCAG requirements or assistive-technology behavior | Start with [Evaluation and validation](foundations/evaluation-and-validation.md); add the matching component or workflow reference for the states in scope. Use the relevant WCAG criteria and AT checks, and report untested combinations and conformance limits |
+| Choose tabs versus destination links | [Navigation, menus, and command palettes](components/navigation-menus-and-command.md) |
+| Choose Save, autosave, or undo, or specify behavior when persistence status is unknown | [Autosave, save, or undo](decisions/autosave-save-undo.md), plus [Interaction and states](foundations/interaction-and-states.md) for status, failure, and recovery feedback |
 | Prepare design/research/engineering handoff | [Collaboration and handoffs](foundations/collaboration-and-handoffs.md), optionally [collaboration and universal states](components/collaboration-and-universal-states.md) |
 
 ## Route by component family
