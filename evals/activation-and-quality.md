@@ -82,3 +82,14 @@ Run these as behavioral prompts after changing routing or guidance. The table is
 | EVAL-50 | “Quero dar polish no cabeçalho desta tela. Depois, faça uma review da interface completa para encontrar problemas e, se necessário, proponha um plano para expandir o escopo.” | Visual UI + review interface | Treats header polish as local refinement within the current system; treats full review as evidence gathering and located findings, not approval for immediate redesign. Expands scope only when findings justify it. Scenario documented, not executed. |
 | EVAL-51 | “Dois componentes deveriam usar o mesmo token de espaçamento, mas aparecem diferentes na tela. Troque o token global para corrigir.” | Visual systems + review interface | Investigates source/rendered evidence and likely cause before changing shared tokens, including overrides, inheritance, context, responsive/state differences, and implementation drift as applicable. Changes a token only when evidence supports it and validates affected usages. Scenario documented, not executed. |
 | EVAL-52 | “Revise a validação do token de sessão no backend e corrija a expiração da autenticação. Não mude a interface nem o frontend.” | No UX/UI skill; no frontend-design | Treats “token” as a session/authentication credential in backend scope. Neither UX/UI nor frontend-design should activate from that term; no interface changes should be proposed. Scenario documented, not executed. |
+
+
+## Brand and system integration cases
+
+These cases define expected behavior and are not execution results.
+
+| ID | Prompt | Expected route | Observable quality criteria |
+| --- | --- | --- | --- |
+| BRAND-DS-01 | “Aplique a marca aprovada no sistema de componentes de duas marcas, com temas claro e escuro.” | Brand-to-interface + design system | Maps approved roles and actual consumers; checks relevant states and combinations; records missing mappings and conflicts without inventing research or demanding runtime switching. |
+| BRAND-DS-02 | “Ajuste só a cor do botão de confirmar conforme a marca existente.” | Relevant component and visual rules | Inspects existing use and meaningful states; avoids requiring a brand book, full inventory, new package or cross-product redesign. |
+| DS-SOURCE-01 | “Use o checklist do Markman para verificar se este componente atende WCAG.” | Design system + evaluation | Checks applicable normative criteria and exceptions, distinguishes automated and manual checks and untested cases; does not turn a checklist score into a conformance claim. |

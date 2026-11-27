@@ -100,3 +100,8 @@ Public trees were inspected through `gh api` without cloning: [GOV.UK Design Sys
 - [W3C cognitive focus objective](https://www.w3.org/WAI/WCAG2/supplemental/objectives/o5-user-focus/): supplemental guidance on interruptions and orientation, not a conformance criterion.
 - [GOV.UK date input](https://design-system.service.gov.uk/components/date-input/) and [validation](https://design-system.service.gov.uk/patterns/validation/): task-specific public-service patterns; locale, policy, and platform may differ.
 - [NIST research methods](https://www.nist.gov/itl/iad/human-centered-technologies/methodology): method definitions and scope; not a universal sample-size or causal-inference rule.
+
+
+## AIOX squad comparison, 2026-11-27
+
+Inspected the selected `squads-filtered` directories at [commit 1b7a97ec51abc0d1354557523da9cc2c849be4f6](https://github.com/murilloimparavel/aiox-scraping/tree/1b7a97ec51abc0d1354557523da9cc2c849be4f6/squads-filtered) using a filtered local checkout. The source is a collection of prompts and process templates, not independent evidence of user outcomes or compliance. Brand identity guidance adapts ideas from brand-squad-sav (guidelines and touchpoint migration), brand-synkra (brand book and coherence), brand-factory (structured brand configuration), spfp-branding (voice by context), and design-elite (logo applications). Design-system theming guidance draws on design-markman and design-squad-sav. UX Audit and Design Spec were reviewed as product-specific examples; the skill already covers scoped review, evidence and acceptance criteria. Fixed scores, participant counts, project-specific dependencies and unsupported universal claims were not adopted. No additional upstream squad files were copied.
