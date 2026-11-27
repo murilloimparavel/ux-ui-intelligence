@@ -2,7 +2,7 @@
 
 Registry reviewed: 2026-11-22. Source IDs are stable identifiers used in `skills/ux-ui-intelligence/references/taxonomy.json`. A review date records URL/scope review, not the source's publication/update date. Evidence classes distinguish normative standards, practice guidance, primary research, books, examples, and format documentation. This bundle is a practice synthesis, not a systematic literature review.
 
-No upstream skill or source file is copied wholesale. Consult each source for full context. Authors and licensors retain rights to their material.
+No upstream skill is copied wholesale. The user-requested Design Markman squad is retained as a separate, commit-pinned reference archive with attribution and a dependency audit below. Consult each source for full context. Authors and licensors retain rights to their material.
 
 ## Human-computer interaction and accessibility
 
@@ -88,6 +88,10 @@ Inspected 2026-11-22 using `gh api`, without cloning or installing:
 - Revisited the pinned Emil skills for gesture and review contracts and the pinned iart Lottie skill. Claims such as universal frame rates, mandatory springs, fixed file-size savings, or a universally preferred runtime were not adopted.
 
 Cross-checks: [WCAG 2.2 SC 2.2.2](https://www.w3.org/TR/WCAG22/#pause-stop-hide) is normative; [W3C Understanding](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) is explanatory. [MDN transition-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition-behavior) describes discrete transitions and compatibility; [Chrome View Transitions](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/same-document-transitions) describes snapshot and focus handling. These sources do not prove user outcomes.
+
+## Vendored design-system squad
+
+- [Design Markman squad](https://github.com/murilloimparavel/aiox-scraping/tree/1b7a97ec51abc0d1354557523da9cc2c849be4f6/squads-filtered/design-markman), imported at commit `1b7a97ec51abc0d1354557523da9cc2c849be4f6` at the user's request. The selected subtree contains 198 source files of tasks, workflows, checklists, protocols, templates, data, and scripts. Its `squad.yaml` metadata declares MIT; the upstream repository API did not report a root license file. The imported source is retained for reference with provenance and dependency gaps documented in the bundle. See `skills/ux-ui-intelligence/references/design-markman/IMPORT.md` and `dependencies/README.md`. The repository-specific orchestration guidance is an original adaptation, not a replacement for the upstream source or project-specific requirements.
 
 ### Eight-domain follow-up, 2026-11-22
 

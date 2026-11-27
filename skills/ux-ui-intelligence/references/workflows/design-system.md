@@ -131,7 +131,30 @@ Write criteria before checking. Select checks based on the contract and risk:
 
 Record method, build/revision, environment, cases/states, results, failures, unavailable checks, and limitations. Label claims narrowly: implemented, visually inspected, keyboard checked, automated check passed, evaluated with participants, or validated against a stated criterion. Never infer broader success from one check.
 
-## 10. Deliver in reviewable phases
+## 10. Orchestrate work and apply governance
+
+When a request uses the vendored [Design Markman squad](../design-markman/README.md), treat its manifest as a directory of optional references, not an executable agent runtime. Start with `squad.yaml` and `config.yaml`, then read only the matching task, workflow, checklist, protocol, or template from `../design-markman/source.zip`. From the skill bundle root, read one file with `unzip -p references/design-markman/source.zip squads-filtered/design-markman/tasks/ds-audit-codebase.md`; follow relevant sibling references from the same archive. Common routes:
+
+| Need | Start with |
+| --- | --- |
+| Existing-system inventory or diagnosis | `workflows/audit-only.yaml`, `tasks/ds-audit-codebase.md`, `checklists/ds-pattern-audit-checklist.md` |
+| End-to-end brownfield evolution | `workflows/brownfield-complete.yaml`, then inspect its named dependencies |
+| Token mapping or exchange | `tasks/ds-extract-tokens.md`, `tasks/ds-token-w3c-extract.md`, `checklists/token-mapping-checklist.md`, `data/design-token-best-practices.md` |
+| Component contract and composition | `tasks/ds-build-component.md`, `tasks/ds-compose-molecule.md`, `checklists/ds-component-quality-checklist.md`, `checklists/component-adaptation-checklist.md` |
+| Accessibility review | `tasks/a11y-audit.md`, `tasks/aria-audit.md`, `checklists/ds-accessibility-wcag-checklist.md`, `checklists/ds-a11y-release-gate-checklist.md` |
+| Refactor or migration | `tasks/atomic-refactor-plan.md`, `tasks/atomic-refactor-execute.md`, `checklists/atomic-refactor-checklist.md`, `checklists/ds-migration-readiness-checklist.md` |
+| Orchestration or handoff | `tasks/ds-context-contract.md`, `tasks/ds-parallelization-gate.md`, `protocols/handoff.md`, `protocols/governance-execution-boundary.md` |
+| Adoption and operations | `tasks/ds-designops.md`, `tasks/designops-maturity-assessment.md`, `checklists/designops-maturity-checklist.md`, `checklists/design-team-health-checklist.md` |
+
+Before a substantial task or handoff, define its goal and scope, evidence, inputs and outputs, prerequisites, ownership, validation criteria, unresolved decisions, and follow-up. Keep prerequisite work sequential. Parallelize only independent reviews when delegation is authorized, give reviewers identical scope and evidence, and reconcile located findings with impact and confidence. Do not claim that an upstream agent ran when only its role metadata is available.
+
+Keep governance decisions distinct from implementation. Governance establishes shared tokens, component contracts, checklists, deprecation rules, and release gates. Execution applies current decisions and reports conflicts or gaps instead of silently making a local implementation canonical. This separation concerns work and decision rights; it does not require separate people or agents. Missing rules remain open decisions, while task-specific exceptions stay visible when they preserve real user or platform needs.
+
+Treat upstream checklists as prompts, not automatic pass/fail scores. Follow relevant linked checklists and supporting references, but apply only criteria appropriate to the component, journey, stack, and risk. For changed shared UI, set blocking criteria before implementation. When applicable, check the component contract and evidence, accessibility and interaction, reachable resilience states, representative consumers, and the host project's lint/type/build/test commands. Block completion for unresolved critical functional or accessibility failures. Record lower-severity follow-up, unavailable checks, and limits. A catalog does not make listed components canonical or validated.
+
+The selected upstream subtree and unresolved external paths are recorded in [`design-markman/IMPORT.md`](../design-markman/IMPORT.md) and its [dependency audit](../design-markman/dependencies/README.md). Verify upstream paths before use. Do not substitute similarly named files from sibling squads without a separate scope decision, run vendored scripts, or assume AIOS, shadcn/ui, Storybook, Figma/MCP, or generated registry tooling is installed. For Hospeda Reservas, follow its `AGENTS.md` and frontend quality plan; the Astro blog remains a separate scope unless explicitly included.
+
+## 11. Deliver in reviewable phases
 
 A practical sequence is:
 
@@ -146,4 +169,4 @@ At each handoff provide: scope, inventory and status, selected/deferred items wi
 
 **Output:** a scoped, evidence-linked plan or change containing only the artifacts needed for the decision. Include a lifecycle-labelled inventory, family priorities, token/component contracts, governance or adoption/migration guidance, and validation results only when the scope or affected decisions require them. For a narrow change, report its relevant contract, evidence, checks, limits, and next step without demanding a system-wide inventory or governance plan. Do not imply completeness, implementation, user validation, or conformance unless the corresponding evidence exists.
 
-**Related canonical references:** [Visual systems and engineering](../foundations/visual-systems-and-engineering.md), [Human behavior and cognition](../foundations/human-behavior-and-cognition.md), [Interaction and states](../foundations/interaction-and-states.md), [Evaluation and validation](../foundations/evaluation-and-validation.md), [Audit a component](audit-component.md), [Review an interface](review-interface.md), [Validate and report](validate-and-report.md).
+**Related canonical references:** [Visual systems and engineering](../foundations/visual-systems-and-engineering.md), [Human behavior and cognition](../foundations/human-behavior-and-cognition.md), [Interaction and states](../foundations/interaction-and-states.md), [Evaluation and validation](../foundations/evaluation-and-validation.md), [Audit a component](audit-component.md), [Review an interface](review-interface.md), [Validate and report](validate-and-report.md), [Design Markman import provenance](../design-markman/IMPORT.md).
