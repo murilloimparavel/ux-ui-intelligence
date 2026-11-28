@@ -1,0 +1,3 @@
+# Markman DesignOps attribution report
+
+Read `design-markman/docs/dave-malouf-research-validation.md` in full. It distinguishes source attributions from synthesized frameworks, discusses outputs/outcomes/impact, team models and DesignOps measurement, and flags an unverified affiliation. UXI already frames ownership, measurement and adoption around the decision, consumers, actual evidence and limits. The upstream numerical scores, claimed validation, personnel history and biographical attributions were not independently verified and do not establish quality of a specific product. No new rule or named framework was incorporated.

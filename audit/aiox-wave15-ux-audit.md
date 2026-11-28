@@ -1,0 +1,7 @@
+# Wave 15: UX audit squad
+
+Source: `ux-audit-squad/ux-audit-squad.md`, pinned revision `1b7a97ec51abc0d1354557523da9cc2c849be4f6`. Read all 841 lines as documentation; no workflow, integration, product, or competitor claim was executed or verified.
+
+| File | Decision | Evidence and comparison |
+|---|---|---|
+| `ux-audit-squad.md` | Already covered; do not import fixed prescriptions | Navigation, visual consistency, responsive behavior, role-specific surfaces, and evidence-linked findings are useful review prompts. The skill's `workflows/review-interface.md` already scopes routes, roles, states, source and rendered checks, priorities, and separately records checks not performed. Its design-system workflow compares representative consumers and intentional exceptions. The squad instead assumes a particular product, theme, UI registry, browser and integrations, hard-codes 44px, two-tap limits and screenshot-based causal attribution, turns benchmark comparisons and fixed 0–100 scores into quality proof, treats all horizontal scrolling as a defect, and proposes hiding overflow. These cannot be applied universally. Interface visibility alone does not prove access control. Competitor behavior, performance, effort, audit coverage and generated issues are unverified claims, not results. Automatic issue creation is outside a read-only review. Preserve task-specific checks, platform requirements, direct evidence and proportionate verification rather than adopting the prescribed pipeline. |

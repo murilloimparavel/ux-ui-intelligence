@@ -4,11 +4,11 @@ Use when the user explicitly asks to create or apply brand guidelines, a brand b
 
 ## Establish the inputs
 
-Inspect existing brand assets, positioning, audience, voice, product patterns and constraints. Distinguish approved decisions from proposals and unknowns. Research and competitive comparisons inform hypotheses; do not invent customer evidence or promise trademark availability.
+Inspect existing brand assets, positioning, audience, voice, product patterns and constraints. Distinguish approved decisions from proposals and unknowns. Research and competitive comparisons inform hypotheses; do not invent customer evidence or promise trademark availability. Distinguish approved core identity from elements intended to vary by market or channel. Brand architecture can inform how products and brands are identified, but does not determine how users find tasks and content. Treat aspirational vision and personality as design inputs, not proof of current capabilities, user needs or usability; substantiate product claims separately.
 
 ## Build or review the identity
 
-When a brand book is requested, select the relevant sections: purpose and positioning, logo variants and clear space, colors and values, typography and licensing, imagery and illustration, voice and tone, examples of correct and incorrect use, and ownership and version history. Include approved asset locations, the intended use and relevant sizes and formats when those are available. A brand book can be concise when the assignment is narrow. Evaluate logo applications at relevant actual sizes, on light and dark surfaces, and in monochrome; claims of distinctiveness or memorability need suitable research, not arbitrary scoring.
+When a brand book is requested, select the relevant sections: purpose and positioning, logo variants and clear space, colors and values, typography and licensing, imagery and illustration, voice and tone, examples of correct and incorrect use, and ownership and version history. Include approved asset locations, the intended use and relevant sizes and formats when those are available. A brand book can be concise when the assignment is narrow. Evaluate logo applications at relevant actual sizes, on light and dark surfaces, and in monochrome; claims of distinctiveness or memorability need suitable research, not arbitrary scoring. When a product decision depends on whether an asset is recognized and correctly attributed, measure recognition and attribution separately; if testing associations, capture spontaneous responses before showing prompted options. Define the relevant population and context, and report method limits.
 
 ## Translate to product decisions
 

@@ -13,6 +13,8 @@ Start with the decision and available context, not a research method. For a clea
 - Use analytics for frequency and funnel patterns while checking instrumentation, sample, and missing events.
 - Use expert review to identify plausible risks when direct user evidence is unavailable; label it as expert inspection.
 
+A design sprint or workshop can organize a decision and prototype, but its duration, participation, activities and testing method should follow the question and constraints. Voting or stakeholder approval records a decision; it does not by itself establish usability or population preference.
+
 For each finding, identify method and evidence, explain interpretation separately, state limitations, and set confidence. Small qualitative studies reveal interaction problems but do not establish population prevalence. Define the decision the research must support before selecting a method.
 
 Other useful methods include moderated/unmoderated usability tasks, contextual inquiry, diary/longitudinal study for repeated behavior, concept tests for comprehension, first-click/tree tests for findability, card sorting for grouping hypotheses, cognitive walkthroughs for learnability, accessibility testing with assistive technologies, and instrumentation analysis for frequency. Select methods based on the question; a method's familiar label does not guarantee rigor.

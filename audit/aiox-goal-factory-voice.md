@@ -1,0 +1,3 @@
+# Brand Factory voice archetypes
+
+Read `brand-factory/data/voice-archetype-map.yaml` in full and compared it with UXI brand-to-interface and interaction guidance. The file provides tone examples for different brand archetypes, but fixed phrasing rules and unsupported numerical claims are not evidence. Some error-copy examples assume a cause or ongoing fix, which may be unverified. The skill already prioritizes accurate state, clear action and recovery over brand personality, and says not to invent evidence. No preset or new universal rule was added. Examples and named-brand references were not externally verified.

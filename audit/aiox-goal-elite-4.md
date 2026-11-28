@@ -1,0 +1,24 @@
+# Revisão design-elite, lote 4
+
+## Escopo e limites
+
+Ordem alfabética pendente no inventário: `designops-metrics-setup.md`, `execute-checklist.md`, `export-design-tokens-dtcg.md`, `focus-order-audit.md`, `lighting-setup-design.md`, `lighting-troubleshooting.md`, `location-lighting.md`, `one-light-portrait.md`. `execute-checklist.md` foi lido no passo anterior. Neste passo, a skill indicada e os quatro próximos arquivos depois dele foram lidos individualmente, sem aviso de truncamento: `export-design-tokens-dtcg.md`, `focus-order-audit.md`, `lighting-setup-design.md` e `lighting-troubleshooting.md`. Os demais arquivos da sequência não foram avaliados neste relatório.
+
+A comparação usa integralmente `skills/ux-ui-intelligence/SKILL.md`. A skill orienta roteamento por escopo, aderência ao sistema existente, acessibilidade, evidência, proporcionalidade e limites de autorização. Ela não é referência técnica para fotografia nem uma norma de exportação DTCG.
+
+## Tabela
+
+| arquivo relativo | classe | decisão |
+|---|---|---|
+| tasks/execute-checklist.md | Divergente | Reescrever para remover a coleta de confirmação repetida para escolher modo e avançar seção; não pedir ao usuário que localize checklist via diretório de implementação; substituir o modo “YOLO” por execução integral quando o escopo autorizar e por perguntas apenas para dependências realmente ausentes. Retirar instruções de “think step by step” e métricas de pass rate sem denominador/metodologia definida. Manter evidência por item, estados PASS/FAIL/PARTIAL/N/A justificados e recomendações rastreáveis. |
+| tasks/export-design-tokens-dtcg.md | Divergente | Preservar transformação e validação se solicitadas, mas retirar como requisitos universais cobertura >95%, camadas `core/semantic/component`, uso de OKLCH, instalação global de CLI, atualização de `.state.yaml`/README/changelog e publicação de bundles. Primeiro inspecionar formato canônico, schema e pipeline presentes; tratar compatibilidade de plataforma, validação e destinos como requisitos condicionais ao pedido e ao produto. Skill define escopo e convenções do sistema, não essa estrutura específica. |
+| tasks/focus-order-audit.md | Parcial | Manter auditoria de teclado, ordem de foco, indicadores, diálogos e recuperação, em linha com a skill. Corrigir os critérios categóricos: há mistura de níveis WCAG e exigências AAA apresentadas junto de AA; confirmar critério aplicável em vez de declarar mínimo de contraste/área universal. Análise estática de seletores/handlers não comprova ordem visual, trap real, contraste ou fluxo de foco: exigir inspeção do código e, quando disponível, interface renderizada/teclado, registrando limites. Remover `--fix` automático que converte `div` para role/tabindex sem avaliar semântica; priorizar controles nativos e mudanças pontuais com verificação. Não exigir state update ou inventário completo fora do escopo. |
+| tasks/lighting-setup-design.md | Fora do escopo da skill | A tarefa trata de fotografia e equipamento de iluminação, sem relação com experiência de interface. Não incorporar como rota ou procedimento da skill UX/UI. Se for mantida no squad, indicar domínio/skill especializada; remover seus exemplos e voz de persona como autoridade para tarefas de UI. |
+| tasks/lighting-troubleshooting.md | Fora do escopo da skill | O objeto é diagnóstico de iluminação fotográfica. A skill UX/UI não fornece base para avaliar exposição, modificadores, cor de flash ou setup de câmera. Encaminhar a uma especialidade de fotografia e manter fora da rota UX/UI; em avaliação de interfaces, inspecionar os estados e evidências próprios do produto. |
+
+## Evidências e comparação
+
+- `SKILL.md`: determina começar pela meta e contexto do usuário, separar observação/interpretação/proposta, cobrir estados aplicáveis, incluir teclado/foco/acessibilidade, preferir menor mudança coerente, seguir sistema e stack existentes, ajustar revisão ao escopo e relatar limites de inspeção/renderização. Também afirma que a skill não autoriza alteração de arquivos ou publicação.
+- `export-design-tokens-dtcg.md`: transforma recomendações concretas (95%, três camadas, OKLCH e destinos fixos) em pré-condições universais e inclui atualizações/publicação obrigatórias, sem verificar schema ou pipeline existente. Bundles são opcionais no texto, mas os demais artefatos e critérios continuam prescritivos.
+- `focus-order-audit.md`: contempla preocupações de acessibilidade que a skill pede considerar, porém confunde requisitos de conformidade, inferências estáticas e validação observada; seu auto-fix pode introduzir comportamento/semântica inadequados sem avaliação do componente.
+- As duas tarefas de iluminação exigem produto fotográfico e linguagem de especialista em flash. O domínio não corresponde ao propósito declarado da skill.

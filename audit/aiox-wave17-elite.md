@@ -1,0 +1,10 @@
+# Wave 17: design-elite (arquivos examinados diretamente)
+
+Leitura documental integral dos dois arquivos abaixo na fonte pinned. Os demais arquivos pendentes desse squad foram alocados aos subagentes desta wave ou permanecem para revisão posterior.
+
+| `caminho` | decisão | evidência/comparação |
+|---|---|---|
+| `data/high-retention-reading-guide.md` | Usar somente como lista de hipóteses a validar para contexto editorial | Define tamanhos, line-height, largura, tema, progresso, comprimento de parágrafo e headings como regras universais e atribui ganhos percentuais de velocidade, conclusão e retenção sem estudos citados no arquivo. Chama 80ch “máximo WCAG” e trata 4.5:1 como obrigatório para tudo, simplificando critérios e escopo. A skill pede critérios WCAG aplicáveis, distinção entre observação, hipótese e proposta, e evidência/metodologia para alegações. Métricas de scroll/tempo/bounce também podem ser proxies imperfeitos e exigem contexto, população, janela, instrumentação e privacidade. Não converter recomendações editoriais em contrato de componentes sem requisito do produto; manter valores de token como exemplo específico e validar pares, conteúdo, zoom/reflow e preferências reais. |
+| `workflows/thumbnail-optimization-workflow.yaml` | Fora do fluxo UX/UI geral; adaptar somente para tarefa explicitamente de thumbnails | O YAML força pesquisa competitiva, geração de conceitos, score de “glance” em 0.5s, teste A/B, benchmarks de CTR fixos por nicho, ciclos de troca nas primeiras horas, produção e publicação. A skill não trata A/B ou competição como etapas universais; qualquer experimento precisa de pergunta, hipótese, instrumentação, amostra, limitações e autorização, e não há prova de causalidade só pelo CTR. Há uma salvaguarda útil para claims verdadeiros e congruência entre thumbnail e conteúdo, mas não justifica consentimento “authorization_required: false” para publicação ou mudanças externas. O escopo é especializado em YouTube e deve permanecer condicional ao pedido e ao ambiente autorizado. |
+
+Não executei o workflow nem validei estudos/benchmarks externamente.

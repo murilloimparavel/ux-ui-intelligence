@@ -24,7 +24,7 @@ Use live filtering when the result set is small, bounded, and refresh is fast. F
 - Empty query: explain scope when it is not obvious; don't display misleadingly incomplete local results as the whole collection.
 - Typing/loading: keep input responsive; indicate delayed results without hiding the prior query.
 - Results: show count when reliable, preserve useful sort and page context, and make active criteria visible.
-- No match: distinguish no data from no matches; preserve the query and offer edit/reset or broaden-scope actions.
+- No match: distinguish no data from no matches and identify the active cause. For a query with no matches, preserve it and offer a useful edit or broader-scope action; for filters that remove all matches, keep the applied criteria visible and offer to clear the relevant filter or reset them. When query and filters both contribute, explain that state without implying typo tolerance or broader search unless supported.
 - Error/offline/partial: explain whether results may be incomplete and give retry or recovery.
 - Permission-limited: never imply that hidden records can be discovered by changing client-side filters.
 

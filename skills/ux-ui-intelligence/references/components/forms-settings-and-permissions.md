@@ -8,7 +8,7 @@ Ask only for information needed at this step. Group related fields, label units 
 
 ## Settings and permissions
 
-Group settings by user goal and consequence. Make current value, scope, and effect clear. For access controls, distinguish role, capability, and resource scope in the product's vocabulary. Show who or what is affected before broad changes, enforce permissions on the server, and provide a safe preview/undo when possible. Do not make destructive defaults or ambiguous toggles.
+Group settings by user goal and consequence. Make current value, scope, and effect clear. For access controls, distinguish role, capability, and resource scope in the product's vocabulary. Show who or what is affected before broad changes, enforce permissions on the server, and provide a safe preview/undo when possible. Do not make destructive defaults or ambiguous toggles. When resource existence is sensitive under the product's threat model, make the denied response avoid confirming or denying that the resource exists; offer only a safe next step supported by the product's policy.
 
 ## States and validation
 

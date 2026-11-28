@@ -56,7 +56,9 @@ Treat this list as a **relevance prompt**, not a build plan or completeness targ
 - Inputs and decisions: text inputs, selection controls, date/time, uploads, editors, forms, validation/error summaries, settings, permissions, destructive or consequential actions.
 - Search and collections: search, filters, sorting, pagination, saved views, lists, cards, tables, grids, bulk selection/actions, empty and large-data handling.
 - Feedback and task status: inline and page messages, notifications, banners, progress, loading, success/failure, undo, onboarding/help, offline and retry states.
-- Domain/specialized UI: charts, dashboards, maps, calendars, inboxes, messaging, collaboration, identity, financial or safety-critical workflows, only where relevant.
+- Domain/specialized UI: charts, dashboards, maps, calendars, inboxes, messaging, collaboration, identity, financial or safety-critical workflows, commerce, marketplaces, and subscription services, only where relevant. For commerce, consider product discovery, variants, price and availability, cart, checkout, payment failure/retry, delivery or order status, and returns when product tasks include them. For marketplaces, consider buyer and seller tasks, listings, discovery, transactions, trust evidence, disputes, and recovery. For subscription services, consider setup, plan limits, billing, cancellation, and data portability; for plan comparisons, make billing cadence, total cost, conditional discounts, and downgrade/cancellation consequences understandable before commitment. Treat these as relevance prompts, not conversion goals or mandatory artifacts.
+- Organization setup: admin and member tasks, identity/SSO, roles, imports/integrations, migration, readiness, audit, and export where supported by the product model.
+- Mobile context: supported devices and input methods, constrained connectivity, interruptions and resume, offline/sync behavior, and recovery where they affect core tasks.
 - Cross-cutting behavior: keyboard and focus, assistive technology semantics, touch/pointer, zoom/reflow, responsive layouts, reduced motion, RTL/locales, permissions, privacy, performance, resilience.
 
 For each considered family mark **relevant**, **not relevant with reason**, or **unknown**. “Unknown” means investigate only if the decision depends on it. Do not create components to fill checklist rows.
@@ -107,13 +109,13 @@ When structured component metadata helps a real consumer, include the canonical 
 
 ## 7. Document for discovery and use
 
-Create only the documentation needed for the selected tranche. A component page should let a designer or engineer answer: what is it for, when should I use or avoid it, how does it behave, what states and accessibility obligations apply, how do I compose it, and what is implemented versus only proposed?
+Create only the documentation needed for the selected tranche. A component page should let a designer or engineer answer: what is it for, when should I use or avoid it, how does it behave, what states and accessibility obligations apply, how do I compose it, and what is implemented versus only proposed? When translating audit findings into a change handoff, link each relevant finding to the affected component or contract, proposed change, observable acceptance criteria, and verification method. Identify dependencies and unknowns; verify affected files and consumers instead of assuming them from a registry. Keep effort and impact estimates labeled as estimates, and do not skip checks solely because a change is considered quick.
 
 Possible artifacts include:
 
-- System overview: purpose, scope, supported platforms, owners, principles/constraints, contribution route, and links to canonical sources.
+- System overview: purpose, scope, supported platforms, owners, principles/constraints, contribution route, and links to canonical sources. When documenting a principle, connect it to a real recurring decision and state where another constraint or stronger evidence takes precedence; do not turn principles into slogans or automatic rules.
 - Token reference: semantic map, themes, values, constraints, lifecycle, and code/design mapping.
-- Component/pattern pages: contract, examples, states, responsive/accessibility guidance, known limitations, implementation links, and migration guidance.
+- Component/pattern pages: contract, examples, states, responsive/accessibility guidance, known limitations, implementation links, and migration guidance. Where a component renders dynamic strings, document and test representative variable substitutions, plural forms, and fallback behavior with realistic data.
 - Decision log and changelog: date/revision, decision, evidence, trade-offs, owner, status, and review trigger. For consumer-facing changes, identify impact, replacement and practical migration steps or before/after examples when needed.
 - Adoption/migration notes: consumers, compatibility, rollout, exceptions, deprecation and removal conditions.
 

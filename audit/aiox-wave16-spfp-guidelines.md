@@ -1,0 +1,7 @@
+# Wave 16: SPFP brand guidelines v1.0
+
+Read `spfp-branding/outputs/BRAND-GUIDELINES-v1.0.md` in full from the pinned source. Documentary review only; no palette contrast recalculation, rendering, licensing, product, or claims verification.
+
+| File | Decision | Evidence and comparison |
+|---|---|---|
+| `outputs/BRAND-GUIDELINES-v1.0.md` | Useful as a project-specific approved input; adapt selectively | The guide gives explicit brand decisions, assets, voice, typography, colors, logo use, and implementation work. The skill's `brand-to-interface.md` already offers this bridge to actual product tokens, themes, states, owners and sources; it requires rendered contrast checks and substantiating product claims. This v1.0 contains internal alternatives despite “approved” status (logo colors depend on background), calls several token pairs WCAG-compliant without test method, sets teal text rules by size rather than applicable criteria, and asserts security/financial product language elsewhere. It prescribes fonts, tools, weekly phases and a month-2 scored audit. Treat brand rules and assets as approved only within the stated SPFP scope, resolve conflicts against v1.1 and actual implementation, verify licenses, rendering, relevant states and applicable WCAG criteria, and label roadmap/time/cost/score as proposals or estimates until evidenced. No new general workflow gap beyond existing guidance. |
